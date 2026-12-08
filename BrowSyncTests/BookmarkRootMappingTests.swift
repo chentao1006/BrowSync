@@ -342,6 +342,11 @@ private enum BookmarkRootMappingTests {
             ("an ignored conflict does not block the other choices", testIgnoredConflictDoesNotBlock),
             ("Safari plan writes inside the selected folder and nowhere else", testSafariPlanStaysInScope),
             ("Safari executor edits in place and refuses out-of-scope or invalid operations", testSafariExecutorRefusals),
+            ("Safari empty roots support aggregate sync and scoped restores", testSafariEmptyRootPipelines),
+            ("reviewed conflicts can replace both title and URL without duplication", testReviewedReplacementAcrossContentChanges),
+            ("Safari root variants preserve roles and fail closed", testSafariRootVariants),
+            ("Safari logical menu scope preserves interleaved system subtrees", testSafariLogicalMenuScope),
+            ("Safari empty and absent menu roots support verified writes", testSafariEmptySystemRoots),
             ("Safari context refuses missing or duplicate folders and binds the token to the bytes", testSafariContextBinding),
             ("Safari maintenance runs only for an authorized whole-library sync", testSafariMaintenancePolicy),
             ("incremental restore only adds and never overwrites", testIncrementalRestoreOnlyAdds),
@@ -622,6 +627,46 @@ private enum BookmarkRootMappingTests {
             inputToken: "tree-v2", browser: .chrome, nodes: target,
             rootIds: ["2": "other"], sourceToNativeIds: ["safari-fast": "chrome-fast"], scopeRootId: nil
         )
+        var collidingBookmark = safariFast
+        collidingBookmark.title = "Admin"
+        collidingBookmark.url = "https://admin.example/"
+        let collision = NativeBookmarkPlanner.makePlan(desired: [collidingBookmark], context: mappedContext, fullMirror: false)
+        try expect(collision.conflicts.isEmpty && collision.operations.map(\.kind) == [.create],
+                   "an unrelated bookmark inherited a conflict from a colliding mapping")
+        let removalCollision = NativeBookmarkPlanner.makeRemovalPlan(removals: [collidingBookmark], context: mappedContext)
+        try expect(removalCollision.operations.isEmpty, "a colliding mapping removed an unrelated bookmark")
+        // The same mapping is genuine lineage when the target still holds
+        // the source's pre-edit version: a title+URL edit is a mapped
+        // conflict, never a silent duplicate.
+        let preEdit = Bookmark(id: "safari-fast", title: "Fast.com", url: "https://fast.com/", parentId: "2", isFolder: false,
+                               sortIndex: 0, inBookmarksBar: false, dateAdded: nil, sourceBrowser: .safari)
+        let edited = NativeBookmarkPlanner.makePlan(desired: [collidingBookmark], context: mappedContext, fullMirror: false,
+                                                    previousVersions: [collidingBookmark.id: preEdit])
+        try expect(edited.conflicts.count == 1 && edited.conflicts[0].target.id == "chrome-fast" && edited.operations.isEmpty,
+                   "a title+URL edit of a mapped bookmark became a duplicate creation")
+        var staleBaseline = preEdit
+        staleBaseline.title = "Something else"
+        let unrelatedBaseline = NativeBookmarkPlanner.makePlan(desired: [collidingBookmark], context: mappedContext, fullMirror: false,
+                                                               previousVersions: [collidingBookmark.id: staleBaseline])
+        try expect(unrelatedBaseline.conflicts.isEmpty && unrelatedBaseline.operations.map(\.kind) == [.create],
+                   "a non-matching previous version corroborated a colliding mapping")
+        let aggregateEdit = BookmarkAggregatePlanner.plan(
+            target: .chrome, context: mappedContext,
+            contributions: [BookmarkSourceContribution(source: .safari, desired: [collidingBookmark], removals: [],
+                                                       previousVersions: [collidingBookmark.id: preEdit])],
+            conflicts: [])
+        try expect(aggregateEdit.conflicts.count == 1 && aggregateEdit.operations.isEmpty,
+                   "aggregate planning dropped the source's previous version")
+        // Mapped removals tolerate browser URL normalization but not edits.
+        var bareHost = preEdit
+        bareHost.url = "https://fast.com"
+        let normalizedRemoval = NativeBookmarkPlanner.makeRemovalPlan(removals: [bareHost], context: mappedContext)
+        try expect(normalizedRemoval.operations.map(\.id) == ["chrome-fast"],
+                   "a mapped removal was blocked by trailing-slash normalization")
+        var otherPath = preEdit
+        otherPath.url = "https://fast.com/other"
+        try expect(NativeBookmarkPlanner.makeRemovalPlan(removals: [otherPath], context: mappedContext).operations.isEmpty,
+                   "a mapped removal deleted a bookmark with a different URL")
         let mappedConflict = NativeBookmarkPlanner.makePlan(desired: [safariFast], context: mappedContext, fullMirror: false)
         try expect(mappedConflict.conflicts.count == 1 && mappedConflict.operations.isEmpty,
                    "mapped title disagreement bypassed conflict resolution")
@@ -1271,6 +1316,212 @@ private enum BookmarkRootMappingTests {
                    "whole-library sync could not remove an ordinary bookmark")
         try expect(SafariPlist.applying([.init(id: "2", kind: .removeTree)], to: plist, scopeRootId: nil).plist == nil,
                    "whole-library sync removed the Bookmarks Menu root")
+    }
+
+    private static func testSafariEmptyRootPipelines() throws {
+        for hasMenu in [false, true] {
+            for path: String? in [nil, "Bookmarks Bar", "Bookmarks Menu"] {
+                var children = [safariFolder("BAR", "BookmarksBar", [])]
+                if hasMenu { children.append(safariFolder("MENU", "BookmarksMenu", [])) }
+                let reading = safariFolder("READING", "com.apple.ReadingList", [safariLeaf("RL", "Later", "https://later.test/")])
+                children.append(reading)
+                let plist: [String: Any] = ["Children": children]
+                let context = try unwrap(SafariPlist.nativeContext(plist: plist, data: try plistData(plist), folderPath: path).context, "pipeline scope unavailable")
+                let contributions = [
+                    BookmarkSourceContribution(source: .edge, desired: [bookmark("e-folder", "Edge folder", parent: "2", folder: true), bookmark("e-leaf", "Edge child", parent: "e-folder")], removals: []),
+                    BookmarkSourceContribution(source: .chrome, desired: [bookmark("c-folder", "Chrome folder", parent: "1", folder: true, browser: .chrome), bookmark("c-leaf", "Chrome child", parent: "c-folder", browser: .chrome)], removals: [])
+                ]
+                let plan = BookmarkAggregatePlanner.plan(target: .safari, context: context, contributions: contributions, conflicts: [])
+                try expect(plan.routes.allSatisfy { $0.validationError == nil } && plan.operations.count == 4,
+                           "aggregate plan lost one source's contribution")
+                let result = SafariPlist.applying(plan.operations, to: plist, scopeRootId: context.scopeRootId)
+                let written = try unwrap(result.plist, "aggregate empty-root write failed: \(result.error ?? "")")
+                let reread = try unwrap(SafariPlist.nativeContext(plist: written, data: try plistData(written), folderPath: path).context, "aggregate reread failed")
+                try expect(BookmarkAggregatePlanner.plan(target: .safari, context: reread, contributions: contributions, conflicts: []).operations.isEmpty,
+                           "aggregate retry created duplicates")
+                let backup = [bookmark("archive-folder", "Restored folder", parent: "2", folder: true, browser: .safari),
+                              bookmark("archive-leaf", "Restored child", parent: "archive-folder", browser: .safari)]
+                for replacing in [false, true] {
+                    let restore = BookmarkRestorePlanner.plan(desired: backup, context: reread, replacing: replacing)
+                    try expect(restore.validationError == nil, "empty-root restore plan failed")
+                    let restored = try unwrap(SafariPlist.applying(restore.operations, to: written, scopeRootId: reread.scopeRootId).plist,
+                                              "empty-root restore execution failed")
+                    let parsed = SafariPlist.parseBookmarks(restored)
+                    try expect(parsed.contains { $0.title == "Restored child" }, "restore lost the archived child")
+                    try expect(parsed.contains { $0.title == "Edge child" } == !replacing
+                               && parsed.contains { $0.title == "Chrome child" } == !replacing,
+                               "incremental/replace restore changed the wrong set")
+                    let system = (restored["Children"] as? [[String: Any]] ?? []).first { $0["WebBookmarkUUID"] as? String == "READING" }
+                    try expect(NSDictionary(dictionary: system ?? [:]).isEqual(to: reading), "restore altered Reading List")
+                    try expect(Set(parsed.filter { $0.parentId == "0" }.map(\.id)) == ["1", "2"], "restore removed system roots")
+                }
+            }
+        }
+    }
+
+    private static func testReviewedReplacementAcrossContentChanges() throws {
+        let winner = leaf("edge", "New title", "https://new.test/", parent: "2", browser: .edge)
+        let bridge = leaf("chrome", "Old title", "https://new.test/", parent: "2", browser: .chrome)
+        let loser = leaf("safari", "Old title", "https://old.test/", parent: "2", browser: .safari)
+        let conflicts = BookmarkAggregatePlanner.stableConflicts(snapshots: [.edge: [winner], .chrome: [bridge], .safari: [loser]])
+        let conflict = try unwrap(conflicts.first, "linked conflict missing")
+        try expect(conflicts.count == 1 && conflict.versions.count == 3, "linked versions were not aggregated")
+        let plist: [String: Any] = ["Children": [safariFolder("BAR", "BookmarksBar", []), safariLeaf("safari", "Old title", "https://old.test/")]]
+        let target = try unwrap(SafariPlist.nativeContext(plist: plist, data: try plistData(plist), folderPath: nil).context, "conflict target missing")
+        let resolved = BookmarkAggregatePlanner.plan(target: .safari, context: target, contributions: [], conflicts: conflicts,
+            resolutions: [conflict.id: BookmarkSyncConflict.contentKey(winner)])
+        try expect(resolved.operations.count == 1 && resolved.operations[0].kind == .update && resolved.operations[0].id == "safari",
+                   "reviewed replacement became a duplicate after both title and URL changed")
+        let written = try unwrap(SafariPlist.applying(resolved.operations, to: plist, scopeRootId: nil).plist, "reviewed replacement failed")
+        let leaves = SafariPlist.parseBookmarks(written).filter { !$0.isFolder }
+        try expect(leaves.count == 1 && leaves[0].id == "safari" && leaves[0].title == winner.title && leaves[0].url == "https://new.test/",
+                   "reviewed replacement lost identity or content")
+    }
+
+    private static func testSafariRootVariants() throws {
+        for marker in ["Title", "WebBookmarkIdentifier", "Sync"] {
+            for omitChildren in [false, true] {
+                for hasMenu in [false, true] {
+                    func root(_ id: String, _ name: String, _ server: String) -> [String: Any] {
+                        var node: [String: Any] = ["WebBookmarkUUID": id, "WebBookmarkType": "WebBookmarkTypeList"]
+                        if marker == "Sync" { node[marker] = ["ServerID": server] }
+                        else { node[marker] = name }
+                        if !omitChildren { node["Children"] = [[String: Any]]() }
+                        return node
+                    }
+                    let children = [root("BAR", "BookmarksBar", "Favorites Bar")]
+                        + (hasMenu ? [root("MENU", "BookmarksMenu", "Bookmarks Menu")] : [])
+                    let plist: [String: Any] = ["Children": children]
+                    let context = try unwrap(SafariPlist.nativeContext(plist: plist, data: try plistData(plist), folderPath: nil).context, "variant context unavailable")
+                    let desired = [bookmark("1", "Bar", parent: "0", folder: true),
+                                   bookmark("2", "Other", parent: "0", folder: true),
+                                   bookmark("bar-new", "Bar child", parent: "1"),
+                                   bookmark("menu-new", "Menu child", parent: "2")]
+                    let plan = NativeBookmarkPlanner.makePlan(desired: desired, context: context, fullMirror: false)
+                    try expect(plan.validationError == nil && plan.operations.count == 2, "root variant plan failed")
+                    let result = SafariPlist.applying(plan.operations, to: plist, scopeRootId: nil)
+                    let written = try unwrap(result.plist, "root variant write failed: \(result.error ?? "")")
+                    let parsed = SafariPlist.parseBookmarks(written)
+                    try expect(parsed.filter { $0.parentId == "0" }.map(\.id).sorted() == ["1", "2"], "duplicate/missing portable roots")
+                    try expect(parsed.first { $0.title == "Bar child" }?.parentId == "1"
+                               && parsed.first { $0.title == "Menu child" }?.parentId == "2", "root roles changed after write")
+                    let reread = try unwrap(SafariPlist.nativeContext(plist: written, data: try plistData(written), folderPath: nil).context, "variant reread failed")
+                    try expect(NativeBookmarkPlanner.makePlan(desired: desired, context: reread, fullMirror: false).operations.isEmpty, "variant repeat sync duplicated content")
+                    for role in ["1", "2"] {
+                        try expect(SafariPlist.applying([.init(id: role, kind: .removeTree)], to: written, scopeRootId: nil).plist == nil,
+                                   "system root removal was accepted")
+                    }
+                    var malformedRoot = children[0]
+                    malformedRoot["Children"] = "unreadable children"
+                    let malformed: [String: Any] = ["Children": [malformedRoot]]
+                    let addToBar = BookmarkMutationOperation(id: "new", kind: .create, parentId: "1", title: "New", url: "https://new.test/")
+                    try expect(SafariPlist.applying([addToBar], to: malformed, scopeRootId: nil).plist == nil,
+                               "malformed Children were silently overwritten as an empty folder")
+                    let partial = plan.operations + [.init(id: "invalid", kind: .create, parentId: "missing", title: "Invalid", url: "https://invalid.test/")]
+                    try expect(SafariPlist.applying(partial, to: plist, scopeRootId: nil).plist == nil,
+                               "a partially valid batch returned a writable tree")
+                }
+            }
+        }
+        let empty: [String: Any] = ["Children": [[String: Any]]()]
+        let emptyContext = try unwrap(SafariPlist.nativeContext(plist: empty, data: try plistData(empty), folderPath: nil).context, "empty context missing")
+        let menuPlan = NativeBookmarkPlanner.makePlan(desired: [bookmark("new", "First bookmark", parent: "2")], context: emptyContext, fullMirror: false)
+        try expect(menuPlan.validationError == nil && SafariPlist.applying(menuPlan.operations, to: empty, scopeRootId: nil).plist != nil,
+                   "empty top-level menu refused its first bookmark")
+        try expect(NativeBookmarkPlanner.makePlan(desired: [bookmark("bar-new", "Missing bar", parent: "1")], context: emptyContext, fullMirror: false).validationError != nil,
+                   "a genuinely absent Favorites root was invented")
+        let missingScope = SafariPlist.nativeContext(plist: empty, data: try plistData(empty), folderPath: "Bookmarks Menu/Missing")
+        try expect(missingScope.context == nil,
+                   "a missing selected folder fell back to the logical menu")
+        let unreadable: [String: Any] = [:]
+        try expect(SafariPlist.applying(menuPlan.operations, to: unreadable, scopeRootId: nil).plist == nil,
+                   "unreadable top-level children were treated as an empty library")
+    }
+
+    private static func testSafariLogicalMenuScope() throws {
+        let bar = safariFolder("BAR", "BookmarksBar", [safariLeaf("FAV", "Favorite", "https://favorite.test/")])
+        let reading = safariFolder("READING", "com.apple.ReadingList", [safariLeaf("RL", "Later", "https://later.test/")])
+        let first = safariLeaf("FIRST", "First", "https://first.test/")
+        let last = safariLeaf("LAST", "Last", "https://last.test/")
+        let plist: [String: Any] = ["Children": [first, bar, reading, last]]
+        let context = try unwrap(SafariPlist.nativeContext(plist: plist, data: try plistData(plist), folderPath: "Bookmarks Menu").context,
+                                 "logical menu could not be selected")
+        try expect(context.scopeRootId == "2", "logical menu bound the wrong scope")
+        let operations: [[BookmarkMutationOperation]] = [
+            [.init(id: "new", kind: .create, parentId: "2", index: 0, title: "New", url: "https://new.test/")],
+            [.init(id: "FIRST", kind: .removeTree)],
+            [.init(id: "LAST", kind: .move, parentId: "2", index: 0)],
+            [.init(id: "FIRST", kind: .update, title: "Renamed", url: "https://first.test/")]
+        ]
+        for ops in operations {
+            let result = SafariPlist.applying(ops, to: plist, scopeRootId: context.scopeRootId)
+            let written = try unwrap(result.plist, "logical menu refused in-scope operation: \(result.error ?? "")")
+            let systemNodes = (written["Children"] as? [[String: Any]] ?? []).filter {
+                ["BAR", "READING"].contains($0["WebBookmarkUUID"] as? String ?? "")
+            }
+            try expect(NSArray(array: systemNodes).isEqual(to: [bar, reading]), "outside system subtrees changed")
+        }
+        for ops: [BookmarkMutationOperation] in [
+            [.init(id: "FAV", kind: .update, title: "Wrong", url: "https://favorite.test/")],
+            [.init(id: "FAV", kind: .move, parentId: "2")],
+            [.init(id: "FIRST", kind: .move, parentId: "1")],
+            [.init(id: "RL", kind: .removeTree)]
+        ] {
+            try expect(SafariPlist.applying(ops, to: plist, scopeRootId: "2").plist == nil,
+                       "logical menu permitted an outside mutation")
+        }
+    }
+
+    private static func testSafariEmptySystemRoots() throws {
+        var bar = safariFolder("BAR", "BookmarksBar", [])
+        bar.removeValue(forKey: "Children")
+        var menu = safariFolder("MENU", "BookmarksMenu", [])
+        menu.removeValue(forKey: "Children")
+        let reading = safariFolder("READING", "com.apple.ReadingList", [safariLeaf("RL", "Later", "https://later.test/")])
+        let fixtures: [[[String: Any]]] = [
+            [bar, menu, reading], [bar, reading],
+            [bar, reading, safariLeaf("OLD", "Existing", "https://existing.test/")]
+        ]
+        let desired = [bookmark("edge-bar", "Bar addition", parent: "1"),
+                       bookmark("edge-folder", "Other folder", parent: "2", folder: true),
+                       bookmark("edge-nested", "Nested", parent: "edge-folder"),
+                       bookmark("edge-other", "Other addition", parent: "2")]
+        for children in fixtures {
+            let plist: [String: Any] = ["Children": children]
+            let context = try unwrap(SafariPlist.nativeContext(plist: plist, data: try plistData(plist), folderPath: nil).context, "empty root context missing")
+            try expect(context.rootIds["1"] == "1" && context.rootIds["2"] == "2", "empty Safari system roots disappeared")
+            let plan = NativeBookmarkPlanner.makePlan(desired: desired, context: context, fullMirror: false)
+            try expect(plan.validationError == nil && plan.operations.count == 4, "empty Safari root plan refused")
+            let applied = SafariPlist.applying(plan.operations, to: plist, scopeRootId: nil)
+            let written = try unwrap(applied.plist, "empty Safari root write refused: \(applied.error ?? "")")
+            let parsed = SafariPlist.parseBookmarks(written)
+            for item in desired {
+                try expect(parsed.contains { $0.title == item.title && $0.url == item.url.flatMap({ $0 }) }, "addition missing after reread: \(item.title)")
+            }
+            let afterChildren = written["Children"] as? [[String: Any]] ?? []
+            try expect(NSDictionary(dictionary: afterChildren.first { $0["WebBookmarkUUID"] as? String == "READING" } ?? [:]).isEqual(to: reading), "Reading List changed")
+            let reread = try unwrap(SafariPlist.nativeContext(plist: written, data: try plistData(written), folderPath: nil).context, "reread failed")
+            try expect(NativeBookmarkPlanner.makePlan(desired: desired, context: reread, fullMirror: false).operations.isEmpty, "repeat plan duplicated additions")
+            if !children.contains(where: { $0["Title"] as? String == "BookmarksMenu" }) {
+                try expect(!afterChildren.contains { $0["Title"] as? String == "BookmarksMenu" }, "invented a physical menu root")
+                let scopedCreate = BookmarkMutationOperation(id: "scoped-add", kind: .create, parentId: "2", title: "Scoped", url: "https://scoped.test/")
+                try expect(SafariPlist.applying([scopedCreate], to: written, scopeRootId: "1").plist == nil,
+                           "top-level fallback escaped the selected Favorites scope")
+                try expect(SafariPlist.applying([scopedCreate], to: written, scopeRootId: "2").plist != nil,
+                           "logical Bookmarks Menu scope refused its own addition")
+                if children.contains(where: { $0["WebBookmarkUUID"] as? String == "OLD" }) {
+                    try expect(parsed.contains { $0.id == "OLD" && $0.parentId == "2" && $0.url == "https://existing.test/" },
+                               "existing top-level bookmark changed")
+                }
+                let moved = SafariPlist.applying([.init(id: "edge-move", kind: .create, parentId: "1", title: "Move", url: "https://move.test/")], to: written, scopeRootId: nil)
+                let moveInput = try unwrap(moved.plist, "move fixture failed")
+                let moveID = try unwrap(SafariPlist.parseBookmarks(moveInput).first { $0.title == "Move" }?.id, "move item missing")
+                let result = SafariPlist.applying([.init(id: moveID, kind: .move, parentId: "2", index: 0)], to: moveInput, scopeRootId: nil)
+                let moveOutput = try unwrap(result.plist, "move to top-level menu failed")
+                try expect(SafariPlist.parseBookmarks(moveOutput).first { $0.id == moveID }?.parentId == "2", "move parent incorrect")
+                try expect(SafariPlist.applying([.init(id: "2", kind: .removeTree)], to: written, scopeRootId: nil).plist == nil, "virtual menu root removed")
+            }
+        }
     }
 
     private static func testSafariContextBinding() throws {

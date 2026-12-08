@@ -739,6 +739,19 @@ struct NativeBookmarkChange: Equatable {
 }
 
 enum NativeBookmarkPlanner {
+    /// URL equality across browsers' normalizations: canonical form, with an
+    /// empty path treated as "/" (`https://a.test` == `https://a.test/`).
+    static func equivalentURL(_ lhs: String??, _ rhs: String??) -> Bool {
+        func normalized(_ value: String??) -> String? {
+            guard let canonical = BookmarkSyncConflict.canonicalURL(value) else { return nil }
+            guard var components = URLComponents(string: canonical), components.host != nil,
+                  components.path.isEmpty else { return canonical }
+            components.path = "/"
+            return components.string ?? canonical
+        }
+        return normalized(lhs) == normalized(rhs)
+    }
+
     static func makeRemovalPlan(removals: [Bookmark], context: BookmarkNativeTreeContext) -> NativeBookmarkPlan {
         let existing = Dictionary(uniqueKeysWithValues: context.nodes.map { ($0.id, $0) })
         var operations: [BookmarkMutationOperation] = []
@@ -754,7 +767,12 @@ enum NativeBookmarkPlanner {
             return false
         }
         for item in removals {
-            if let nativeId = context.sourceToNativeIds[item.id], let node = existing[nativeId], inScope(node) {
+            // The mapping is ID evidence, so browser URL normalization (for
+            // example Chrome's trailing slash on a bare host) must not hide
+            // the mapped node; differing content still blocks the removal.
+            if let nativeId = context.sourceToNativeIds[item.id], let node = existing[nativeId], inScope(node),
+               node.isFolder == item.isFolder, node.title == item.title,
+               item.isFolder || equivalentURL(node.url, item.url) {
                 operations.append(.init(id: nativeId, sourceId: item.id, kind: .removeTree))
                 continue
             }
@@ -782,7 +800,9 @@ enum NativeBookmarkPlanner {
         fullMirror: Bool,
         conflictResolutions: [String: BookmarkConflictResolution] = [:],
         virtualIdPrefix: String = "browsync-app-planned-",
-        movedSourceIds: Set<String> = []
+        movedSourceIds: Set<String> = [],
+        reviewedReplacements: [String: String] = [:],
+        previousVersions: [String: Bookmark] = [:]
     ) -> NativeBookmarkPlan {
         var existing = Dictionary(uniqueKeysWithValues: context.nodes.map { ($0.id, $0) })
         let children = Dictionary(grouping: context.nodes) { $0.parentId ?? "" }
@@ -916,6 +936,22 @@ enum NativeBookmarkPlanner {
                     continue
                 }
                 var mapped = resolved[bookmark.id].flatMap { existing[$0] == nil ? nil : $0 }
+                // Legacy mappings have no source-browser namespace. Require
+                // corroborating content before using one to identify a leaf:
+                // the current version, or the source's pre-edit version (a
+                // title+URL edit whose old version the target still holds is
+                // the same bookmark and must surface as a mapped conflict,
+                // not become a silent duplicate creation).
+                let previous = previousVersions[bookmark.id]
+                if let id = mapped, let node = existing[id],
+                   bookmark.sourceBrowser != context.browser,
+                   reviewedReplacements[bookmark.id] != id,
+                   node.isFolder != bookmark.isFolder ||
+                       (!bookmark.isFolder && node.title != bookmark.title && canonicalURL(node.url) != canonicalURL(bookmark.url)
+                        && !(previous.map { !$0.isFolder && $0.title == node.title && canonicalURL($0.url) == canonicalURL(node.url) } ?? false)) {
+                    mapped = nil
+                    resolved.removeValue(forKey: bookmark.id)
+                }
                 // A bookmark created in this target and never mapped has no
                 // ID lineage here. When the source moved it, the move is the
                 // evidence that it already exists: take the target's only
@@ -1179,6 +1215,10 @@ struct BookmarkSourceContribution: Equatable {
     /// proves the bookmark already exists, so a target without an ID mapping
     /// for it may locate it by content instead of creating a duplicate.
     var moved: Set<String> = []
+    /// Source ID -> the source's baseline version of each bookmark it
+    /// edited. Corroborates a legacy ID mapping whose target still holds
+    /// that pre-edit content.
+    var previousVersions: [String: Bookmark] = [:]
 }
 
 /// One version of a disputed bookmark and every browser that holds it.
@@ -1323,7 +1363,8 @@ enum BookmarkAggregatePlanner {
             var plan = NativeBookmarkPlanner.makePlan(
                 desired: desired, context: working, fullMirror: false,
                 virtualIdPrefix: "\(virtualIdPrefix)\(contribution.source.rawValue)-planned-",
-                movedSourceIds: contribution.moved
+                movedSourceIds: contribution.moved,
+                previousVersions: contribution.previousVersions
             )
             var attempts = 0
             while !plan.conflicts.isEmpty && attempts < 8 {
@@ -1338,7 +1379,8 @@ enum BookmarkAggregatePlanner {
                 plan = NativeBookmarkPlanner.makePlan(
                     desired: desired, context: working, fullMirror: false,
                     virtualIdPrefix: "\(virtualIdPrefix)\(contribution.source.rawValue)-planned-",
-                    movedSourceIds: contribution.moved
+                    movedSourceIds: contribution.moved,
+                    previousVersions: contribution.previousVersions
                 )
             }
             if let error = plan.validationError ?? (plan.conflicts.isEmpty ? nil : "unresolved bookmark conflict") {
@@ -1519,6 +1561,7 @@ enum BookmarkAggregatePlanner {
                                 conflicts: [BookmarkSyncConflict],
                                 resolutions: [String: String]) -> BookmarkRoutePlan {
         var desired: [Bookmark] = []
+        var reviewedReplacements: [String: String] = [:]
         var working = context
         var error: String?
         var removals: [String] = []
@@ -1587,6 +1630,7 @@ enum BookmarkAggregatePlanner {
                 copy.parentId = parent
                 copy.sourceBrowser = side.sortedBrowsers.first ?? leaf.sourceBrowser
                 if choice != BookmarkSyncConflict.keepAll, let loser = losingNodes.first {
+                    reviewedReplacements[copy.id] = loser
                     working.sourceToNativeIds[copy.id] = loser
                 }
                 desired.append(copy)
@@ -1594,7 +1638,7 @@ enum BookmarkAggregatePlanner {
         }
 
         let prefix = "\(virtualIdPrefix)conflict-planned-"
-        let probe = NativeBookmarkPlanner.makePlan(desired: desired, context: working, fullMirror: false, virtualIdPrefix: prefix)
+        let probe = NativeBookmarkPlanner.makePlan(desired: desired, context: working, fullMirror: false, virtualIdPrefix: prefix, reviewedReplacements: reviewedReplacements)
         var planned: [String: BookmarkConflictResolution] = [:]
         for found in probe.conflicts {
             let key = BookmarkSyncConflict.contentKey(found.source)
@@ -1610,7 +1654,7 @@ enum BookmarkAggregatePlanner {
             else { error = error ?? "bookmark conflict changed since review" }
         }
         let plan = NativeBookmarkPlanner.makePlan(desired: desired, context: working, fullMirror: false,
-                                                  conflictResolutions: planned, virtualIdPrefix: prefix)
+                                                  conflictResolutions: planned, virtualIdPrefix: prefix, reviewedReplacements: reviewedReplacements)
         let failure = error ?? plan.validationError ?? (plan.conflicts.isEmpty ? nil : "bookmark conflict changed since review")
         guard failure == nil else {
             return route(source: nil, start: working, end: working, operations: [], error: failure)
@@ -2125,15 +2169,17 @@ enum SafariPlist {
             return false
         }
 
-        if let barIdx = children.firstIndex(where: isBookmarksBarNode),
-           let barChildren = children[barIdx]["Children"] as? [[String: Any]] {
+        if let barIdx = children.firstIndex(where: isBookmarksBarNode) {
+            let barChildren = children[barIdx]["Children"] as? [[String: Any]] ?? []
             result.append(SyncBookmark(id: "1", title: String(localized: "Favorites", bundle: Bundle.main), url: nil, parentId: "0", isFolder: true, inBookmarksBar: true))
             traverse(nodes: barChildren, parentId: nil, rootChromeId: "1")
         }
 
-        if let menuIdx = children.firstIndex(where: isBookmarksMenuNode),
-           let menuChildren = children[menuIdx]["Children"] as? [[String: Any]] {
-            result.append(SyncBookmark(id: "2", title: String(localized: "Bookmarks Menu", bundle: Bundle.main), url: nil, parentId: "0", isFolder: true, inBookmarksBar: false))
+        // Safari may store ordinary bookmarks directly at the plist root,
+        // without a physical BookmarksMenu folder, even when there are none.
+        result.append(SyncBookmark(id: "2", title: String(localized: "Bookmarks Menu", bundle: Bundle.main), url: nil, parentId: "0", isFolder: true, inBookmarksBar: false))
+        if let menuIdx = children.firstIndex(where: isBookmarksMenuNode) {
+            let menuChildren = children[menuIdx]["Children"] as? [[String: Any]] ?? []
             traverse(nodes: menuChildren, parentId: nil, rootChromeId: "2")
         }
 
@@ -2196,6 +2242,8 @@ enum SafariPlist {
         var roots: [String: String] = [:]
         if let bar = nodes.first(where: isBar).flatMap(uuid) { roots["1"] = bar }
         if let menu = nodes.first(where: isMenu).flatMap(uuid) { roots["2"] = menu; roots["3"] = menu }
+        let usesTopLevelMenu = !nodes.contains(where: isMenu)
+        if usesTopLevelMenu { roots["2"] = "2"; roots["3"] = "2" }
         let protectedIds = Set(roots.values)
 
         func remove(_ id: String, from list: inout [[String: Any]]) -> [String: Any]? {
@@ -2210,6 +2258,9 @@ enum SafariPlist {
             for i in list.indices {
                 if uuid(list[i]) == parent {
                     guard (list[i]["WebBookmarkType"] as? String) == "WebBookmarkTypeList" else { return false }
+                    // Missing Children is Safari's empty-folder representation;
+                    // a present but unreadable value must never be overwritten.
+                    if let storedChildren = list[i]["Children"], !(storedChildren is [[String: Any]]) { return false }
                     var children = list[i]["Children"] as? [[String: Any]] ?? []
                     children.insert(node, at: min(max(index ?? children.count, 0), children.count))
                     list[i]["Children"] = children
@@ -2219,6 +2270,18 @@ enum SafariPlist {
                 if insert(node, into: parent, at: index, list: &children) { list[i]["Children"] = children; return true }
             }
             return false
+        }
+        // Role 2 is a logical container when Safari has no BookmarksMenu.
+        // Translate its visible-child index without including system folders.
+        func insertPlanned(_ node: [String: Any], into parent: String, at index: Int?, list: inout [[String: Any]]) -> Bool {
+            if usesTopLevelMenu && parent == "2" {
+                let positions = list.indices.filter { !isBar(list[$0]) && !isMenu(list[$0]) && !Self.isHiddenSystemNode(list[$0]) }
+                let offset = min(max(index ?? positions.count, 0), positions.count)
+                let physicalIndex = offset < positions.count ? positions[offset] : list.count
+                list.insert(node, at: physicalIndex)
+                return true
+            }
+            return insert(node, into: parent, at: index, list: &list)
         }
         func find(_ id: String, in list: [[String: Any]], parent: String? = nil) -> (node: [String: Any], parent: String?)? {
             for node in list {
@@ -2255,7 +2318,7 @@ enum SafariPlist {
                     node = ["WebBookmarkType": "WebBookmarkTypeList", "WebBookmarkUUID": newId, "Title": op.title ?? "",
                             "Children": [[String: Any]]()]
                 }
-                guard insert(node, into: parent, at: op.index, list: &nodes) else {
+                guard insertPlanned(node, into: parent, at: op.index, list: &nodes) else {
                     return (nil, "planned parent not found")
                 }
                 created[op.id] = newId
@@ -2275,7 +2338,7 @@ enum SafariPlist {
                 }
             case .move:
                 guard let id = real(op.id), !protectedIds.contains(id), let parent = real(op.parentId),
-                      let node = remove(id, from: &nodes), insert(node, into: parent, at: op.index, list: &nodes) else {
+                      let node = remove(id, from: &nodes), insertPlanned(node, into: parent, at: op.index, list: &nodes) else {
                     return (nil, "bookmark move failed")
                 }
             case .removeTree:
@@ -2287,7 +2350,20 @@ enum SafariPlist {
         plist["Children"] = nodes
 
         // Nothing outside the selected scope may change.
-        if let scope = real(scopeRootId) {
+        if usesTopLevelMenu && scopeRootId == "2" {
+            // Ordinary top-level items form the logical menu. Adding/removing
+            // one may shift a system folder's physical index without changing
+            // that folder. Compare whole outside subtrees in relative order,
+            // including hidden History/Reading List data.
+            func outsideMenu(_ tree: [String: Any]) -> [[String: Any]] {
+                (tree["Children"] as? [[String: Any]] ?? []).filter {
+                    isBar($0) || isMenu($0) || Self.isHiddenSystemNode($0)
+                }
+            }
+            guard NSArray(array: outsideMenu(original)).isEqual(to: outsideMenu(plist)) else {
+                return (nil, "bookmarks outside the selected scope would change")
+            }
+        } else if let scope = real(scopeRootId) {
             func outside(_ tree: [String: Any]) -> [String] {
                 let visible = Self.visibleNodes(tree)
                 func inScope(_ id: String) -> Bool {
@@ -2311,7 +2387,7 @@ enum SafariPlist {
         // Verify the computed tree before replacing the file.
         for op in operations {
             guard let id = real(op.id) else { return (nil, "verification failed") }
-            let found = find(id, in: nodes)
+            let found = find(id, in: nodes, parent: usesTopLevelMenu ? "2" : nil)
             if op.kind == .removeTree {
                 if found != nil { return (nil, "removed bookmark still present") }
                 continue

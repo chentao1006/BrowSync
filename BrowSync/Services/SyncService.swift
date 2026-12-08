@@ -3812,7 +3812,12 @@ extension SyncService {
                 source: source,
                 desired: bookmarksPreparedForTarget(payload, sourceBrowser: source, targetBrowser: target),
                 removals: removals,
-                moved: Set(delta?.changes.filter { $0.kind == .moved }.map(\.nodeId) ?? []))
+                moved: Set(delta?.changes.filter { $0.kind == .moved }.map(\.nodeId) ?? []),
+                previousVersions: Dictionary(
+                    (delta?.changes ?? []).compactMap { change in
+                        change.kind == .modified ? change.before.map { (change.nodeId, $0) } : nil
+                    },
+                    uniquingKeysWith: { first, _ in first }))
         }
     }
 
