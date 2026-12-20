@@ -19,4 +19,15 @@
   <url>
     <loc>https://browsync.ct106.com/en/sync-safari-chrome-bookmarks/</loc>
   </url>
+  <url><loc>https://browsync.ct106.com/guides/en/</loc></url>
+  <url><loc>https://browsync.ct106.com/guides/en/open-work-links-in-chrome/</loc></url>
+  <url><loc>https://browsync.ct106.com/guides/en/bookmark-sync-vs-import/</loc></url>
+  <url><loc>https://browsync.ct106.com/guides/zh/</loc></url>
+  <url><loc>https://browsync.ct106.com/guides/zh/open-work-links-in-chrome/</loc></url>
+  <url><loc>https://browsync.ct106.com/guides/zh/bookmark-sync-vs-import/</loc></url>
+  <url><loc>https://browsync.ct106.com/guides/zh/sync-safari-chrome-bookmarks/</loc></url>
+  <url><loc>https://browsync.ct106.com/guides/ja/</loc></url>
+  <url><loc>https://browsync.ct106.com/guides/ja/open-work-links-in-chrome/</loc></url>
+  <url><loc>https://browsync.ct106.com/guides/ja/bookmark-sync-vs-import/</loc></url>
+  <url><loc>https://browsync.ct106.com/guides/ja/sync-safari-chrome-bookmarks/</loc></url>
 </urlset>
