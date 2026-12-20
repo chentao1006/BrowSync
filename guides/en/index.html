@@ -1,47 +1,27 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BrowSync guides: make Safari and Chrome work together on Mac | BrowSync</title><meta name="description" content="Keep your browsers separate where it helps, and share only what you need."><link rel="canonical" href="https://browsync.ct106.com/guides/en/">
-<link rel="alternate" hreflang="en" href="https://browsync.ct106.com/guides/en/">
+
+
+
+<meta property="og:type" content="article"><meta property="og:title" content="BrowSync guides: make Safari and Chrome work together on Mac"><meta property="og:description" content="Keep your browsers separate where it helps, and share only what you need."><meta property="og:url" content="https://browsync.ct106.com/guides/en/">
+<link rel="stylesheet" href="/guides/site.css">
+<link rel="icon" href="/assets/BrowSync.png" type="image/png">
+<script>document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";</script><link rel="alternate" hreflang="en" href="https://browsync.ct106.com/guides/en/">
 <link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/guides/zh/">
 <link rel="alternate" hreflang="ja" href="https://browsync.ct106.com/guides/ja/">
-<meta property="og:type" content="article"><meta property="og:title" content="BrowSync guides: make Safari and Chrome work together on Mac"><meta property="og:description" content="Keep your browsers separate where it helps, and share only what you need."><meta property="og:url" content="https://browsync.ct106.com/guides/en/">
-<style>
-    :root{color-scheme:light dark;--bg:#f6f8fc;--panel:#fff;--ink:#14233b;--muted:#465674;--line:#d7deec;--link:#124ca4;--action:#174eab}
-    @media(prefers-color-scheme:dark){:root{--bg:#101828;--panel:#172235;--ink:#edf2fc;--muted:#b6c4dd;--line:#3a4961;--link:#a8c9ff;--action:#174eab}}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
-    main,header,footer{width:min(100% - 2rem,52rem);margin:auto}
-    header,footer{padding:1.25rem 0}
-    a{color:var(--link);text-underline-offset:.2em}
-    header a{font-weight:750}
-    h1,h2,h3{line-height:1.15}
-    h1{font-size:clamp(2.25rem,7vw,4rem);letter-spacing:-.045em;margin:.4em 0 .35em}
-    h2{margin:2.2rem 0 .7rem;font-size:1.65rem}
-    .kicker{color:var(--muted);font-weight:700;margin:1.5rem 0 0}
-    .lead{font-size:1.16rem;color:var(--muted)}
-    .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0}
-    .actions a{padding:.65rem .95rem;border-radius:.65rem;border:1px solid var(--line);font-weight:650;background:var(--panel)}
-    .actions .primary{background:var(--action);color:#fff;border-color:transparent}
-    figure{margin:1.5rem 0}
-    .screen{aspect-ratio:2.75;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:.85rem}
-    .screen img{display:block;width:100%;height:auto}
-    figcaption{font-size:.9rem;color:var(--muted);margin:.5rem 0}
-    ol{padding-left:1.5rem}
-    li{padding-left:.2rem;margin-bottom:.85rem}
-    .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
-    .plans section{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;padding:1rem}
-    .plans h3,.plans p{margin:.2rem 0}
-    @media(max-width:34rem){.plans{grid-template-columns:1fr}}
-  </style></head><body>
-<header><a href="/en/">BrowSync for Mac</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/guides/zh/">简体中文</a> · <a lang="ja" hreflang="ja" href="/guides/ja/">日本語</a></header>
-<main><article><h1>BrowSync guides: make Safari and Chrome work together on Mac</h1><p class="lead">Keep your browsers separate where it helps, and share only what you need.</p>
+<link rel="alternate" hreflang="de" href="https://browsync.ct106.com/guides/de/">
+<link rel="alternate" hreflang="es" href="https://browsync.ct106.com/guides/es/">
+<link rel="alternate" hreflang="fr" href="https://browsync.ct106.com/guides/fr/">
+<link rel="alternate" hreflang="it" href="https://browsync.ct106.com/guides/it/">
+<link rel="alternate" hreflang="ko" href="https://browsync.ct106.com/guides/ko/">
+</head><body>
+<header class="guide-header"><div class="nav-container"><a class="brand" href="/en/"><img src="/assets/BrowSync.png" width="32" height="32" alt=""><span>BrowSync</span></a><nav class="nav-links site-links"><a href="/en/#features">Features</a><a href="/en/#browsers">Browsers</a><a href="/en/#plans">Compare</a><a href="/en/#download">Download</a><a href="/guides/en/" aria-current="page">Guides</a></nav><div class="controls"><details class="locale-menu"><summary class="toggle-btn">English</summary><div class="locale-panel"><a href="/guides/en/" hreflang="en" lang="en" aria-current="true">English</a><a href="/guides/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/guides/ja/" hreflang="ja" lang="ja">日本語</a><a href="/guides/de/" hreflang="de" lang="de">Deutsch</a><a href="/guides/es/" hreflang="es" lang="es">Español</a><a href="/guides/fr/" hreflang="fr" lang="fr">Français</a><a href="/guides/it/" hreflang="it" lang="it">Italiano</a><a href="/guides/ko/" hreflang="ko" lang="ko">한국어</a></div></details></div></div></header>
+<main class="guide"><nav class="trail" aria-label="Guides"><a href="/en/">Home</a><span aria-hidden="true">›</span><a href="/guides/en/">Guides</a></nav><article><h1>BrowSync guides: make Safari and Chrome work together on Mac</h1><p class="app-intro">BrowSync is a Mac app for people who use more than one browser. It opens links in the browser you choose and can keep selected bookmarks in sync on the same Mac.</p><p class="lead">Keep your browsers separate where it helps, and share only what you need.</p><figure class="guide-figure"><div class="screen"><img src="/screenshots/en/as1.jpg" width="2880" height="1800" alt="The official BrowSync browser-management view shows Safari, Chrome and Edge detected by the Mac app." loading="lazy" decoding="async"></div><figcaption>The official BrowSync browser-management view shows Safari, Chrome and Edge detected by the Mac app.</figcaption></figure><aside class="guide-note"><h2>Before you begin</h2><p>Install BrowSync from the Mac App Store. Make sure Safari and Chrome open normally. For bookmarks, install the BrowSync extensions in the browsers you plan to sync.</p></aside>
 <section><h2>Choose the browser that opens a link</h2><p>Send work sites to Chrome while everything else opens in Safari. Link routing is for links opened from other apps, not for moving a tab you already opened.</p></section>
 <section><h2>Share one set of bookmarks</h2><p>Start with a dedicated folder in each browser. You can test with one disposable bookmark before syncing anything you rely on.</p></section>
 <section><h2>Start with the free workflow</h2><p>Manual bookmark sync between two browsers is free. Try Safari and Chrome first; Pro adds automatic bookmark sync.</p></section>
-
-<nav><h2>BrowSync guides</h2><ul><li><a href="/guides/en/open-work-links-in-chrome/">How to open work links in Chrome and keep Safari for everything else</a></li><li><a href="/guides/en/bookmark-sync-vs-import/">Importing bookmarks vs. syncing them on a Mac</a></li><li><a href="/en/sync-safari-chrome-bookmarks/">How to sync Safari and Chrome bookmarks on a Mac</a></li></ul></nav>
-<div class="actions"><a class="primary" href="https://apps.apple.com/app/id6784604835?mt=12">Get BrowSync on the Mac App Store</a></div>
-</article></main><footer><a href="/en/">BrowSync for Mac</a></footer>
+<section class="guide-end"><h2>What to do next</h2><p>Try one link or bookmark first. If it goes to the right browser or appears in the selected folder, you can expand the rule or folder later.</p></section><div class="actions"><a class="btn-primary" href="https://apps.apple.com/app/id6784604835?mt=12">App Store</a></div><nav class="related"><h2>Guides</h2><ul><li><a href="/guides/en/open-work-links-in-chrome/">How to open work links in Chrome and keep Safari for everything else</a></li><li><a href="/guides/en/bookmark-sync-vs-import/">Importing bookmarks vs. syncing them on a Mac</a></li><li><a href="/en/sync-safari-chrome-bookmarks/">How to sync Safari and Chrome bookmarks on a Mac</a></li></ul></nav></article></main><footer class="guide-footer"><div class="nav-container"><a class="brand" href="/en/"><img src="/assets/BrowSync.png" width="32" height="32" alt=""><span>BrowSync</span></a><nav><a href="/guides/en/">Guides</a><a href="/en/#download">Download</a><a href="/privacy.html">Privacy</a></nav></div></footer>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5f9c59fa189c400f99faba5963a2dde9"}'></script>
 <!-- End Cloudflare Web Analytics -->

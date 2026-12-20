@@ -1,47 +1,27 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ja" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mac で Safari と Chrome を使い分ける：BrowSync ガイド | BrowSync</title><meta name="description" content="仕事とプライベートのブラウザを分けたまま、必要なリンクやブックマークだけを扱えます。"><link rel="canonical" href="https://browsync.ct106.com/guides/ja/">
-<link rel="alternate" hreflang="en" href="https://browsync.ct106.com/guides/en/">
+
+
+
+<meta property="og:type" content="article"><meta property="og:title" content="Mac で Safari と Chrome を使い分ける：BrowSync ガイド"><meta property="og:description" content="仕事とプライベートのブラウザを分けたまま、必要なリンクやブックマークだけを扱えます。"><meta property="og:url" content="https://browsync.ct106.com/guides/ja/">
+<link rel="stylesheet" href="/guides/site.css">
+<link rel="icon" href="/assets/BrowSync.png" type="image/png">
+<script>document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";</script><link rel="alternate" hreflang="en" href="https://browsync.ct106.com/guides/en/">
 <link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/guides/zh/">
 <link rel="alternate" hreflang="ja" href="https://browsync.ct106.com/guides/ja/">
-<meta property="og:type" content="article"><meta property="og:title" content="Mac で Safari と Chrome を使い分ける：BrowSync ガイド"><meta property="og:description" content="仕事とプライベートのブラウザを分けたまま、必要なリンクやブックマークだけを扱えます。"><meta property="og:url" content="https://browsync.ct106.com/guides/ja/">
-<style>
-    :root{color-scheme:light dark;--bg:#f6f8fc;--panel:#fff;--ink:#14233b;--muted:#465674;--line:#d7deec;--link:#124ca4;--action:#174eab}
-    @media(prefers-color-scheme:dark){:root{--bg:#101828;--panel:#172235;--ink:#edf2fc;--muted:#b6c4dd;--line:#3a4961;--link:#a8c9ff;--action:#174eab}}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
-    main,header,footer{width:min(100% - 2rem,52rem);margin:auto}
-    header,footer{padding:1.25rem 0}
-    a{color:var(--link);text-underline-offset:.2em}
-    header a{font-weight:750}
-    h1,h2,h3{line-height:1.15}
-    h1{font-size:clamp(2.25rem,7vw,4rem);letter-spacing:-.045em;margin:.4em 0 .35em}
-    h2{margin:2.2rem 0 .7rem;font-size:1.65rem}
-    .kicker{color:var(--muted);font-weight:700;margin:1.5rem 0 0}
-    .lead{font-size:1.16rem;color:var(--muted)}
-    .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0}
-    .actions a{padding:.65rem .95rem;border-radius:.65rem;border:1px solid var(--line);font-weight:650;background:var(--panel)}
-    .actions .primary{background:var(--action);color:#fff;border-color:transparent}
-    figure{margin:1.5rem 0}
-    .screen{aspect-ratio:2.75;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:.85rem}
-    .screen img{display:block;width:100%;height:auto}
-    figcaption{font-size:.9rem;color:var(--muted);margin:.5rem 0}
-    ol{padding-left:1.5rem}
-    li{padding-left:.2rem;margin-bottom:.85rem}
-    .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
-    .plans section{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;padding:1rem}
-    .plans h3,.plans p{margin:.2rem 0}
-    @media(max-width:34rem){.plans{grid-template-columns:1fr}}
-  </style></head><body>
-<header><a href="/en/">BrowSync for Mac</a> · <a lang="en" hreflang="en" href="/guides/en/">English</a> · <a lang="zh-Hans" hreflang="zh-Hans" href="/guides/zh/">简体中文</a></header>
-<main><article><h1>Mac で Safari と Chrome を使い分ける：BrowSync ガイド</h1><p class="lead">仕事とプライベートのブラウザを分けたまま、必要なリンクやブックマークだけを扱えます。</p>
+<link rel="alternate" hreflang="de" href="https://browsync.ct106.com/guides/de/">
+<link rel="alternate" hreflang="es" href="https://browsync.ct106.com/guides/es/">
+<link rel="alternate" hreflang="fr" href="https://browsync.ct106.com/guides/fr/">
+<link rel="alternate" hreflang="it" href="https://browsync.ct106.com/guides/it/">
+<link rel="alternate" hreflang="ko" href="https://browsync.ct106.com/guides/ko/">
+</head><body>
+<header class="guide-header"><div class="nav-container"><a class="brand" href="/en/"><img src="/assets/BrowSync.png" width="32" height="32" alt=""><span>BrowSync</span></a><nav class="nav-links site-links"><a href="/en/#features">機能</a><a href="/en/#browsers">対応ブラウザ</a><a href="/en/#plans">プラン比較</a><a href="/en/#download">ダウンロード</a><a href="/guides/ja/" aria-current="page">ガイド</a></nav><div class="controls"><details class="locale-menu"><summary class="toggle-btn">日本語</summary><div class="locale-panel"><a href="/guides/en/" hreflang="en" lang="en">English</a><a href="/guides/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/guides/ja/" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="/guides/de/" hreflang="de" lang="de">Deutsch</a><a href="/guides/es/" hreflang="es" lang="es">Español</a><a href="/guides/fr/" hreflang="fr" lang="fr">Français</a><a href="/guides/it/" hreflang="it" lang="it">Italiano</a><a href="/guides/ko/" hreflang="ko" lang="ko">한국어</a></div></details></div></div></header>
+<main class="guide"><nav class="trail" aria-label="ガイド"><a href="/en/">ホーム</a><span aria-hidden="true">›</span><a href="/guides/ja/">ガイド</a></nav><article><h1>Mac で Safari と Chrome を使い分ける：BrowSync ガイド</h1><p class="app-intro">BrowSync は複数のブラウザを使い分ける人のための Mac アプリです。リンクをルールで振り分け、必要なブックマークを同じ Mac 上で同期できます。</p><p class="lead">仕事とプライベートのブラウザを分けたまま、必要なリンクやブックマークだけを扱えます。</p><figure class="guide-figure"><div class="screen"><img src="/screenshots/en/as1.jpg" width="2880" height="1800" alt="BrowSync の公式ブラウザ管理画面（英語表示）。Safari、Chrome、Edge が認識されています。" loading="lazy" decoding="async"></div><figcaption>BrowSync の公式ブラウザ管理画面（英語表示）。Safari、Chrome、Edge が認識されています。</figcaption></figure><aside class="guide-note"><h2>準備するもの</h2><p>Mac App Store から BrowSync をインストールします。Safari と Chrome が起動できることを確認し、ブックマーク同期には対応する拡張機能も導入します。</p></aside>
 <section><h2>仕事のサイトだけ Chrome で開く</h2><p>メールやメモから開くリンクを、サイトに応じて Chrome と Safari に振り分けます。ブラウザ内ですでに開いているタブを移す機能ではありません。</p></section>
 <section><h2>共有するブックマークを絞る</h2><p>両方のブラウザに専用フォルダを用意すれば、共有したいブックマークだけを同期できます。はじめはテスト用のリンクを 1 件入れて試します。</p></section>
 <section><h2>まずは無料の手動同期</h2><p>Safari と Chrome の 2 つなら手動同期を無料で試せます。毎回操作せず同期したい場合は Pro の自動同期を使います。</p></section>
-
-<nav><h2>BrowSync ガイド</h2><ul><li><a href="/guides/ja/open-work-links-in-chrome/">Mac で仕事のリンクは Chrome、ほかは Safari で開く方法</a></li><li><a href="/guides/ja/bookmark-sync-vs-import/">Mac のブックマークはインポートと同期のどちらが便利？</a></li><li><a href="/guides/ja/sync-safari-chrome-bookmarks/">Mac で Safari と Chrome のブックマークを同期する方法</a></li></ul></nav>
-<div class="actions"><a class="primary" href="https://apps.apple.com/app/id6784604835?mt=12">Mac App Store で入手</a></div>
-</article></main><footer><a href="/en/">BrowSync for Mac</a></footer>
+<section class="guide-end"><h2>次に試すこと</h2><p>まずリンクまたはブックマークを 1 件だけ試してください。結果が確認できたら、必要に応じてルールやフォルダの範囲を広げます。</p></section><div class="actions"><a class="btn-primary" href="https://apps.apple.com/app/id6784604835?mt=12">Mac App Store</a></div><nav class="related"><h2>ガイド</h2><ul><li><a href="/guides/ja/open-work-links-in-chrome/">Mac で仕事のリンクは Chrome、ほかは Safari で開く方法</a></li><li><a href="/guides/ja/bookmark-sync-vs-import/">Mac のブックマークはインポートと同期のどちらが便利？</a></li><li><a href="/guides/ja/sync-safari-chrome-bookmarks/">Mac で Safari と Chrome のブックマークを同期する方法</a></li></ul></nav></article></main><footer class="guide-footer"><div class="nav-container"><a class="brand" href="/en/"><img src="/assets/BrowSync.png" width="32" height="32" alt=""><span>BrowSync</span></a><nav><a href="/guides/ja/">ガイド</a><a href="/en/#download">ダウンロード</a><a href="/privacy.html">プライバシー</a></nav></div></footer>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5f9c59fa189c400f99faba5963a2dde9"}'></script>
 <!-- End Cloudflare Web Analytics -->

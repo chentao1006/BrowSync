@@ -1,47 +1,27 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="zh-Hans" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>同览使用指南：让 Mac 上的 Safari 和 Chrome 分工合作 | BrowSync</title><meta name="description" content="不必选定一个浏览器。工作和个人环境可以分开，只共享你想共享的内容。"><link rel="canonical" href="https://browsync.ct106.com/guides/zh/">
-<link rel="alternate" hreflang="en" href="https://browsync.ct106.com/guides/en/">
+
+
+
+<meta property="og:type" content="article"><meta property="og:title" content="同览使用指南：让 Mac 上的 Safari 和 Chrome 分工合作"><meta property="og:description" content="不必选定一个浏览器。工作和个人环境可以分开，只共享你想共享的内容。"><meta property="og:url" content="https://browsync.ct106.com/guides/zh/">
+<link rel="stylesheet" href="/guides/site.css">
+<link rel="icon" href="/assets/BrowSync.png" type="image/png">
+<script>document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";</script><link rel="alternate" hreflang="en" href="https://browsync.ct106.com/guides/en/">
 <link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/guides/zh/">
 <link rel="alternate" hreflang="ja" href="https://browsync.ct106.com/guides/ja/">
-<meta property="og:type" content="article"><meta property="og:title" content="同览使用指南：让 Mac 上的 Safari 和 Chrome 分工合作"><meta property="og:description" content="不必选定一个浏览器。工作和个人环境可以分开，只共享你想共享的内容。"><meta property="og:url" content="https://browsync.ct106.com/guides/zh/">
-<style>
-    :root{color-scheme:light dark;--bg:#f6f8fc;--panel:#fff;--ink:#14233b;--muted:#465674;--line:#d7deec;--link:#124ca4;--action:#174eab}
-    @media(prefers-color-scheme:dark){:root{--bg:#101828;--panel:#172235;--ink:#edf2fc;--muted:#b6c4dd;--line:#3a4961;--link:#a8c9ff;--action:#174eab}}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
-    main,header,footer{width:min(100% - 2rem,52rem);margin:auto}
-    header,footer{padding:1.25rem 0}
-    a{color:var(--link);text-underline-offset:.2em}
-    header a{font-weight:750}
-    h1,h2,h3{line-height:1.15}
-    h1{font-size:clamp(2.25rem,7vw,4rem);letter-spacing:-.045em;margin:.4em 0 .35em}
-    h2{margin:2.2rem 0 .7rem;font-size:1.65rem}
-    .kicker{color:var(--muted);font-weight:700;margin:1.5rem 0 0}
-    .lead{font-size:1.16rem;color:var(--muted)}
-    .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0}
-    .actions a{padding:.65rem .95rem;border-radius:.65rem;border:1px solid var(--line);font-weight:650;background:var(--panel)}
-    .actions .primary{background:var(--action);color:#fff;border-color:transparent}
-    figure{margin:1.5rem 0}
-    .screen{aspect-ratio:2.75;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:.85rem}
-    .screen img{display:block;width:100%;height:auto}
-    figcaption{font-size:.9rem;color:var(--muted);margin:.5rem 0}
-    ol{padding-left:1.5rem}
-    li{padding-left:.2rem;margin-bottom:.85rem}
-    .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
-    .plans section{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;padding:1rem}
-    .plans h3,.plans p{margin:.2rem 0}
-    @media(max-width:34rem){.plans{grid-template-columns:1fr}}
-  </style></head><body>
-<header><a href="/">同览 BrowSync</a> · <a lang="en" hreflang="en" href="/guides/en/">English</a> · <a lang="ja" hreflang="ja" href="/guides/ja/">日本語</a></header>
-<main><article><h1>同览使用指南：让 Mac 上的 Safari 和 Chrome 分工合作</h1><p class="lead">不必选定一个浏览器。工作和个人环境可以分开，只共享你想共享的内容。</p>
+<link rel="alternate" hreflang="de" href="https://browsync.ct106.com/guides/de/">
+<link rel="alternate" hreflang="es" href="https://browsync.ct106.com/guides/es/">
+<link rel="alternate" hreflang="fr" href="https://browsync.ct106.com/guides/fr/">
+<link rel="alternate" hreflang="it" href="https://browsync.ct106.com/guides/it/">
+<link rel="alternate" hreflang="ko" href="https://browsync.ct106.com/guides/ko/">
+</head><body>
+<header class="guide-header"><div class="nav-container"><a class="brand" href="/"><img src="/assets/BrowSync.png" width="32" height="32" alt=""><span>同览 BrowSync</span></a><nav class="nav-links site-links"><a href="/#features">功能体验</a><a href="/#browsers">支持浏览器</a><a href="/#plans">版本对比</a><a href="/#download">立即下载</a><a href="/guides/zh/" aria-current="page">使用指南</a></nav><div class="controls"><details class="locale-menu"><summary class="toggle-btn">简体中文</summary><div class="locale-panel"><a href="/guides/en/" hreflang="en" lang="en">English</a><a href="/guides/zh/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a><a href="/guides/ja/" hreflang="ja" lang="ja">日本語</a><a href="/guides/de/" hreflang="de" lang="de">Deutsch</a><a href="/guides/es/" hreflang="es" lang="es">Español</a><a href="/guides/fr/" hreflang="fr" lang="fr">Français</a><a href="/guides/it/" hreflang="it" lang="it">Italiano</a><a href="/guides/ko/" hreflang="ko" lang="ko">한국어</a></div></details></div></div></header>
+<main class="guide"><nav class="trail" aria-label="使用指南"><a href="/">首页</a><span aria-hidden="true">›</span><a href="/guides/zh/">使用指南</a></nav><article><h1>同览使用指南：让 Mac 上的 Safari 和 Chrome 分工合作</h1><p class="app-intro">同览是一款给 Mac 多浏览器用户用的工具。它能把链接按规则交给合适的浏览器，也能在同一台 Mac 上同步选定的书签。</p><p class="lead">不必选定一个浏览器。工作和个人环境可以分开，只共享你想共享的内容。</p><figure class="guide-figure"><div class="screen"><img src="/screenshots/en/as1.jpg" width="2880" height="1800" alt="同览官方浏览器管理界面：Mac 应用可以识别 Safari、Chrome 和 Edge。图中为英文界面。" loading="lazy" decoding="async"></div><figcaption>同览官方浏览器管理界面：Mac 应用可以识别 Safari、Chrome 和 Edge。图中为英文界面。</figcaption></figure><aside class="guide-note"><h2>开始之前</h2><p>从 Mac App Store 安装并打开同览，确认 Safari 和 Chrome 都能正常使用。要同步书签的话，还需在相应浏览器启用同览扩展。</p></aside>
 <section><h2>链接交给合适的浏览器</h2><p>工作站点用 Chrome，其他链接用 Safari。从邮件、备忘录等应用打开链接时，由同览按规则选择。</p></section>
 <section><h2>只同步指定的书签文件夹</h2><p>如果不想把两边的书签混在一起，给两个浏览器各选一个同步文件夹，先拿一条测试书签验证。</p></section>
 <section><h2>先试手动同步</h2><p>免费版支持两个浏览器之间手动同步书签，例如 Safari 和 Chrome；想省掉每次点同步的动作，再考虑 Pro。</p></section>
-
-<nav><h2>同览使用指南</h2><ul><li><a href="/guides/zh/open-work-links-in-chrome/">Mac 怎么让工作链接用 Chrome 打开，其他链接走 Safari？</a></li><li><a href="/guides/zh/bookmark-sync-vs-import/">Safari 和 Chrome 的书签：什么时候导入，什么时候同步？</a></li><li><a href="/guides/zh/sync-safari-chrome-bookmarks/">Mac 上 Safari 和 Chrome 的书签怎么同步？</a></li></ul></nav>
-<div class="actions"><a class="primary" href="https://apps.apple.com/app/id6784604835?mt=12">在 Mac App Store 获取同览</a></div>
-</article></main><footer><a href="/">同览 BrowSync</a></footer>
+<section class="guide-end"><h2>接下来怎么做</h2><p>先只试一个链接或一个书签。等确认链接去对了浏览器，或者书签出现在目标文件夹里，再扩大规则或同步范围。</p></section><div class="actions"><a class="btn-primary" href="https://apps.apple.com/app/id6784604835?mt=12">Mac App Store</a></div><nav class="related"><h2>使用指南</h2><ul><li><a href="/guides/zh/open-work-links-in-chrome/">Mac 怎么让工作链接用 Chrome 打开，其他链接走 Safari？</a></li><li><a href="/guides/zh/bookmark-sync-vs-import/">Safari 和 Chrome 的书签：什么时候导入，什么时候同步？</a></li><li><a href="/guides/zh/sync-safari-chrome-bookmarks/">Mac 上 Safari 和 Chrome 的书签怎么同步？</a></li></ul></nav></article></main><footer class="guide-footer"><div class="nav-container"><a class="brand" href="/"><img src="/assets/BrowSync.png" width="32" height="32" alt=""><span>同览 BrowSync</span></a><nav><a href="/guides/zh/">使用指南</a><a href="/#download">立即下载</a><a href="/privacy.html">隐私政策</a></nav></div></footer>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5f9c59fa189c400f99faba5963a2dde9"}'></script>
 <!-- End Cloudflare Web Analytics -->
