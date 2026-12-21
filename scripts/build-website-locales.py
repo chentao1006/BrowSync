@@ -90,8 +90,12 @@ def shared(page, lang, copy):
                     f' lang="{tag}" hreflang="{tag}"' + (' aria-current="page"' if code == lang else '') +
                     f'>{native}</a>' for code, (tag, _, native) in LANGS.items())
     # Retain the nav/brand and expose native names via real links, also without JS.
+    story_label = {'en':'Stories','zh':'文章','zh-hans':'文章','zh-hant':'文章','de':'Artikel','es':'Artículos','fr':'Articles','it':'Articoli','ja':'読みもの','ko':'스토리','pt-br':'Artigos'}[lang]
+    story_lang = 'zh' if lang == 'zh' else 'en'
+    story_tag = 'zh-Hans' if story_lang == 'zh' else 'en'
     controls = f'''      <div class="controls">
         <a class="toggle-btn" href="/guides/{lang}/">{copy['guide']}</a>
+        <a class="toggle-btn" href="/blog/{story_lang}/" hreflang="{story_tag}">{story_label}</a>
         <details class="website-languages">
           <summary class="toggle-btn" aria-label="{copy['lang']}">{LANGS[lang][2]} ▾</summary>
           <div role="navigation" aria-label="{copy['lang']}">{links}
