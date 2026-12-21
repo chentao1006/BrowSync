@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,67 +11,31 @@
   <meta property="og:description" content="Try manual bookmark sync for free, or use BrowSync Pro to keep both browsers up to date automatically.">
   <meta property="og:url" content="https://browsync.ct106.com/en/sync-safari-chrome-bookmarks/">
   <title>How to sync Safari and Chrome bookmarks on a Mac | BrowSync</title>
-  <style>
-    :root{color-scheme:light dark;--bg:#f6f8fc;--panel:#fff;--ink:#14233b;--muted:#465674;--line:#d7deec;--link:#124ca4;--action:#174eab}
-    @media(prefers-color-scheme:dark){:root{--bg:#101828;--panel:#172235;--ink:#edf2fc;--muted:#b6c4dd;--line:#3a4961;--link:#a8c9ff;--action:#174eab}}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
-    main,header,footer{width:min(100% - 2rem,52rem);margin:auto}
-    header,footer{padding:1.25rem 0}
-    a{color:var(--link);text-underline-offset:.2em}
-    header a{font-weight:750}
-    h1,h2,h3{line-height:1.15}
-    h1{font-size:clamp(2.25rem,7vw,4rem);letter-spacing:-.045em;margin:.4em 0 .35em}
-    h2{margin:2.2rem 0 .7rem;font-size:1.65rem}
-    .kicker{color:var(--muted);font-weight:700;margin:1.5rem 0 0}
-    .lead{font-size:1.16rem;color:var(--muted)}
-    .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0}
-    .actions a{padding:.65rem .95rem;border-radius:.65rem;border:1px solid var(--line);font-weight:650;background:var(--panel)}
-    .actions .primary{background:var(--action);color:#fff;border-color:transparent}
-    figure{margin:1.5rem 0}
-    .screen{aspect-ratio:2.75;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:.85rem}
-    .screen img{display:block;width:100%;height:auto}
-    figcaption{font-size:.9rem;color:var(--muted);margin:.5rem 0}
-    ol{padding-left:1.5rem}
-    li{padding-left:.2rem;margin-bottom:.85rem}
-    .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
-    .plans section{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;padding:1rem}
-    .plans h3,.plans p{margin:.2rem 0}
-    @media(max-width:34rem){.plans{grid-template-columns:1fr}}
-  </style>
+  <link rel="stylesheet" href="/guides/site.css">
+<link rel="icon" href="/assets/BrowSync.png" type="image/png">
+<script>document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";</script>
+
+
+
+<link rel="alternate" hreflang="en" href="https://browsync.ct106.com/en/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/guides/zh/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="ja" href="https://browsync.ct106.com/guides/ja/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="de" href="https://browsync.ct106.com/guides/de/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="es" href="https://browsync.ct106.com/guides/es/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="fr" href="https://browsync.ct106.com/guides/fr/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="it" href="https://browsync.ct106.com/guides/it/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="ko" href="https://browsync.ct106.com/guides/ko/sync-safari-chrome-bookmarks/">
 </head>
 <body>
-  <header><a href="/en/">BrowSync for Mac</a></header>
-  <main>
-    <article>
-      <p class="kicker">Setup guide · macOS</p>
-      <h1>How to sync Safari and Chrome bookmarks on a Mac</h1>
-      <p class="lead">Save a page in Safari and find it in Chrome on the same Mac. BrowSync keeps the browsers connected without repeatedly exporting and importing bookmark files.</p>
-      <div class="actions">
-        <a class="primary" href="https://apps.apple.com/app/id6784604835?mt=12">Get the Mac app</a>
-        <a href="https://chromewebstore.google.com/detail/browsync/nahmlhblgjnkkcmaiicngaepeepofpkh">Get the Chrome extension</a>
-      </div>
-      <h2>Set up your first sync</h2>
-      <ol>
-        <li><strong>Install and open BrowSync for Mac.</strong> The Chrome extension connects Chrome to the Mac app; it does not sync bookmarks by itself.</li>
-        <li><strong>Connect both browsers.</strong> In Safari, open <strong>Settings → Extensions</strong> and enable BrowSync. In Chrome, install the BrowSync extension in the profile you want to sync. Approve the browser connection in BrowSync if prompted.</li>
-        <li><strong>Choose Safari and Chrome in Bookmark Sync.</strong> Enable <strong>Bookmark Sync</strong> and select both under <strong>Participating Browsers</strong>. If you only want to share a particular folder, set the sync folder for each browser first.</li>
-        <li><strong>Try one bookmark.</strong> Save a test bookmark in Safari, inside the selected folder if you set one. In BrowSync, click <strong>Sync Now</strong>. Review any proposed changes before applying them, then check for the bookmark in Chrome.</li>
-      </ol>
-      <figure>
-        <div class="screen"><img src="/screenshots/en/000002.jpg" width="1500" height="1304" alt="BrowSync on macOS showing the Bookmark Sync switch, participating browsers, and Sync Now"></div>
-        <figcaption>The Bookmark Sync panel in BrowSync for macOS.</figcaption>
-      </figure>
-      <h2>Do I need Pro?</h2>
-      <div class="plans">
-        <section><h3>Free: sync manually</h3><p>Sync bookmarks between up to two browsers with <strong>Sync Now</strong>. Safari and Chrome fit within the free limit.</p></section>
-        <section><h3>Pro: sync automatically</h3><p>Use automatic bookmark sync instead of pressing <strong>Sync Now</strong> each time.</p></section>
-      </div>
-      <h2>If the bookmark doesn’t appear</h2>
-      <p>Check that the Mac app is open, both browser extensions are enabled, and you are looking at the same Chrome profile you connected. If you selected a sync folder, check that the test bookmark was saved inside it.</p>
-      <p>This guide is for Safari and Chrome on the same Mac. BrowSync processes bookmark sync locally.</p>
-    </article>
-  </main>
-  <footer><a href="/en/">Back to BrowSync</a> · <a href="/privacy.html">Privacy</a></footer>
+  <header class="guide-header"><div class="nav-container"><a class="brand" href="/en/"><img src="/assets/BrowSync.png" width="32" height="32" alt=""><span>BrowSync</span></a><nav class="nav-links site-links"><a href="/en/#features">Features</a><a href="/en/#browsers">Browsers</a><a href="/en/#plans">Compare</a><a href="/en/#download">Download</a><a href="/guides/en/" aria-current="location">Guides</a></nav><div class="controls"><details class="locale-menu"><summary class="toggle-btn">English</summary><div class="locale-panel"><a href="/en/sync-safari-chrome-bookmarks/" hreflang="en" lang="en" aria-current="true">English</a><a href="/guides/zh/sync-safari-chrome-bookmarks/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/guides/ja/sync-safari-chrome-bookmarks/" hreflang="ja" lang="ja">日本語</a><a href="/guides/de/sync-safari-chrome-bookmarks/" hreflang="de" lang="de">Deutsch</a><a href="/guides/es/sync-safari-chrome-bookmarks/" hreflang="es" lang="es">Español</a><a href="/guides/fr/sync-safari-chrome-bookmarks/" hreflang="fr" lang="fr">Français</a><a href="/guides/it/sync-safari-chrome-bookmarks/" hreflang="it" lang="it">Italiano</a><a href="/guides/ko/sync-safari-chrome-bookmarks/" hreflang="ko" lang="ko">한국어</a></div></details></div></div></header>
+  <main class="guide"><nav class="trail" aria-label="Guides"><a href="/en/">Home</a><span aria-hidden="true">›</span><a href="/guides/en/">Guides</a></nav><article><h1>How to sync Safari and Chrome bookmarks on a Mac</h1><p class="app-intro">BrowSync is a Mac app for people who use more than one browser. It opens links in the browser you choose and can keep selected bookmarks in sync on the same Mac.</p><p class="lead">Save a page in Safari and find it in Chrome on the same Mac. BrowSync keeps the browsers connected without repeatedly exporting and importing bookmark files.</p><figure class="guide-figure"><div class="screen"><img src="/screenshots/en/as1.jpg" width="2880" height="1800" alt="The official BrowSync browser-management view shows Safari, Chrome and Edge detected by the Mac app." loading="lazy" decoding="async"></div><figcaption>The official BrowSync browser-management view shows Safari, Chrome and Edge detected by the Mac app.</figcaption></figure>
+<section class="source-checked"><h2>Connect Chrome and authorize Safari</h2><p>Open BrowSync and install the <a href="https://chromewebstore.google.com/detail/nahmlhblgjnkkcmaiicngaepeepofpkh">Chrome extension</a> in the Chrome profile you plan to use. On the first connection, approve Chrome in the Mac app. If it was denied, use <strong>Browsers</strong> → <strong>Reauthorize</strong>. In <strong>Bookmark Sync</strong> → <strong>Participating Browsers</strong>, use <strong>Grant Access</strong> by Safari and confirm the preselected <code>~/Library/Safari</code> folder. The Safari folder grant is distinct from enabling the bundled Safari extension for other features.</p></section>
+<section class="source-checked"><h2>Choose the sync scope before starting</h2><p>Create a test folder in each browser. In <strong>Bookmark Sync</strong>, select Safari and Chrome in <strong>Participating Browsers</strong>, then use <strong>Sync Strategy</strong> → <strong>Configure Folders</strong> to set the two folders. Pick <strong>Two-way Merge</strong> for this test and keep <strong>Safe Mode</strong> on. Use <strong>Back Up Now</strong> for the configured folders before expanding to your real bookmarks.</p></section>
+<section class="source-checked"><h2>Run the sync and verify it in Chrome</h2><p>Enable <strong>Enable Bookmark Sync</strong>, add a disposable bookmark in the chosen Safari folder, and click <strong>Sync Now</strong>. Review the target and selected operations, then click <strong>Apply Selected Changes</strong> if they are right. Open the configured Chrome folder to verify. If nothing arrives, check Chrome is open in the authorized profile, the folders still exist, and no change is waiting for approval. Manual sync is free for two browsers; <strong>Real-time Auto Sync</strong> requires Pro.</p></section>
+<div class="actions"><a class="btn-primary" href="https://apps.apple.com/app/id6784604835?mt=12">App Store</a> <a class="btn-secondary" href="https://chromewebstore.google.com/detail/browsync/nahmlhblgjnkkcmaiicngaepeepofpkh">Chrome Web Store</a></div><nav class="related"><h2>Guides</h2><ul><li><a href="/guides/en/">BrowSync guides: make Safari and Chrome work together on Mac</a></li><li><a href="/guides/en/open-work-links-in-chrome/">How to open work links in Chrome and keep Safari for everything else</a></li><li><a href="/guides/en/bookmark-sync-vs-import/">Importing bookmarks vs. syncing them on a Mac</a></li></ul></nav></article></main>
+  <footer class="guide-footer"><div class="nav-container"><a class="brand" href="/en/"><img src="/assets/BrowSync.png" width="32" height="32" alt=""><span>BrowSync</span></a><nav><a href="/guides/en/">Guides</a><a href="/en/#download">Download</a><a href="/privacy.html">Privacy</a></nav></div></footer>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5f9c59fa189c400f99faba5963a2dde9"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>

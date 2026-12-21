@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac 怎么让工作链接用 Chrome 打开，其他链接走 Safari？ | BrowSync</title><meta name="description" content="从 Slack 或邮件点工作链接时，不必再手动复制到 Chrome。"><link rel="canonical" href="https://browsync.ct106.com/guides/zh/open-work-links-in-chrome/">
+
+
+
+<meta property="og:type" content="article"><meta property="og:title" content="Mac 怎么让工作链接用 Chrome 打开，其他链接走 Safari？"><meta property="og:description" content="从 Slack 或邮件点工作链接时，不必再手动复制到 Chrome。"><meta property="og:url" content="https://browsync.ct106.com/guides/zh/open-work-links-in-chrome/">
+<link rel="stylesheet" href="/guides/site.css">
+<link rel="icon" href="/assets/BrowSync.png" type="image/png">
+<script>document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";</script><link rel="alternate" hreflang="en" href="https://browsync.ct106.com/guides/en/open-work-links-in-chrome/">
+<link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/guides/zh/open-work-links-in-chrome/">
+<link rel="alternate" hreflang="ja" href="https://browsync.ct106.com/guides/ja/open-work-links-in-chrome/">
+<link rel="alternate" hreflang="de" href="https://browsync.ct106.com/guides/de/open-work-links-in-chrome/">
+<link rel="alternate" hreflang="es" href="https://browsync.ct106.com/guides/es/open-work-links-in-chrome/">
+<link rel="alternate" hreflang="fr" href="https://browsync.ct106.com/guides/fr/open-work-links-in-chrome/">
+<link rel="alternate" hreflang="it" href="https://browsync.ct106.com/guides/it/open-work-links-in-chrome/">
+<link rel="alternate" hreflang="ko" href="https://browsync.ct106.com/guides/ko/open-work-links-in-chrome/">
+</head><body>
+<header class="guide-header"><div class="nav-container"><a class="brand" href="/"><img src="/assets/BrowSync.png" width="32" height="32" alt=""><span>同览 BrowSync</span></a><nav class="nav-links site-links"><a href="/#features">功能体验</a><a href="/#browsers">支持浏览器</a><a href="/#plans">版本对比</a><a href="/#download">立即下载</a><a href="/guides/zh/" aria-current="location">使用指南</a></nav><div class="controls"><details class="locale-menu"><summary class="toggle-btn">简体中文</summary><div class="locale-panel"><a href="/guides/en/open-work-links-in-chrome/" hreflang="en" lang="en">English</a><a href="/guides/zh/open-work-links-in-chrome/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a><a href="/guides/ja/open-work-links-in-chrome/" hreflang="ja" lang="ja">日本語</a><a href="/guides/de/open-work-links-in-chrome/" hreflang="de" lang="de">Deutsch</a><a href="/guides/es/open-work-links-in-chrome/" hreflang="es" lang="es">Español</a><a href="/guides/fr/open-work-links-in-chrome/" hreflang="fr" lang="fr">Français</a><a href="/guides/it/open-work-links-in-chrome/" hreflang="it" lang="it">Italiano</a><a href="/guides/ko/open-work-links-in-chrome/" hreflang="ko" lang="ko">한국어</a></div></details></div></div></header>
+<main class="guide"><nav class="trail" aria-label="使用指南"><a href="/">首页</a><span aria-hidden="true">›</span><a href="/guides/zh/">使用指南</a></nav><article><h1>Mac 怎么让工作链接用 Chrome 打开，其他链接走 Safari？</h1><p class="app-intro">同览是一款给 Mac 多浏览器用户用的工具。它能把链接按规则交给合适的浏览器，也能在同一台 Mac 上同步选定的书签。</p><p class="lead">从 Slack 或邮件点工作链接时，不必再手动复制到 Chrome。</p><figure class="guide-figure"><div class="screen"><img src="/screenshots/en/000001.jpg" width="1500" height="1304" alt="同览实际的「链接分流」界面，图中为英文。先选兜底浏览器，再为规则指定目标。" loading="lazy" decoding="async"></div><figcaption>同览实际的「链接分流」界面，图中为英文。先选兜底浏览器，再为规则指定目标。</figcaption></figure>
+<section class="source-checked"><h2>分别设置系统默认和同览兜底</h2><p>在同览打开<strong>链接分流</strong>，开启<strong>启用分流</strong>。若出现提示横幅，点<strong>设为默认</strong>并在系统提示里确认，让 macOS 把外部链接交给同览。回到规则列表，把<strong>默认浏览器</strong>设为 Safari；这是没命中规则时的兜底，不是 macOS 的默认设置。</p></section>
+<section class="source-checked"><h2>添加一条精确匹配的规则</h2><p>点<strong>添加第一条规则</strong>，如果已有规则就点<strong>添加规则</strong>。<strong>目标浏览器</strong>选 Chrome，点<strong>添加条件</strong>，选<strong>域名</strong>→<strong>等于</strong>，填 <code>docs.google.com</code>，不含协议或斜杠。点<strong>保存</strong>并保持该规则开启。如果前面有更宽泛的规则，把这条移到它上面。</p></section>
+<section class="source-checked"><h2>从浏览器之外验证</h2><p>从备忘录或邮件分别点击 <code>https://docs.google.com/</code> 和 <code>https://example.com/</code>，前者应在 Chrome 打开，后者应在 Safari 打开。遇到跳转链接，先核对点下时的原始域名。浏览器已有标签页里的普通跳转不走系统分流。</p></section>
+<div class="actions"><a class="btn-primary" href="https://apps.apple.com/app/id6784604835?mt=12">Mac App Store</a></div><nav class="related"><h2>使用指南</h2><ul><li><a href="/guides/zh/">同览使用指南：让 Mac 上的 Safari 和 Chrome 分工合作</a></li><li><a href="/guides/zh/bookmark-sync-vs-import/">Safari 和 Chrome 的书签：什么时候导入，什么时候同步？</a></li><li><a href="/guides/zh/sync-safari-chrome-bookmarks/">Mac 上 Safari 和 Chrome 的书签怎么同步？</a></li></ul></nav></article></main><footer class="guide-footer"><div class="nav-container"><a class="brand" href="/"><img src="/assets/BrowSync.png" width="32" height="32" alt=""><span>同览 BrowSync</span></a><nav><a href="/guides/zh/">使用指南</a><a href="/#download">立即下载</a><a href="/privacy.html">隐私政策</a></nav></div></footer>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5f9c59fa189c400f99faba5963a2dde9"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body></html>

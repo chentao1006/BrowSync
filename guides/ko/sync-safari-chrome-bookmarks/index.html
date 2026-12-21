@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Safari에 저장한 북마크를 같은 Mac의 Chrome에서 확인하세요.">
+  <link rel="canonical" href="https://browsync.ct106.com/guides/ko/sync-safari-chrome-bookmarks/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BrowSync">
+  <meta property="og:title" content="Mac에서 Safari와 Chrome 북마크를 동기화하는 방법">
+  <meta property="og:description" content="Safari에 저장한 북마크를 같은 Mac의 Chrome에서 확인하세요.">
+  <meta property="og:url" content="https://browsync.ct106.com/guides/ko/sync-safari-chrome-bookmarks/">
+  <title>Mac에서 Safari와 Chrome 북마크를 동기화하는 방법 | BrowSync</title>
+  <link rel="stylesheet" href="/guides/site.css">
+<link rel="icon" href="/assets/BrowSync.png" type="image/png">
+<script>document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";</script>
+
+
+
+<link rel="alternate" hreflang="en" href="https://browsync.ct106.com/en/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/guides/zh/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="ja" href="https://browsync.ct106.com/guides/ja/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="de" href="https://browsync.ct106.com/guides/de/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="es" href="https://browsync.ct106.com/guides/es/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="fr" href="https://browsync.ct106.com/guides/fr/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="it" href="https://browsync.ct106.com/guides/it/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="ko" href="https://browsync.ct106.com/guides/ko/sync-safari-chrome-bookmarks/">
+</head>
+<body>
+  <header class="guide-header"><div class="nav-container"><a class="brand" href="/en/"><img src="/assets/BrowSync.png" width="32" height="32" alt=""><span>BrowSync</span></a><nav class="nav-links site-links"><a href="/en/#features">기능</a><a href="/en/#browsers">브라우저</a><a href="/en/#plans">요금제</a><a href="/en/#download">다운로드</a><a href="/guides/ko/" aria-current="location">가이드</a></nav><div class="controls"><details class="locale-menu"><summary class="toggle-btn">한국어</summary><div class="locale-panel"><a href="/en/sync-safari-chrome-bookmarks/" hreflang="en" lang="en">English</a><a href="/guides/zh/sync-safari-chrome-bookmarks/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/guides/ja/sync-safari-chrome-bookmarks/" hreflang="ja" lang="ja">日本語</a><a href="/guides/de/sync-safari-chrome-bookmarks/" hreflang="de" lang="de">Deutsch</a><a href="/guides/es/sync-safari-chrome-bookmarks/" hreflang="es" lang="es">Español</a><a href="/guides/fr/sync-safari-chrome-bookmarks/" hreflang="fr" lang="fr">Français</a><a href="/guides/it/sync-safari-chrome-bookmarks/" hreflang="it" lang="it">Italiano</a><a href="/guides/ko/sync-safari-chrome-bookmarks/" hreflang="ko" lang="ko" aria-current="true">한국어</a></div></details></div></div></header>
+  <main class="guide"><nav class="trail" aria-label="가이드"><a href="/en/">홈</a><span aria-hidden="true">›</span><a href="/guides/ko/">가이드</a></nav><article><h1>Mac에서 Safari와 Chrome 북마크를 동기화하는 방법</h1><p class="app-intro">BrowSync는 여러 브라우저를 함께 쓰는 Mac 사용자를 위한 앱입니다. 링크를 규칙에 따라 열고 북마크를 Mac 안에서 동기화할 수 있습니다.</p><p class="lead">Safari에 저장한 북마크를 같은 Mac의 Chrome에서 확인하세요.</p><figure class="guide-figure"><div class="screen"><img src="/screenshots/en/as1.jpg" width="2880" height="1800" alt="BrowSync의 브라우저 목록입니다. 영문 화면에서 Safari와 Chrome이 인식된 상태를 확인할 수 있습니다." loading="lazy" decoding="async"></div><figcaption>BrowSync의 브라우저 목록입니다. 영문 화면에서 Safari와 Chrome이 인식된 상태를 확인할 수 있습니다.</figcaption></figure>
+<section class="source-checked"><h2>Chrome 연결과 Safari 권한 허용</h2><p>동기화할 프로필에 <a href="https://chromewebstore.google.com/detail/nahmlhblgjnkkcmaiicngaepeepofpkh">Chrome 확장 프로그램</a>을 설치하고 Mac 앱에서 처음 연결을 승인합니다. 거부한 경우 <strong>브라우저</strong> → <strong>다시 승인</strong>를 사용하세요. <strong>북마크 동기화</strong> → <strong>참여 브라우저</strong>의 Safari 옆 <strong>접근 허용</strong>를 누르고 <code>~/Library/Safari</code>를 확인합니다. Safari 확장 프로그램과 별개의 권한입니다.</p></section>
+<section class="source-checked"><h2>동기화 범위 먼저 정하기</h2><p>두 브라우저에 테스트 폴더를 만든 뒤 <strong>참여 브라우저</strong>에서 Safari와 Chrome을 선택합니다. <strong>동기화 전략</strong> → <strong>폴더 설정</strong>에서 각 폴더를 지정합니다. 이번에는 <strong>양방향 병합</strong>와 <strong>안전 모드</strong>를 사용하세요. 범위를 넓히기 전 <strong>지금 백업</strong>로 백업합니다.</p></section>
+<section class="source-checked"><h2>동기화 후 Chrome에서 확인</h2><p><strong>북마크 동기화 활성화</strong>를 켜고 Safari의 지정 폴더에 테스트 북마크를 만든 뒤 <strong>지금 동기화</strong>를 누릅니다. 대상과 변경 내용을 검토하고 <strong>선택한 변경 사항 적용</strong>를 누릅니다. Chrome 폴더에 없다면 프로필, 폴더, 승인 대기 중인 변경을 확인하세요. 두 브라우저 수동 동기화는 무료이며 <strong>실시간 자동 동기화</strong>에는 Pro가 필요합니다.</p></section>
+<div class="actions"><a class="btn-primary" href="https://apps.apple.com/app/id6784604835?mt=12">Mac App Store</a> <a class="btn-secondary" href="https://chromewebstore.google.com/detail/browsync/nahmlhblgjnkkcmaiicngaepeepofpkh">Chrome Web Store</a></div><nav class="related"><h2>가이드</h2><ul><li><a href="/guides/ko/">Mac에서 Safari와 Chrome 함께 쓰기: BrowSync 가이드</a></li><li><a href="/guides/ko/open-work-links-in-chrome/">Mac에서 업무 링크만 Chrome으로 열고 나머지는 Safari로 여는 방법</a></li><li><a href="/guides/ko/bookmark-sync-vs-import/">Mac 북마크: 가져오기와 동기화 중 무엇을 써야 할까요?</a></li></ul></nav></article></main>
+  <footer class="guide-footer"><div class="nav-container"><a class="brand" href="/en/"><img src="/assets/BrowSync.png" width="32" height="32" alt=""><span>BrowSync</span></a><nav><a href="/guides/ko/">가이드</a><a href="/en/#download">다운로드</a><a href="/privacy.html">개인정보 보호</a></nav></div></footer>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5f9c59fa189c400f99faba5963a2dde9"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

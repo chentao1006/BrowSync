@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guarda un enlace en Safari y comprueba que también aparece en Chrome, en el mismo Mac.">
+  <link rel="canonical" href="https://browsync.ct106.com/guides/es/sync-safari-chrome-bookmarks/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BrowSync">
+  <meta property="og:title" content="Cómo sincronizar marcadores de Safari y Chrome en Mac">
+  <meta property="og:description" content="Guarda un enlace en Safari y comprueba que también aparece en Chrome, en el mismo Mac.">
+  <meta property="og:url" content="https://browsync.ct106.com/guides/es/sync-safari-chrome-bookmarks/">
+  <title>Cómo sincronizar marcadores de Safari y Chrome en Mac | BrowSync</title>
+  <link rel="stylesheet" href="/guides/site.css">
+<link rel="icon" href="/assets/BrowSync.png" type="image/png">
+<script>document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";</script>
+
+
+
+<link rel="alternate" hreflang="en" href="https://browsync.ct106.com/en/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/guides/zh/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="ja" href="https://browsync.ct106.com/guides/ja/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="de" href="https://browsync.ct106.com/guides/de/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="es" href="https://browsync.ct106.com/guides/es/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="fr" href="https://browsync.ct106.com/guides/fr/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="it" href="https://browsync.ct106.com/guides/it/sync-safari-chrome-bookmarks/">
+<link rel="alternate" hreflang="ko" href="https://browsync.ct106.com/guides/ko/sync-safari-chrome-bookmarks/">
+</head>
+<body>
+  <header class="guide-header"><div class="nav-container"><a class="brand" href="/en/"><img src="/assets/BrowSync.png" width="32" height="32" alt=""><span>BrowSync</span></a><nav class="nav-links site-links"><a href="/en/#features">Funciones</a><a href="/en/#browsers">Navegadores</a><a href="/en/#plans">Planes</a><a href="/en/#download">Descargar</a><a href="/guides/es/" aria-current="location">Guías</a></nav><div class="controls"><details class="locale-menu"><summary class="toggle-btn">Español</summary><div class="locale-panel"><a href="/en/sync-safari-chrome-bookmarks/" hreflang="en" lang="en">English</a><a href="/guides/zh/sync-safari-chrome-bookmarks/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/guides/ja/sync-safari-chrome-bookmarks/" hreflang="ja" lang="ja">日本語</a><a href="/guides/de/sync-safari-chrome-bookmarks/" hreflang="de" lang="de">Deutsch</a><a href="/guides/es/sync-safari-chrome-bookmarks/" hreflang="es" lang="es" aria-current="true">Español</a><a href="/guides/fr/sync-safari-chrome-bookmarks/" hreflang="fr" lang="fr">Français</a><a href="/guides/it/sync-safari-chrome-bookmarks/" hreflang="it" lang="it">Italiano</a><a href="/guides/ko/sync-safari-chrome-bookmarks/" hreflang="ko" lang="ko">한국어</a></div></details></div></div></header>
+  <main class="guide"><nav class="trail" aria-label="Guías"><a href="/en/">Inicio</a><span aria-hidden="true">›</span><a href="/guides/es/">Guías</a></nav><article><h1>Cómo sincronizar marcadores de Safari y Chrome en Mac</h1><p class="app-intro">BrowSync es una app para macOS pensada para quienes alternan entre navegadores. Permite abrir enlaces según reglas y sincronizar marcadores localmente.</p><p class="lead">Guarda un enlace en Safari y comprueba que también aparece en Chrome, en el mismo Mac.</p><figure class="guide-figure"><div class="screen"><img src="/screenshots/en/as1.jpg" width="2880" height="1800" alt="Vista de navegadores de BrowSync (interfaz en inglés). Comprueba que aparecen Safari y Chrome." loading="lazy" decoding="async"></div><figcaption>Vista de navegadores de BrowSync (interfaz en inglés). Comprueba que aparecen Safari y Chrome.</figcaption></figure>
+<section class="source-checked"><h2>Conecta Chrome y autoriza Safari</h2><p>Instala la <a href="https://chromewebstore.google.com/detail/nahmlhblgjnkkcmaiicngaepeepofpkh">extensión de Chrome</a> en el perfil que vayas a sincronizar y aprueba la primera conexión en la app para Mac. Si la rechazaste, usa <strong>Navegadores</strong> → <strong>Volver a autorizar</strong>. En <strong>Sincronización de marcadores</strong> → <strong>Navegadores participantes</strong>, pulsa <strong>Conceder acceso</strong> junto a Safari y confirma <code>~/Library/Safari</code>. Este permiso no es la extensión de Safari.</p></section>
+<section class="source-checked"><h2>Define el alcance antes de empezar</h2><p>Crea una carpeta de prueba en cada navegador. Selecciona Safari y Chrome en <strong>Navegadores participantes</strong> y configura ambas carpetas en <strong>Estrategia de sincronización</strong> → <strong>Configurar carpetas</strong>. Para la prueba, usa <strong>Fusion bidireccional</strong> y activa <strong>Modo seguro</strong>. Usa <strong>Hacer copia ahora</strong> antes de ampliar el alcance.</p></section>
+<section class="source-checked"><h2>Sincroniza y comprueba Chrome</h2><p>Activa <strong>Habilitar sincronización de marcadores</strong>, añade un marcador de prueba en la carpeta de Safari y pulsa <strong>Sincronizar ahora</strong>. Revisa el destino y las operaciones antes de pulsar <strong>Aplicar cambios seleccionados</strong>. Si no sale en la carpeta de Chrome, comprueba el perfil, las carpetas y las revisiones pendientes. El modo manual es gratuito para dos navegadores; <strong>Sincronización automática en tiempo real</strong> requiere Pro.</p></section>
+<div class="actions"><a class="btn-primary" href="https://apps.apple.com/app/id6784604835?mt=12">Mac App Store</a> <a class="btn-secondary" href="https://chromewebstore.google.com/detail/browsync/nahmlhblgjnkkcmaiicngaepeepofpkh">Chrome Web Store</a></div><nav class="related"><h2>Guías</h2><ul><li><a href="/guides/es/">Guía de BrowSync en Mac: empieza con Safari y Chrome</a></li><li><a href="/guides/es/open-work-links-in-chrome/">Cómo abrir enlaces de trabajo en Chrome y el resto en Safari en Mac</a></li><li><a href="/guides/es/bookmark-sync-vs-import/">Marcadores en Mac: ¿importarlos o sincronizarlos?</a></li></ul></nav></article></main>
+  <footer class="guide-footer"><div class="nav-container"><a class="brand" href="/en/"><img src="/assets/BrowSync.png" width="32" height="32" alt=""><span>BrowSync</span></a><nav><a href="/guides/es/">Guías</a><a href="/en/#download">Descargar</a><a href="/privacy.html">Privacidad</a></nav></div></footer>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5f9c59fa189c400f99faba5963a2dde9"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

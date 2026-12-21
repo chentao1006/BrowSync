@@ -1,0 +1,19 @@
+Funzioni|Browser|Confronto|Scarica|Guide|Lingua|Indietro|Avanti|Chiudi|Schermata
+App nativa per macOS|Sincronizzazione tra browser e apertura dei link su Mac|Usa Safari, Chrome, Edge, Firefox e altri browser Chromium insieme. Apri i link secondo le tue regole e sincronizza segnalibri, sessioni e schede in tempo reale. I dati restano sul Mac.
+🔗 Browser predefinito e apertura dei link|Imposta BrowSync come browser predefinito per aprire siti e URL in Safari, Chrome, Edge, Firefox o un altro browser secondo le tue regole.
+🔖 Sincronizzazione dei segnalibri tra browser|Sincronizza i segnalibri in tempo reale. Seleziona una cartella per ogni browser senza modificare gli altri segnalibri.
+🔄 Sincronizzazione di sessioni e cookie|Sincronizza cookie, dati dei siti e cache tra Safari, Chrome, Edge e Firefox per mantenere attive le sessioni.
+🔒 Elaborazione locale e privacy|Segnalibri, sessioni e regole dei link vengono elaborati sul Mac. I dati di navigazione non sono inviati ai server BrowSync.
+☁️ Sincronizzazione iCloud tra Mac|Sincronizza impostazioni, regole e schede di BrowSync tra più Mac con iCloud.
+📑 Condivisione di schede tra browser|Condividi la scheda attiva o tutte quelle aperte senza copiare ogni link a mano.
+🌐 Browser supportati|BrowSync riconosce molti browser diffusi e permette di aggiungere quasi tutti quelli basati su Chromium.|Browser personalizzati|Apri la sezione dei browser in BrowSync, scegli di aggiungere un browser e seleziona il suo file .app.
+Gratis o Pro|Entrambe le versioni offrono le funzioni principali. Cambiano modalità di sincronizzazione, limiti e supporto iCloud.|Confronto delle funzioni|Confronta funzioni, sincronizzazione e uso su più dispositivi.
+Regole per i link|Numero di regole attive|Fino a 3 regole|Regole illimitate
+Browser sincronizzati|Browser per segnalibri e sessioni|Fino a 2 browser|Browser illimitati
+Regole per sito|Numero di siti configurabili|Fino a 3 siti|Siti illimitati
+Segnalibri e stato del browser|Sincronizzazione manuale o automatica|Sincronizzazione manuale|Sincronizzazione automatica in tempo reale
+Condivisione delle schede|Scheda attiva o tutte quelle aperte|Solo la scheda attiva|Tutte le schede aperte
+iCloud tra dispositivi|Impostazioni, regole e schede su più Mac|Nessuna sincronizzazione iCloud|Sincronizzazione iCloud di impostazioni, regole e schede
+Gratis|Per iniziare o per un uso occasionale|Sincronizza manualmente segnalibri e stato del browser nei limiti del piano gratuito.
+Consigliato|Pro|Per usare più browser e dispositivi ogni giorno|Configurazione illimitata, sincronizzazione automatica in tempo reale e iCloud tra più Mac.
+Installa BrowSync|Estensioni:|© 2026 BrowSync. Sincronizzazione attenta alla privacy.|Vedi su GitHub|Documentazione|Privacy|Scarica BrowSync dal Mac App Store
