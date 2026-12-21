@@ -321,11 +321,13 @@ enum BookmarkStableConflictDetector {
                 cache[id] = result
                 return result
             }
-            return Dictionary(uniqueKeysWithValues: nodes.map { node in
+            return Dictionary(uniqueKeysWithValues: byID.values.map { node in
                 (node.id, node.parentId.flatMap { path(for: $0) } ?? "root")
             })
         }
 
+        let source = BookmarkIsolation(current: source).visible(source)
+        let target = BookmarkIsolation(current: target).visible(target)
         let sourcePaths = parentPaths(source)
         let targetPaths = parentPaths(target)
         var result: [BookmarkConflict] = []
@@ -752,8 +754,17 @@ enum NativeBookmarkPlanner {
         return normalized(lhs) == normalized(rhs)
     }
 
+    private static func invalidIdentityPlan(_ context: BookmarkNativeTreeContext) -> NativeBookmarkPlan {
+        NSLog("BrowSync warning: refusing bookmark plan with duplicate native IDs")
+        return NativeBookmarkPlan(inputToken: context.inputToken, operations: [],
+            impact: NativeBookmarkImpact(added: 0, removed: 0, moved: 0, modified: 0, total: 0,
+                                         signature: "", destructiveSignature: ""),
+            changes: [], validationError: "ambiguous target bookmark identity", resultingNodes: context.nodes)
+    }
+
     static func makeRemovalPlan(removals: [Bookmark], context: BookmarkNativeTreeContext) -> NativeBookmarkPlan {
-        let existing = Dictionary(uniqueKeysWithValues: context.nodes.map { ($0.id, $0) })
+        let existing = Dictionary(context.nodes.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        guard existing.count == context.nodes.count else { return invalidIdentityPlan(context) }
         var operations: [BookmarkMutationOperation] = []
         var ambiguous = false
         func inScope(_ node: Bookmark) -> Bool {
@@ -804,7 +815,8 @@ enum NativeBookmarkPlanner {
         reviewedReplacements: [String: String] = [:],
         previousVersions: [String: Bookmark] = [:]
     ) -> NativeBookmarkPlan {
-        var existing = Dictionary(uniqueKeysWithValues: context.nodes.map { ($0.id, $0) })
+        var existing = Dictionary(context.nodes.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        guard existing.count == context.nodes.count else { return invalidIdentityPlan(context) }
         let children = Dictionary(grouping: context.nodes) { $0.parentId ?? "" }
         var claimed = Set<String>()
         var resolved = context.sourceToNativeIds.filter { existing[$0.value] != nil }
@@ -1089,7 +1101,8 @@ enum NativeBookmarkPlanner {
     }
 
     static func summarize(context: BookmarkNativeTreeContext, resulting: [String: Bookmark], operations: [BookmarkMutationOperation]) -> NativeBookmarkPlan {
-        let before = Dictionary(uniqueKeysWithValues: context.nodes.map { ($0.id, $0) })
+        let before = Dictionary(context.nodes.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        guard before.count == context.nodes.count else { return invalidIdentityPlan(context) }
         let added = operations.filter { $0.kind == .create }.count
         let removed = operations.filter { $0.kind == .removeTree }.count
         let moved = operations.filter { $0.kind == .move }.count
@@ -1179,9 +1192,9 @@ enum BookmarkIgnore {
 
     /// Removes ignored changes (and operations that depended on them) from the
     /// ordinary routes. The conflict-resolution step is left as is.
-    static func filtered(_ plan: BookmarkTargetPlan, ignored: Set<String>) -> BookmarkTargetPlan {
-        guard !ignored.isEmpty else { return plan }
-        var dropped = Set<String>()
+    static func filtered(_ plan: BookmarkTargetPlan, ignored: Set<String>, blocked: Set<String> = []) -> BookmarkTargetPlan {
+        guard !ignored.isEmpty || !blocked.isEmpty else { return plan }
+        var dropped = blocked
         for route in plan.routes {
             for (id, change) in lastChanges(route) where ignored.contains(changeKey(target: plan.target, change: change)) {
                 dropped.insert(id)
@@ -1312,6 +1325,17 @@ struct BookmarkTargetPlan: Equatable {
     var routes: [BookmarkRoutePlan]
     var resolution: BookmarkRoutePlan?
     var conflicts: [BookmarkSyncConflict]
+
+    // A native match can surface a conflict after the source deltas were
+    // computed. A hidden conflict has no operations and is still pending.
+    func heldConflictKeys(protectedURLs: Set<String>) -> Set<String> {
+        guard !protectedURLs.isEmpty else { return [] }
+        return Set(conflicts.filter { conflict in
+            conflict.versions.contains {
+                BookmarkSyncConflict.canonicalURL($0.bookmark.url).map(protectedURLs.contains) == true
+            }
+        }.flatMap(\.contentKeys))
+    }
 
     var operations: [BookmarkMutationOperation] {
         routes.flatMap(\.operations) + (resolution?.operations ?? [])
@@ -1666,6 +1690,131 @@ enum BookmarkAggregatePlanner {
         let operations = plan.operations + removalOps
         let end = removing(removalOps.map(\.id), from: advancing(working, to: plan, attributedTo: target))
         return route(source: nil, start: working, end: end, operations: operations, error: nil)
+    }
+}
+
+/// A browser report can map two native nodes to the same source ID. Keep
+/// both in history, but compare only identities outside the affected branches.
+struct BookmarkIsolation {
+    private(set) var ids = Set<String>()
+    private(set) var urls = Set<String>()
+    private var folderTitles = Set<String>()
+
+    // A browser may add "/" to a bare host. Keep both spellings because
+    // history and reconciliation use the browser's canonical URL string.
+    private mutating func protectURL(_ node: Bookmark) {
+        guard let url = BookmarkSyncConflict.canonicalURL(node.url) else { return }
+        urls.insert(url)
+        guard var parts = URLComponents(string: url), parts.host != nil,
+              parts.percentEncodedPath.isEmpty || parts.percentEncodedPath == "/" else { return }
+        parts.percentEncodedPath = parts.percentEncodedPath.isEmpty ? "/" : ""
+        if let other = parts.string { urls.insert(other) }
+    }
+
+    static func duplicates(_ nodes: [Bookmark]) -> Set<String> {
+        var seen = Set<String>()
+        var duplicates = Set<String>()
+        for node in nodes where !seen.insert(node.id).inserted { duplicates.insert(node.id) }
+        return duplicates
+    }
+
+    init(current: [Bookmark], baselines: [[Bookmark]] = []) {
+        ids = Self.duplicates(current)
+        for baseline in baselines { ids.formUnion(Self.duplicates(baseline)) }
+        guard !ids.isEmpty else { return }
+        // Follow both old and new parent edges. A child moved out of an
+        // ambiguous folder must not look like a deletion or a new item.
+        let nodes = current + baselines.flatMap { $0 }
+        ids = Self.descendants(ids, in: nodes)
+        for node in nodes where ids.contains(node.id) {
+            if node.isFolder { folderTitles.insert(node.title) }
+            protectURL(node)
+        }
+    }
+
+    // A different browser can hold the same URL under a different ID.
+    // Hold both versions of that ID, including an ancestor removal which
+    // would implicitly delete the protected node.
+    mutating func protect(_ links: Set<String>, current: [Bookmark], baselines: [[Bookmark]]) {
+        guard !links.isEmpty || !ids.isEmpty else { return }
+        let currentIDs = Set(current.map(\.id))
+        for tree in [current] + baselines {
+            for node in tree where BookmarkSyncConflict.canonicalURL(node.url).map(links.contains) == true {
+                ids.insert(node.id)
+            }
+        }
+        for tree in baselines {
+            let byID = Dictionary(tree.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            for node in tree where ids.contains(node.id) {
+                var parent = node.parentId
+                while let id = parent, !currentIDs.contains(id), let ancestor = byID[id],
+                      ids.insert(id).inserted { parent = ancestor.parentId }
+            }
+        }
+        for tree in [current] + baselines {
+            for node in tree where ids.contains(node.id) {
+                protectURL(node)
+            }
+        }
+    }
+
+    private static func descendants(_ roots: Set<String>, in nodes: [Bookmark]) -> Set<String> {
+        let children = Dictionary(grouping: nodes, by: \.parentId)
+        var result = roots
+        var queue = Array(roots)
+        while let id = queue.popLast() {
+            for child in children[id] ?? [] where result.insert(child.id).inserted {
+                queue.append(child.id)
+            }
+        }
+        return result
+    }
+
+    func visible(_ nodes: [Bookmark]) -> [Bookmark] {
+        ids.isEmpty ? nodes : nodes.filter { !ids.contains($0.id) }
+    }
+
+    func preserving(_ baseline: [Bookmark], in next: [Bookmark]) -> [Bookmark] {
+        guard !ids.isEmpty else { return next }
+        return visible(next) + baseline.filter { ids.contains($0.id) }
+    }
+
+    // A selected folder must resolve uniquely before extracting its descendants.
+    // Never pull a second branch across the scope boundary through a shared ID.
+    func permitsScope(_ folder: String?, in nodes: [Bookmark]) -> Bool {
+        guard !ids.isEmpty, let folder, !folder.isEmpty else { return true }
+        guard let root = BookmarkTreeMerger.folderId(tree: nodes, folderPath: folder),
+              !ids.contains(root) else { return false }
+        let inside = Self.descendants([root], in: nodes)
+        return !nodes.contains { node in
+            ids.contains(node.id) && inside.contains(node.id) && !inside.contains(node.parentId ?? "")
+        }
+    }
+
+    /// Protect both holders, their descendants and operations on ancestors
+    /// that could remove or relocate the entire branch.
+    func blocked(_ operations: [BookmarkMutationOperation], in context: BookmarkNativeTreeContext,
+                 protectedURLs: Set<String>) -> Set<String> {
+        guard !ids.isEmpty || !protectedURLs.isEmpty else { return [] }
+        var roots = ids.union(ids.compactMap { context.sourceToNativeIds[$0] })
+        for node in context.nodes {
+            if node.isFolder && folderTitles.contains(node.title) ||
+                BookmarkSyncConflict.canonicalURL(node.url).map(protectedURLs.contains) == true {
+                roots.insert(node.id)
+            }
+        }
+        let branches = Self.descendants(roots, in: context.nodes)
+        let byID = Dictionary(context.nodes.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        var protected = branches
+        for id in branches {
+            var parent = byID[id]?.parentId
+            while let p = parent, protected.insert(p).inserted { parent = byID[p]?.parentId }
+        }
+        return Set(operations.filter { op in
+            protected.contains(op.id) || op.parentId.map(branches.contains) == true ||
+                op.url.map(protectedURLs.contains) == true ||
+                (op.kind == .create && op.url == nil && op.title.map(folderTitles.contains) == true)
+        }.map(\.id))
     }
 }
 
@@ -2836,9 +2985,10 @@ struct BookmarkTreeMerger {
     private static func extractDescendants(of parentId: String, in tree: [Bookmark]) -> [Bookmark] {
         var descendants: [Bookmark] = []
         var queue = [parentId]
-        
+        var visited = Set<String>()
         while !queue.isEmpty {
             let current = queue.removeFirst()
+            guard visited.insert(current).inserted else { continue }
             let children = tree.filter { $0.parentId == current }
             descendants.append(contentsOf: children)
             queue.append(contentsOf: children.filter { $0.isFolder }.map { $0.id })

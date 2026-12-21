@@ -86,6 +86,15 @@ xcodebuild archive \
     AD_HOC_CODE_SIGNING_ALLOWED=YES \
     ENABLE_HARDENED_RUNTIME=YES
 
+# Keep symbols outside the Sparkle feed directory after archive cleanup.
+DSYM_PATH="${ARCHIVE_PATH}/dSYMs/${APP_NAME}.dSYM"
+if SYMBOL_UUID=$(xcrun dwarfdump --uuid "${DSYM_PATH}" | awk '/UUID:/ && !found { print $2; found=1 }') && [ -n "${SYMBOL_UUID}" ]; then
+    mkdir -p ./build/ReleaseSymbols && ditto "${DSYM_PATH}" "./build/ReleaseSymbols/${SYMBOL_UUID}.dSYM" ||
+        echo "Warning: could not save release symbols." >&2
+else
+    echo "Warning: missing release symbols at ${DSYM_PATH}" >&2
+fi
+
 echo "📤 Exporting the archive..."
 xcodebuild -exportArchive \
     -archivePath "${ARCHIVE_PATH}" \

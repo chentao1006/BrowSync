@@ -298,8 +298,137 @@ private enum BookmarkRootMappingTests {
                    "Real Firefox as the source never looks like the client itself")
     }
 
+    private static func testDuplicateBookmarkIDs() throws {
+        let first = bookmark("52", "First", parent: "1")
+        let nodes = [first, bookmark("52", "Second", parent: "2")]
+        try expect(BookmarkIsolation(current: nodes).visible(nodes).isEmpty, "neither duplicate can be authoritative")
+        try expect(BookmarkStableConflictDetector.conflicts(source: nodes, target: nodes).isEmpty,
+                   "duplicate records created a conflict")
+        let context = BookmarkNativeTreeContext(inputToken: "duplicate", browser: .edge, nodes: nodes,
+                                                rootIds: ["1": "1"], sourceToNativeIds: [:], scopeRootId: nil)
+        for plan in [NativeBookmarkPlanner.makePlan(desired: [], context: context, fullMirror: true),
+                     NativeBookmarkPlanner.makeRemovalPlan(removals: [first], context: context),
+                     NativeBookmarkPlanner.summarize(context: context, resulting: [:], operations: [])] {
+            try expect(plan.validationError != nil && plan.operations.isEmpty && plan.impact.total == 0,
+                       "ambiguous native identity must block writes")
+        }
+    }
+
+    private static func testLocalIsolation() throws {
+        let old = bookmark("52", "Old", parent: "1")
+        let a = leaf("52", "A", "https://a.test", parent: "1", browser: .edge)
+        let b = leaf("52", "B", "https://b.test", parent: "1", browser: .edge)
+        let added = bookmark("53", "Added", parent: "1")
+        let removed = bookmark("51", "Removed", parent: "1")
+        let current = [a, b, added]
+        let baseline = [old, removed]
+        let isolation = BookmarkIsolation(current: current, baselines: [baseline])
+        let delta = BookmarkSnapshotDiffer.diff(older: record(.edge, 1, isolation.visible(baseline)),
+                                                newer: record(.edge, 2, isolation.visible(current)))
+        try expect(Set(delta.changes.map(\.id)) == ["removed|51", "added|53"], "collision affected healthy changes")
+        let next = isolation.preserving(baseline, in: isolation.visible(current))
+        try expect(next == [added, old], "held baseline must not advance")
+        try expect(isolation.preserving([], in: current) == [added], "first sync recorded an ambiguous ID")
+        let recovered = BookmarkIsolation(current: [a, added], baselines: [next])
+        try expect(recovered.ids.isEmpty, "unique observations must resume sync")
+        let resumed = BookmarkSnapshotDiffer.diff(older: record(.edge, 2, next), newer: record(.edge, 3, [a, added]))
+        try expect(resumed.changes.map(\.id) == ["modified|52"], "held change lost when ID became unique")
+        var peer = BookmarkIsolation(current: [])
+        let copy = leaf("different", "A", "https://a.test/", parent: "1", browser: .chrome)
+        let unrelated = leaf("52", "Healthy", "https://healthy.test", parent: "1", browser: .chrome)
+        peer.protect(isolation.urls, current: [unrelated], baselines: [[copy, unrelated]])
+        try expect(peer.visible([copy, unrelated]) == [unrelated], "peer must protect the URL, not an unrelated numeric ID")
+        let reconciliation = BookmarkReconciler.reconcile(observed: [.edge: [added], .chrome: [copy]],
+            live: [.edge: context(.edge, []), .chrome: context(.chrome, [copy])],
+            history: [:], deletions: [], pendingURLs: [.edge: isolation.urls, .chrome: isolation.urls])
+        try expect(reconciliation.isEmpty, "reconciliation recreated a skipped item")
+    }
+
+    private static func testIsolatedBaselineBranches() throws {
+        let folder = bookmark("52", "Folder", parent: "1", folder: true)
+        let duplicate = bookmark("52", "Other", parent: "1")
+        let child = bookmark("53", "Moved", parent: "52")
+        var moved = child
+        moved.parentId = "2"
+        let sibling = bookmark("54", "Safe", parent: "1")
+        let baseline = [folder, child]
+        let current = [folder, duplicate, moved, sibling]
+        let isolation = BookmarkIsolation(current: current, baselines: [baseline, []])
+        try expect(isolation.visible(current) == [sibling], "a moved descendant escaped a held branch")
+        try expect(isolation.preserving(baseline, in: current) == [sibling, folder, child], "lost the old parent")
+        try expect(isolation.preserving([], in: current) == [sibling], "one target inherited another target's baseline")
+        let legacy = BookmarkIsolation(current: [sibling], baselines: [current])
+        try expect(legacy.visible(current) == [moved, sibling], "legacy duplicate blocked unrelated nodes")
+        var peer = BookmarkIsolation(current: [])
+        peer.protect(isolation.urls, current: [], baselines: [baseline])
+        try expect(peer.visible(baseline).isEmpty, "ancestor removal could delete an isolated child")
+    }
+
+    private static func testCollisionPlan() throws {
+        let a = leaf("52", "A", "https://a.test/", parent: "1", browser: .edge)
+        var b = leaf("52", "B", "https://b.test/", parent: "1", browser: .edge)
+        let isolation = BookmarkIsolation(current: [a, b])
+        let peer = leaf("88", "Renamed", "https://a.test/", parent: "1", browser: .chrome)
+        try expect(BookmarkStableConflictDetector.conflicts(source: [a, b], target: [peer]).isEmpty,
+                   "first duplicate leaked into conflicts")
+        b.id = "108"
+        b.parentId = "edge-bar"
+        var native = context(.edge, [b])
+        native.sourceToNativeIds = ["52": "108"]
+        let safe = leaf("53", "Safe", "https://safe.test/", parent: "1", browser: .chrome)
+        let raw = BookmarkAggregatePlanner.plan(target: .edge, context: native,
+            contributions: [.init(source: .chrome, desired: [safe], removals: [b])], conflicts: [])
+        try expect(raw.operations.count == 2, "fixture must include a protected removal and a safe addition")
+        let blocked = isolation.blocked(raw.operations, in: native, protectedURLs: isolation.urls)
+        let plan = BookmarkIgnore.filtered(raw, ignored: [], blocked: blocked)
+        try expect(plan.operations.count == 1 && plan.operations.first?.sourceId == "53" &&
+                   plan.operations.first?.kind == .create, "healthy operation did not reach the plan")
+        try expect(plan.routes.flatMap(\.changes).count == 1, "blocked operation leaked into review")
+    }
+
+    private static func testHeldNativeConflict() throws {
+        let remote = leaf("c1", "Same title", "https://new.test/", parent: "1", browser: .chrome)
+        let local = leaf("e1", "Same title", "https://held.test/", parent: "edge-bar", browser: .edge)
+        let plan = BookmarkAggregatePlanner.plan(target: .edge, context: context(.edge, [local]),
+            contributions: [.init(source: .chrome, desired: [remote], removals: [])], conflicts: [])
+        try expect(plan.operations.isEmpty && !plan.conflicts.isEmpty, "expected a native same-title conflict")
+        try expect(plan.heldConflictKeys(protectedURLs: ["https://held.test/"]).contains(BookmarkSyncConflict.contentKey(remote)),
+                   "a hidden conflict would incorrectly advance the incoming change")
+        try expect(plan.heldConflictKeys(protectedURLs: ["https://unrelated.test/"]).isEmpty, "unrelated conflict held")
+    }
+
+    private static func testIsolatedSubtrees() throws {
+        let scope = bookmark("10", "Work", parent: "1", folder: true)
+        let folder = bookmark("52", "Folder", parent: "10", folder: true)
+        var other = bookmark("52", "Second", parent: "10", folder: true)
+        let child = bookmark("53", "Sub", parent: "52", folder: true)
+        let leaf = bookmark("54", "Leaf", parent: "53")
+        let sibling = bookmark("55", "Safe", parent: "10")
+        let tree = [scope, folder, other, child, leaf, sibling]
+        let isolation = BookmarkIsolation(current: tree)
+        try expect(isolation.visible(tree) == [scope, sibling], "duplicate folder subtree leaked")
+        try expect(isolation.permitsScope("Work", in: tree), "safe scope blocked")
+        try expect(!isolation.permitsScope("Work/Folder", in: tree), "ambiguous scope accepted")
+        other.parentId = "2"
+        let split = [scope, folder, other, child, leaf, sibling]
+        try expect(!BookmarkIsolation(current: split).permitsScope("Work", in: split), "cross-scope collision accepted")
+        other.id = "108"
+        var native = context(.edge, [scope, folder, other, child, leaf, sibling])
+        native.sourceToNativeIds = ["52": "108"]
+        let ops = ["10", "52", "108", "53", "54", "55"].map { BookmarkMutationOperation(id: $0, kind: .removeTree) }
+            + [BookmarkMutationOperation(id: "new", kind: .create, parentId: "108")]
+        let blocked = isolation.blocked(ops, in: native, protectedURLs: isolation.urls)
+        try expect(ops.filter { !blocked.contains($0.id) }.map(\.id) == ["55"], "native guard missed a branch or blocked its sibling")
+    }
+
     static func main() throws {
         let tests: [(String, () throws -> Void)] = [
+            ("isolate duplicate IDs without losing healthy changes", testLocalIsolation),
+            ("isolation preserves independent pair baselines", testIsolatedBaselineBranches),
+            ("hidden native conflicts stay pending", testHeldNativeConflict),
+            ("only healthy operations reach bookmark review", testCollisionPlan),
+            ("protect duplicate folder branches and native targets", testIsolatedSubtrees),
+            ("duplicate bookmark IDs are safe", testDuplicateBookmarkIDs),
             ("initial one-way sync contributes the existing custom source library", testFirstOneWayObservation),
             ("custom browser IDs decode in sync and backup envelopes", testCustomBrowserMessages),
             ("old Gecko builds see their real host's settings under firefox", testLegacyGeckoPresentation),

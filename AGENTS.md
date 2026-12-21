@@ -69,7 +69,8 @@ These rules apply to every change in this repository.
 - Run JavaScript syntax checks for both extension service workers after extension changes.
 - Run `node scripts/test-extension-bookmark-events.js` after extension changes. It exercises both real service workers against a synthetic bookmark tree; do not substitute a user's browser profile for this check.
 - Run `scripts/test-daemon-security.sh` for daemon/listener changes; it needs permission to bind loopback sockets.
-- Do not compile, build, install, launch, sign, or overwrite BrowSync (including build-only `test.sh`/`xcodebuild` runs) unless the user explicitly requests that action in the current conversation. Source-level checks and synthetic tests remain allowed.
+- Run `./test.sh` directly for all local BrowSync app tests. Do not add environment overrides or invoke `xcodebuild` directly. The focused source checks and synthetic tests above still apply.
+- Do not compile, build, install, launch, sign, or overwrite BrowSync unless the user explicitly requests that action in the current conversation.
 - Report any requested portion that remains unimplemented; do not present a partial implementation as complete.
 
 ## Repository hygiene

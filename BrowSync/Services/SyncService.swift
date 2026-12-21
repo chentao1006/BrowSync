@@ -101,6 +101,8 @@ final class SyncService: ObservableObject {
         var awaitingFreshSnapshots: Set<Browser> = []
         var finalizedSources: Set<Browser> = []
         var baselines: [String: [Bookmark]] = [:]
+        var isolation: [Browser: BookmarkIsolation] = [:]
+        var protectedURLs = Set<String>()
         /// Differences between live trees that no pending change explains.
         var reconciliation = BookmarkReconciliation()
         /// Ignore list the plans were filtered with (fixed for the approval).
@@ -1675,7 +1677,8 @@ final class SyncService: ObservableObject {
     /// detection. Save first, then compare the newest two records.
     private func latestSnapshotDelta(for clientId: String) -> BookmarkSnapshotDelta? {
         guard let snapshots = backupService?.getRecentSnapshots(sourceBrowser: clientId, limit: 2),
-              snapshots.count == 2 else { return nil }
+              snapshots.count == 2,
+              snapshots.allSatisfy({ Set($0.bookmarks.map(\.id)).count == $0.bookmarks.count }) else { return nil }
         return BookmarkSnapshotDiffer.diff(older: snapshots[0], newer: snapshots[1])
     }
 
@@ -1689,9 +1692,11 @@ final class SyncService: ObservableObject {
         let browserId = browserIdForClient(clientId)
         let previousCount = max(
             snapshotForClient(clientId).count,
+            backupService?.getRecentSnapshots(sourceBrowser: browserId, limit: 1).last?.bookmarks.count ?? 0,
             bookmarkCounts[browserId] ?? 0
         )
-        guard previousCount > 0 else { return false }
+        guard previousCount > 0 || backupService?.hasInvalidObservation(browserId) == true ||
+              backupService?.hasInvalidObservation(clientId) == true else { return false }
 
         log("Rejected empty bookmark snapshot from [\(clientId)]: previous snapshot had \(previousCount) items. Existing bookmarks were left unchanged.")
         return true
@@ -1924,8 +1929,8 @@ final class SyncService: ObservableObject {
             currentManualSyncStats.bookmarkFolders = postSyncSafariBookmarks.filter(\.isFolder).count
             if !postSyncSafariBookmarks.isEmpty { bookmarkCounts["safari"] = postSyncSafariBookmarks.count }
             
-            let prevMap = Dictionary(uniqueKeysWithValues: preSyncSafariBookmarks.map { ($0.id, $0) })
-            let newMap = Dictionary(uniqueKeysWithValues: postSyncSafariBookmarks.map { ($0.id, $0) })
+            let prevMap = Dictionary(preSyncSafariBookmarks.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            let newMap = Dictionary(postSyncSafariBookmarks.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
             
             for (id, bm) in newMap {
                 if let p = prevMap[id] {
@@ -2316,9 +2321,28 @@ final class SyncService: ObservableObject {
                 return
             }
 
+            pendingEmptyBookmarkSnapshots.removeValue(forKey: clientId)
+            let isolation = BookmarkIsolation(current: bms)
+            if !isolation.ids.isEmpty {
+                log("Holding \(isolation.ids.count) ambiguous bookmark IDs from \(clientId).")
+                let scope = settings.bookmarkFolder(for: sourceBrowserForFolder)
+                let validScope = isolation.permitsScope(scope, in: bms)
+                if let session = bookmarkSyncSession, session.phase == .collecting || session.phase == .reviewing,
+                   !validScope || session.isolation[sourceBrowserForFolder]?.ids != isolation.ids ||
+                   session.isolation[sourceBrowserForFolder]?.urls != isolation.urls {
+                    discardBookmarkSyncSession(reason: "ambiguous bookmark IDs changed for \(clientId)")
+                }
+                guard validScope else {
+                    resolveManualBackup(sourceBrowserForFolder, saved: false)
+                    for key in Set([clientId, browserId]) {
+                        backupService?.quarantineObservation(source: key)
+                    }
+                    return
+                }
+            }
             // Normalize the complete observation to the configured source
             // scope before persisting it. The observation itself is never a
-            // plan; the newest two persisted observations are diffed below.
+            // plan. The session compares it to each target's saved baseline.
             guard let sourceAdjustedBookmarks = folderAdjustedBookmarksForSource(bms, browser: sourceBrowserForFolder) else {
                 resolveManualBackup(sourceBrowserForFolder, saved: false)
                 return
@@ -2328,9 +2352,10 @@ final class SyncService: ObservableObject {
             // backups are captured independently immediately before replay.
             if manualBackupRun?.waiting.contains(sourceBrowserForFolder) == true {
                 // Answer to "Back Up Now": an unconditional, kept backup.
-                let saved = backupBookmarksForSource(bms, browser: sourceBrowserForFolder).map {
-                    backupService?.saveManualBackup(bookmarks: $0, sourceBrowser: clientId,
-                                                    folderPath: settings.bookmarkFolder(for: sourceBrowserForFolder)) ?? false
+                let saved = backupBookmarksForSource(bms, browser: sourceBrowserForFolder).map { nodes in
+                    guard BookmarkIsolation.duplicates(nodes).isEmpty else { return false }
+                    return backupService?.saveManualBackup(bookmarks: nodes, sourceBrowser: clientId,
+                                                           folderPath: settings.bookmarkFolder(for: sourceBrowserForFolder)) ?? false
                 } ?? false
                 resolveManualBackup(sourceBrowserForFolder, saved: saved)
             } else if let sourceBackup = backupBookmarksForSource(bms, browser: sourceBrowserForFolder) {
@@ -2355,14 +2380,21 @@ final class SyncService: ObservableObject {
             }
 
             if isOneWayTargetObservation {
+                // A mirror cannot distinguish skipped nodes from deletions.
+                if !isolation.ids.isEmpty || backupService?.getRecentSnapshots(sourceBrowser: sourceBrowser.rawValue, limit: 1)
+                    .last.map({ !BookmarkIsolation.duplicates($0.bookmarks).isEmpty }) == true {
+                    if !isSyncing { scheduleBookmarkSyncSession() }
+                    return
+                }
                 let snapshotDelta = latestSnapshotDelta(for: clientId)
                 // The target's delta is evidence of drift, never a source of
                 // writes. Reconcile this one target against the latest saved
                 // source snapshot; the native planner will compare that state
                 // with the target's current tree and review the actual diff.
+                let sourceTree = snapshotForClient(sourceBrowser.rawValue)
                 guard let snapshotDelta, !snapshotDelta.isEmpty,
                       let target = browser,
-                      !snapshotForClient(sourceBrowser.rawValue).isEmpty else {
+                      !sourceTree.isEmpty else {
                     log("Recorded one-way target snapshot from [\(clientId)]; no source-driven correction was needed.")
                     return
                 }
@@ -2371,7 +2403,7 @@ final class SyncService: ObservableObject {
                     browser: sourceBrowser.rawValue,
                     site: "*",
                     category: SyncCategory.bookmarks.rawValue,
-                    payload: .bookmarks(snapshotForClient(sourceBrowser.rawValue)),
+                    payload: .bookmarks(sourceTree),
                     messageId: UUID().uuidString,
                     timestamp: Date().timeIntervalSince1970
                 )
@@ -2775,7 +2807,8 @@ final class SyncService: ObservableObject {
             if let value = value as? [AnyCodable] { return value.map(\.value) }
             return []
         }
-        let nodes: [Bookmark] = array(raw["nodes"]?.value).compactMap { item in
+        let reportedNodes = array(raw["nodes"]?.value)
+        let nodes: [Bookmark] = reportedNodes.compactMap { item in
             let node = dictionary(item)
             guard let id = node["id"] as? String else { return nil }
             let url = node["url"] as? String
@@ -2785,6 +2818,7 @@ final class SyncService: ObservableObject {
                             sortIndex: node["sortIndex"] as? Int, dateAdded: nil,
                             sourceBrowser: input.browser)
         }
+        guard nodes.count == reportedNodes.count, Set(nodes.map(\.id)).count == nodes.count else { return }
         let roots = dictionary(raw["rootIds"]?.value).compactMapValues { $0 as? String }
         let mapping = dictionary(raw["sourceToNativeIds"]?.value).compactMapValues { $0 as? String }
         let context = BookmarkNativeTreeContext(inputToken: token, browser: input.browser, nodes: nodes,
@@ -3106,8 +3140,9 @@ final class SyncService: ObservableObject {
                 recentSafariPushByClient.removeValue(forKey: clientId)
             }
         }
-        let previous = previous.filter { !echoedIDs.contains($0.id) }
-        let current = current.filter { !echoedIDs.contains($0.id) }
+        let isolation = BookmarkIsolation(current: current, baselines: [previous])
+        let previous = isolation.visible(previous).filter { !echoedIDs.contains($0.id) }
+        let current = isolation.visible(current).filter { !echoedIDs.contains($0.id) }
         func isSystemRoot(_ bookmark: Bookmark) -> Bool {
             let id = bookmark.id.lowercased()
             return ["0", "1", "2", "3"].contains(id) ||
@@ -3158,7 +3193,7 @@ final class SyncService: ObservableObject {
                 cache[bookmark.id] = result
                 return result
             }
-            return Dictionary(uniqueKeysWithValues: tree.map { bookmark in
+            return Dictionary(uniqueKeysWithValues: byID.values.map { bookmark in
                 let parentPath: String
                 if let parentID = bookmark.parentId, let parent = byID[parentID] {
                     parentPath = path(for: parent)
@@ -3207,7 +3242,7 @@ final class SyncService: ObservableObject {
             var changed = Set<String>()
             for parent in Set(oldByParent.keys).intersection(newByParent.keys) {
                 guard let old = oldByParent[parent], let new = newByParent[parent] else { continue }
-                let oldPositions = Dictionary(uniqueKeysWithValues: old.enumerated().map { ($0.element, $0.offset) })
+                let oldPositions = Dictionary(old.enumerated().map { ($0.element, $0.offset) }, uniquingKeysWith: { first, _ in first })
                 let sharedNew = new.filter { oldPositions[$0] != nil }
                 guard sharedNew.count > 1 else { continue }
 
@@ -3650,30 +3685,64 @@ extension SyncService {
         }
         bookmarkSessionNeedsRerun = false
 
-        let participants = settings.bookmarkParticipatingBrowsers.sorted { $0.rawValue < $1.rawValue }
+        var participants = settings.bookmarkParticipatingBrowsers.sorted { $0.rawValue < $1.rawValue }
         guard participants.count > 1 else { return }
         var session = BookmarkSyncSession(manual: manual, settingsFingerprint: bookmarkSettingsFingerprint)
+        var unavailable = Set<Browser>()
         for browser in participants {
+            if backupService?.hasInvalidObservation(browser.rawValue) == true {
+                unavailable.insert(browser)
+                continue
+            }
             if let latest = backupService?.getRecentSnapshots(sourceBrowser: browser.rawValue, limit: 1).last {
                 session.observed[browser] = latest.bookmarks
             }
         }
+        participants.removeAll { unavailable.contains($0) }
+        guard participants.count > 1 else { return }
         let sources = participants.filter { browser in
             settings.bookmarkSyncStrategy == .twoWayMerge || browser == settings.bookmarkSourceBrowser
         }
         let targets = participants.filter { BookmarkWritePolicy.allowsWrite(to: $0, settings: settings) }
+        guard sources.contains(where: { source in targets.contains(where: { $0 != source }) }) else { return }
+        for (source, current) in session.observed {
+            var previous: [[Bookmark]] = []
+            if sources.contains(source) {
+                for target in targets where target != source {
+                    let baseline = syncBaseline(source: source, target: target, current: current)
+                    session.baselines[BookmarkSyncSession.pairKey(source, target)] = baseline
+                    previous.append(baseline)
+                }
+            }
+            let isolation = BookmarkIsolation(current: current, baselines: previous)
+            session.isolation[source] = isolation
+            session.protectedURLs.formUnion(isolation.urls)
+        }
+        if session.isolation.values.contains(where: { !$0.ids.isEmpty }) {
+            var count: Int
+            repeat {
+                count = session.protectedURLs.count
+                for (browser, nodes) in session.observed {
+                    let previous = targets.compactMap { session.baselines[BookmarkSyncSession.pairKey(browser, $0)] }
+                    session.isolation[browser]?.protect(session.protectedURLs, current: nodes, baselines: previous)
+                    session.protectedURLs.formUnion(session.isolation[browser]?.urls ?? [])
+                }
+            } while session.protectedURLs.count != count
+        }
+        for (browser, isolation) in session.isolation where !isolation.ids.isEmpty {
+            session.observed[browser] = isolation.visible(session.observed[browser] ?? [])
+        }
         for source in sources {
-            guard let current = session.observed[source] else { continue }
+            guard let current = session.observed[source], let isolation = session.isolation[source] else { continue }
             for target in targets where target != source {
-                let baseline = syncBaseline(source: source, target: target, current: current)
+                let key = BookmarkSyncSession.pairKey(source, target)
+                guard let original = session.baselines[key] else { continue }
+                let baseline = isolation.visible(original)
                 let delta = BookmarkSnapshotDiffer.ignoringIdentityDrift(BookmarkSnapshotDiffer.diff(
                     older: BookmarkSnapshotRecord(id: "baseline", capturedAt: .distantPast, sourceBrowser: source.rawValue, bookmarks: baseline),
                     newer: BookmarkSnapshotRecord(id: "current", capturedAt: Date(), sourceBrowser: source.rawValue, bookmarks: current)
                 ))
-                if !delta.isEmpty {
-                    session.deltas[BookmarkSyncSession.pairKey(source, target)] = delta
-                    session.baselines[BookmarkSyncSession.pairKey(source, target)] = baseline
-                }
+                if !delta.isEmpty { session.deltas[key] = delta }
             }
         }
 
@@ -3682,7 +3751,7 @@ extension SyncService {
             // A bookmark with a pending change (for example a rename not yet
             // synchronized) naturally differs between browsers; that is an
             // ordinary change, not a stable conflict.
-            let pending = pendingBookmarkURLs(session)
+            let pending = pendingBookmarkURLs(session).union(session.protectedURLs)
             stable = BookmarkAggregatePlanner.stableConflicts(snapshots: session.observed).filter { conflict in
                 conflict.versions.map(\.bookmark).allSatisfy { node in
                     BookmarkSyncConflict.canonicalURL(node.url).map { !pending.contains($0) } ?? true
@@ -3776,7 +3845,8 @@ extension SyncService {
             if let value = value as? [AnyCodable] { return value.map(\.value) }
             return []
         }
-        let nodes: [Bookmark] = array(raw["nodes"]?.value).compactMap { item in
+        let reportedNodes = array(raw["nodes"]?.value)
+        let nodes: [Bookmark] = reportedNodes.compactMap { item in
             let node = dictionary(item)
             guard let id = node["id"] as? String else { return nil }
             let url = node["url"] as? String
@@ -3786,6 +3856,7 @@ extension SyncService {
                             sortIndex: node["sortIndex"] as? Int, dateAdded: nil,
                             sourceBrowser: browser)
         }
+        guard nodes.count == reportedNodes.count, Set(nodes.map(\.id)).count == nodes.count else { return nil }
         return BookmarkNativeTreeContext(
             inputToken: token, browser: browser, nodes: nodes,
             rootIds: dictionary(raw["rootIds"]?.value).compactMapValues { $0 as? String },
@@ -3821,6 +3892,14 @@ extension SyncService {
         }
     }
 
+    private func selectablePlan(_ plan: BookmarkTargetPlan, session: BookmarkSyncSession) -> BookmarkTargetPlan {
+        let blocked = session.contexts[plan.target].map {
+            (session.isolation[plan.target] ?? BookmarkIsolation(current: [])).blocked(
+                plan.operations, in: $0, protectedURLs: session.protectedURLs)
+        } ?? []
+        return BookmarkIgnore.filtered(plan, ignored: session.ignored, blocked: blocked)
+    }
+
     private func planBookmarkSyncSession() {
         guard var session = bookmarkSyncSession, session.phase == .collecting else { return }
         guard session.settingsFingerprint == bookmarkSettingsFingerprint else {
@@ -3848,7 +3927,8 @@ extension SyncService {
                 let plan = BookmarkAggregatePlanner.plan(target: target, context: context,
                                                          contributions: sessionContributions(session, target: target),
                                                          conflicts: conflicts)
-                for conflict in plan.conflicts {
+                let held = plan.heldConflictKeys(protectedURLs: session.protectedURLs)
+                for conflict in plan.conflicts where conflict.contentKeys.isDisjoint(with: held) {
                     if !conflicts.contains(where: { $0.id == conflict.id }) { found = true }
                     BookmarkAggregatePlanner.append(conflict, to: &conflicts)
                 }
@@ -3858,7 +3938,7 @@ extension SyncService {
         }
         session.conflicts = conflicts
         session.rawPlans = plans
-        session.plans = plans.mapValues { BookmarkIgnore.filtered($0, ignored: session.ignored) }
+        session.plans = plans.mapValues { selectablePlan($0, session: session) }
         plans = session.plans
         let activeConflicts = conflicts.filter { !session.ignored.contains(BookmarkIgnore.conflictKey($0.id)) }
         for plan in plans.values {
@@ -4055,7 +4135,7 @@ extension SyncService {
                                                         conflicts: session.conflicts,
                                                         resolutions: session.conflicts.isEmpty ? nil : choices,
                                                         ignoredConflicts: ignoredConflicts)
-            let plan = BookmarkIgnore.filtered(rawPlan, ignored: session.ignored)
+            let plan = selectablePlan(rawPlan, session: session)
             // The approval covers exactly the reviewed plan; recomputation
             // must reproduce it before anything is dispatched.
             guard plan.routes.map(\.operations) == display.routes.map(\.operations) else {
@@ -4086,6 +4166,11 @@ extension SyncService {
                 log("Left out \(chosen.count - operations.count) bookmark operation(s) for \(target.displayName) that depended on unselected rows.")
             }
             guard !operations.isEmpty else { continue }
+            let isolation = session.isolation[target] ?? BookmarkIsolation(current: [])
+            guard isolation.blocked(operations, in: context, protectedURLs: session.protectedURLs).isEmpty else {
+                log("Skipped a bookmark write touching an ambiguous branch.")
+                continue
+            }
             session.dispatched[target] = operations
             if target == .safari {
                 prepareSafariForIncomingBookmarkMutation()
@@ -4225,9 +4310,18 @@ extension SyncService {
         // Written browsers use their post-write tree, so our own writes are
         // never mistaken for local edits; others use the observed tree.
         let wasWritten = session.verified.contains(source)
-        let base = wasWritten
+        let reported = wasWritten
             ? (backupService?.getRecentSnapshots(sourceBrowser: source.rawValue, limit: 1).last?.bookmarks ?? session.observed[source] ?? [])
             : (session.observed[source] ?? [])
+        let isolation = session.isolation[source] ?? BookmarkIsolation(current: [])
+        if wasWritten {
+            let fresh = BookmarkIsolation(current: reported)
+            guard fresh.ids.isSubset(of: isolation.ids), fresh.urls.isSubset(of: session.protectedURLs) else {
+                log("Kept baselines pending after a new bookmark ID collision in \(source.rawValue).")
+                return
+            }
+        }
+        let base = isolation.visible(reported)
         // The post-write tree absorbs only what our verified operations
         // explain; any other difference is a user edit made around the write
         // and stays detectable.
@@ -4244,8 +4338,10 @@ extension SyncService {
             guard session.deltas[key] != nil || wasWritten || !concurrentEdits.isEmpty else { continue }
             guard session.contexts[target] != nil else { continue } // target unavailable: keep pending
             let unhandled = unhandledChanges(session, source: source, target: target)
-            backupService?.saveSyncBaseline(bookmarks: BookmarkBaseline.advanced(observed: base, reverting: concurrentEdits + unhandled),
-                                            source: source, target: target)
+            let advanced = BookmarkBaseline.advanced(observed: base,
+                reverting: concurrentEdits + unhandled)
+            let next = isolation.preserving(session.baselines[key] ?? [], in: advanced)
+            backupService?.saveSyncBaseline(bookmarks: next, source: source, target: target)
             if !unhandled.isEmpty {
                 log("Kept \(unhandled.count) change(s) from \(source.displayName) pending for \(target.displayName); the next sync offers them again.")
             }
@@ -4265,9 +4361,11 @@ extension SyncService {
         let dispatched = Set((session.dispatched[target] ?? []).map { "\($0.kind.rawValue)|\($0.id)" })
         let verified = session.verified.contains(target)
         let conflictKeys = Set(session.conflicts.flatMap(\.contentKeys))
+        let held = plan.heldConflictKeys(protectedURLs: session.protectedURLs)
         let resolutionOK = session.resolutionsApplied && plan.resolution?.validationError == nil
             && ((plan.resolution?.operations.isEmpty ?? true) || verified)
         return delta.changes.filter { change in
+            if let node = change.after, held.contains(BookmarkSyncConflict.contentKey(node)) { return true }
             let nodeId = change.nodeId
             let operations = route.operations.filter { $0.sourceId == nodeId }
             if operations.isEmpty {
@@ -4318,8 +4416,10 @@ extension SyncService {
     /// previous observation (what the old snapshot-pair logic compared with).
     private func syncBaseline(source: Browser, target: Browser, current: [Bookmark]) -> [Bookmark] {
         if let baseline = backupService?.getSyncBaseline(source: source, target: target) { return baseline }
-        let recent = backupService?.getRecentSnapshots(sourceBrowser: source.rawValue, limit: 2) ?? []
-        let initial = BookmarkBaseline.initial(strategy: settings.bookmarkSyncStrategy, previous: recent.count == 2 ? recent[0].bookmarks : nil, current: current)
+        let history = backupService?.getRecentSnapshots(sourceBrowser: source.rawValue, limit: 2) ?? []
+        let previous = history.dropLast().last { Set($0.bookmarks.map(\.id)).count == $0.bookmarks.count }
+        let initial = BookmarkBaseline.initial(strategy: settings.bookmarkSyncStrategy, previous: previous?.bookmarks,
+                                               current: BookmarkIsolation(current: current).visible(current))
         backupService?.saveSyncBaseline(bookmarks: initial, source: source, target: target)
         log("Established the bookmark sync baseline \(source.displayName) → \(target.displayName).")
         return initial
@@ -4350,6 +4450,7 @@ extension SyncService {
     /// URLs touched by pending changes, per browser that is their source or target.
     private func pendingBookmarkURLsByBrowser(_ session: BookmarkSyncSession) -> [Browser: Set<String>] {
         var pending: [Browser: Set<String>] = [:]
+        for browser in session.contexts.keys { pending[browser] = session.protectedURLs }
         for (key, delta) in session.deltas {
             let ends = key.components(separatedBy: ">").compactMap(Browser.init(rawValue:))
             for change in delta.changes {
@@ -4386,7 +4487,7 @@ extension SyncService {
         }
         for (key, delta) in session.deltas {
             guard let source = key.components(separatedBy: ">").first.flatMap(Browser.init(rawValue:)) else { continue }
-            let baseline = session.baselines[key] ?? []
+            let baseline = session.isolation[source]?.visible(session.baselines[key] ?? []) ?? []
             let children = Dictionary(grouping: baseline, by: { $0.parentId ?? "" })
             for removed in delta.removed {
                 // A removed folder is one change; its subtree comes from the baseline.
@@ -4429,6 +4530,7 @@ extension SyncService {
             log("Backup restore was not performed: \(reason). Nothing was reported as restored.")
             completion(nil)
         }
+        guard BookmarkIsolation.duplicates(archive).isEmpty else { return fail("ambiguous bookmark IDs in backup") }
         guard let browser = Self.restoreBrowser(forBackupSource: source) else { return fail("the backup's browser is unknown") }
         guard BookmarkWritePolicy.allowsWrite(to: browser, settings: settings, explicitRestore: true) else {
             return fail("bookmark sync is off or \(browser.displayName) is not participating")

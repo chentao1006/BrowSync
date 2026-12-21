@@ -153,6 +153,28 @@ final class BackupService: ObservableObject {
     
     // MARK: - Snapshot Management (for diffing)
     
+    // An ambiguous report must block the old observation without replacing
+    // the last good scoped tree or becoming evidence of a deletion.
+    private func invalidObservationURL(_ source: String) -> URL {
+        let filename = source.replacingOccurrences(of: "/", with: "_")
+        return backupsDir.appendingPathComponent("invalid_observation_\(filename).json")
+    }
+
+    func quarantineObservation(source: String) {
+        do {
+            // Scope cannot safely be resolved yet. Never store out-of-scope content.
+            let record = BookmarkSnapshotRecord(id: UUID().uuidString, capturedAt: Date(),
+                                                sourceBrowser: source, bookmarks: [])
+            try JSONEncoder().encode(record).write(to: invalidObservationURL(source), options: .atomic)
+        } catch {
+            logger.error("Failed to isolate ambiguous bookmark observation: \(error)")
+        }
+    }
+
+    func hasInvalidObservation(_ source: String) -> Bool {
+        FileManager.default.fileExists(atPath: invalidObservationURL(source).path)
+    }
+
     func saveSnapshot(bookmarks: [Bookmark], sourceBrowser: String) {
         let filename = sourceBrowser.replacingOccurrences(of: "/", with: "_")
         let fileURL = backupsDir.appendingPathComponent("snapshot_\(filename).json")
@@ -165,6 +187,9 @@ final class BackupService: ObservableObject {
             let cutoff = Date().addingTimeInterval(-Self.bookmarkBackupRetention)
             history = Array(history.filter { $0.capturedAt >= cutoff }.suffix(256))
             try JSONEncoder().encode(history).write(to: historyURL, options: .atomic)
+            if hasInvalidObservation(sourceBrowser) {
+                try FileManager.default.removeItem(at: invalidObservationURL(sourceBrowser))
+            }
             Task { @MainActor in
                 self.lastSnapshotUpdate = Date()
             }
@@ -204,7 +229,7 @@ final class BackupService: ObservableObject {
         let files = (try? FileManager.default.contentsOfDirectory(at: backupsDir, includingPropertiesForKeys: nil)) ?? []
         for file in files where file.pathExtension == "json" {
             let name = file.lastPathComponent
-            if name == "snapshot_\(filename).json" || Self.isLegacySnapshotFile(name, filename: filename) ||
+            if name == "invalid_observation_\(filename).json" || name == "snapshot_\(filename).json" || Self.isLegacySnapshotFile(name, filename: filename) ||
                 name == "snapshot_history_\(filename).json" || name.hasPrefix(baselinePrefix) {
                 try? FileManager.default.removeItem(at: file)
             }
@@ -245,13 +270,15 @@ final class BackupService: ObservableObject {
     }
     
     func getSnapshot(sourceBrowser: String) -> [Bookmark]? {
+        guard !hasInvalidObservation(sourceBrowser) else { return nil }
         let filename = sourceBrowser.replacingOccurrences(of: "/", with: "_")
         let directFileURL = backupsDir.appendingPathComponent("snapshot_\(filename).json")
         do {
             // Fast path: snapshots are written to a stable filename.
             if FileManager.default.fileExists(atPath: directFileURL.path) {
                 let data = try Data(contentsOf: directFileURL)
-                return try JSONDecoder().decode([Bookmark].self, from: data)
+                let nodes = try JSONDecoder().decode([Bookmark].self, from: data)
+                return Set(nodes.map(\.id)).count == nodes.count ? nodes : nil
             }
 
             // Backward-compatibility fallback for older builds that may have multiple files.
@@ -266,7 +293,8 @@ final class BackupService: ObservableObject {
             
             if let newest = sorted.first {
                 let data = try Data(contentsOf: newest)
-                return try JSONDecoder().decode([Bookmark].self, from: data)
+                let nodes = try JSONDecoder().decode([Bookmark].self, from: data)
+                return Set(nodes.map(\.id)).count == nodes.count ? nodes : nil
             }
         } catch {
             logger.error("Failed to load snapshot for \(sourceBrowser): \(error)")
