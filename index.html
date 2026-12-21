@@ -9,13 +9,25 @@
     content="BrowSync 是 Mac 浏览器书签同步工具，可在 Safari、Chrome、Edge、Firefox 间实时同步书签，并支持默认浏览器链接分流、登录状态同步和标签页共享。数据仅在本机处理。" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://browsync.ct106.com/" />
-  <link rel="alternate" hreflang="zh-CN" href="https://browsync.ct106.com/" />
-  <link rel="alternate" hreflang="en" href="https://browsync.ct106.com/en/" />
-  <link rel="alternate" hreflang="x-default" href="https://browsync.ct106.com/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://browsync.ct106.com/">
+  <link rel="alternate" hreflang="en" href="https://browsync.ct106.com/en/">
+  <link rel="alternate" hreflang="de" href="https://browsync.ct106.com/de/">
+  <link rel="alternate" hreflang="es" href="https://browsync.ct106.com/es/">
+  <link rel="alternate" hreflang="fr" href="https://browsync.ct106.com/fr/">
+  <link rel="alternate" hreflang="it" href="https://browsync.ct106.com/it/">
+  <link rel="alternate" hreflang="ja" href="https://browsync.ct106.com/ja/">
+  <link rel="alternate" hreflang="ko" href="https://browsync.ct106.com/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://browsync.ct106.com/">
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="同览 BrowSync" />
   <meta property="og:locale" content="zh_CN" />
-  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
   <meta property="og:title" content="Mac 浏览器书签同步与链接分流 - BrowSync 同览" />
   <meta property="og:description" content="在 Mac 上实时同步 Safari、Chrome、Edge 和 Firefox 书签，并按规则分流链接、同步登录状态和共享标签页。" />
   <meta property="og:url" content="https://browsync.ct106.com/" />
@@ -44,18 +56,6 @@
     (function () {
       var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = prefersDark ? "dark" : "light";
-      // Only redirect if the visitor previously chose English explicitly
-      // (via the EN toggle). Never infer language from navigator.language —
-      // that redirected crawlers and browsers with an English locale away
-      // from this Chinese page before they ever saw its content, which kept
-      // it from being indexed for Chinese search queries.
-      var savedLanguage = null;
-      try {
-        savedLanguage = localStorage.getItem("browsync-lang");
-      } catch (error) {}
-      if (savedLanguage === "en") {
-        location.replace("/en/" + location.search + location.hash);
-      }
     })();
   </script>
   <style>
@@ -1069,7 +1069,28 @@
         min-height: 0;
       }
     }
+
+    /* Localized homepage switcher */
+    .controls .website-languages { position: relative; }
+    .website-languages summary { list-style: none; white-space: nowrap; }
+    .website-languages summary::-webkit-details-marker { display: none; }
+    .website-languages [role="navigation"] {
+      position: absolute; right: 0; top: calc(100% + 8px); z-index: 10;
+      display: grid; min-width: 130px; padding: 4px;
+      background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      box-shadow: 0 8px 22px #0003;
+    }
+    .website-languages [role="navigation"] a { padding: 6px 10px; border-radius: 4px; }
+    .website-languages [role="navigation"] a:hover,
+    .website-languages [aria-current="page"] { background: var(--border); }
+    main, footer { overflow-wrap: anywhere; }
+    @media (max-width: 420px) {
+      .controls { gap: 5px; }
+      .controls .toggle-btn { padding: 6px 8px; }
+    }
   </style>
+  <script defer src="/assets/website-language.js"></script>
 </head>
 
 <body>
@@ -1087,8 +1108,19 @@
       </div>
       <div class="controls">
         <a class="toggle-btn" href="/guides/zh/">使用指南</a>
-        <a class="toggle-btn" id="lang-toggle" href="/en/" hreflang="en" lang="en"
-          onclick="try { localStorage.setItem('browsync-lang', 'en'); } catch (error) {}">EN</a>
+        <details class="website-languages">
+          <summary class="toggle-btn" aria-label="语言">简体中文 ▾</summary>
+          <div role="navigation" aria-label="语言">
+            <a href="/zh/" data-website-language="zh" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a>
+            <a href="/en/" data-website-language="en" lang="en" hreflang="en">English</a>
+            <a href="/de/" data-website-language="de" lang="de" hreflang="de">Deutsch</a>
+            <a href="/es/" data-website-language="es" lang="es" hreflang="es">Español</a>
+            <a href="/fr/" data-website-language="fr" lang="fr" hreflang="fr">Français</a>
+            <a href="/it/" data-website-language="it" lang="it" hreflang="it">Italiano</a>
+            <a href="/ja/" data-website-language="ja" lang="ja" hreflang="ja">日本語</a>
+            <a href="/ko/" data-website-language="ko" lang="ko" hreflang="ko">한국어</a>
+          </div>
+        </details>
       </div>
     </div>
   </header>
@@ -1460,182 +1492,6 @@
   </footer>
 
   <script>
-    var copy = {
-      zh: {
-        "brand": "同览 BrowSync",
-        "nav.features": "功能体验",
-        "nav.browsers": "支持浏览器",
-        "nav.plans": "版本对比",
-        "nav.download": "立即下载",
-        "hero.eyebrow": "macOS 原生应用",
-        "hero.title": "Mac 浏览器书签同步与链接分流",
-        "hero.lead": "BrowSync 让 Safari、Chrome、Edge、Firefox 与更多 Chromium 浏览器在 Mac 上协同工作：实时同步书签，按规则分流链接，并同步登录状态和标签页；所有数据只在本机处理。",
-        "hero.cta": "下载安装包",
-        "appStore.badge": "BrowSync/Resources/Marketing/download-on-app-store-zh.svg",
-        "appStore.alt": "从 Mac App Store 下载 BrowSync 浏览器书签同步工具",
-        "features.title": "Mac 跨浏览器同步与链接分流功能",
-        "feat1.title": "🔗 Mac 默认浏览器与链接分流",
-        "feat1.desc": "将 BrowSync 设为 Mac 默认浏览器后，可按网站、URL 与自定义规则自动选择浏览器，让链接在 Safari、Chrome、Edge、Firefox 等指定浏览器中打开。",
-        "feat2.title": "🔖 跨浏览器书签同步",
-        "feat2.desc": "在 Mac 上实时同步 Safari、Chrome、Edge、Firefox 与其他 Chromium 浏览器的书签。可为每个浏览器单独选择书签同步文件夹，不影响其他书签。",
-        "feat3.title": "🔄 跨浏览器登录状态与 Cookie 同步",
-        "feat3.desc": "在 Safari、Chrome、Edge 和 Firefox 之间实时同步 Cookie、网站数据与缓存，让同一网站的浏览器登录状态保持一致。",
-        "feat4.title": "🔒 本地浏览器数据同步与隐私保护",
-        "feat4.desc": "书签、登录状态等浏览器数据的同步与链接规则匹配均在 Mac 本地完成，数据保存在本机，不上传到 BrowSync 服务器。",
-        "feat6.title": "☁️ iCloud 多台 Mac 同步",
-        "feat6.desc": "通过 iCloud 在多台 Mac 之间同步 BrowSync 设置、浏览器分流规则和标签页，延续跨设备浏览工作流。",
-        "feat7.title": "📑 跨浏览器标签页共享",
-        "feat7.desc": "在 Safari、Chrome、Edge、Firefox 等浏览器之间共享当前标签页或全部已打开的标签页，无需逐个复制链接。",
-        "plans.title": "免费版 vs 专业版",
-        "plans.desc": "两档都支持 BrowSync 的核心分流与同步能力，区别主要在同步方式、数量限制，以及跨设备能力。",
-        "plans.axis.title": "对比维度",
-        "plans.axis.desc": "按功能范围、同步方式和跨设备能力逐项对照，方便快速判断哪一档更适合你的使用场景。",
-        "plans.row1.title": "分流规则",
-        "plans.row1.desc": "管理可自动分流到不同浏览器的规则数量。",
-        "plans.row2.title": "同步浏览器",
-        "plans.row2.desc": "参与书签和状态同步的浏览器数量上限。",
-        "plans.row3.title": "站点同步策略",
-        "plans.row3.desc": "按网站单独配置同步策略的数量。",
-        "plans.row4.title": "书签与状态同步",
-        "plans.row4.desc": "决定是手动触发，还是实时自动保持同步。",
-        "plans.row5.title": "标签共享",
-        "plans.row5.desc": "可共享当前标签页，或全部已打开标签页。",
-        "plans.row6.title": "iCloud 跨设备",
-        "plans.row6.desc": "在多台 Mac 间同步设置、规则和标签页。",
-        "plans.free.kicker": "免费版",
-        "plans.free.title": "适合轻量使用和先体验完整流程",
-        "plans.free.summary": "可以进行书签和状态同步，但以手动同步为主，并带有免费额度限制。",
-        "plans.free.f1": "最多 3 条分流规则",
-        "plans.free.f2": "最多 2 个同步浏览器",
-        "plans.free.f3": "最多 3 个站点同步策略",
-        "plans.free.f4": "书签与状态支持手动同步",
-        "plans.free.f5": "标签共享仅同步当前活动标签页",
-        "plans.free.f6": "不含 iCloud 同步",
-        "plans.pro.badge": "推荐",
-        "plans.pro.kicker": "专业版",
-        "plans.pro.title": "适合长期、多浏览器、多设备工作流",
-        "plans.pro.summary": "解锁无限制同步配置，以及实时自动同步和 iCloud 跨 Mac 能力。",
-        "plans.pro.f1": "不限分流规则",
-        "plans.pro.f2": "不限同步浏览器",
-        "plans.pro.f3": "不限站点同步策略",
-        "plans.pro.f4": "书签与状态支持实时自动同步",
-        "plans.pro.f5": "标签共享可同步全部打开的标签页",
-        "plans.pro.f6": "支持 iCloud 同步设置、规则和标签页",
-        "install.title": "安装 BrowSync",
-        "install.extensions": "浏览器扩展：",
-        "footer.copy": "© 2026 BrowSync. 纯本地浏览器协同工具。",
-        "footer.github": "GitHub 源码",
-        "footer.readme": "文档说明",
-        "footer.privacy": "隐私政策",
-        "browsers.title": "🌐 支持的浏览器",
-        "browsers.desc": "同览 (BrowSync) 开箱即支持多种主流浏览器，并允许您手动添加几乎任何基于 Chromium 内核的浏览器。",
-        "browsers.customTitle": "自定义浏览器",
-        "browsers.customDesc": "如果您最喜欢的 Chromium 浏览器不在列表中，只需进入应用中的“浏览器”选项卡，点击底部 “添加自定义浏览器...” 按钮，选择您的浏览器 .app 文件即可轻松添加！"
-      },
-      en: {
-        "brand": "BrowSync",
-        "nav.features": "Features",
-        "nav.browsers": "Browsers",
-        "nav.plans": "Compare",
-        "nav.download": "Download",
-        "hero.eyebrow": "Native macOS App",
-        "hero.title": "Cross-Browser Sync & Link Routing for Mac",
-        "hero.lead": "Make Safari, Chrome, Edge, Firefox, and more Chromium browsers work together. Route links by rule and sync bookmarks, signed-in sessions, and tabs in real time; all data stays on your Mac.",
-        "hero.cta": "Download",
-        "appStore.badge": "BrowSync/Resources/Marketing/download-on-app-store-en.svg",
-        "appStore.alt": "Download BrowSync for Mac browser bookmark sync on the App Store",
-        "features.title": "Cross-Browser Sync & Link Routing for Mac",
-        "feat1.title": "🔗 macOS Default Browser & Link Routing",
-        "feat1.desc": "Use BrowSync as your Mac default browser to automatically choose Safari, Chrome, Edge, Firefox, or another browser based on website, URL, and custom routing rules.",
-        "feat2.title": "🔖 Cross-Browser Bookmark Sync",
-        "feat2.desc": "Sync bookmarks in real time across Safari, Chrome, Edge, Firefox, and other Chromium browsers on Mac. Choose a dedicated bookmark sync folder for each browser without changing other bookmarks.",
-        "feat3.title": "🔄 Cross-Browser Session & Cookie Sync",
-        "feat3.desc": "Sync cookies, website data, and caches across Safari, Chrome, Edge, and Firefox to keep website login sessions consistent between browsers.",
-        "feat4.title": "🔒 Private, Local Browser Data Sync",
-        "feat4.desc": "Bookmark and session sync plus link-rule matching run locally on your Mac. Your browser data stays on your device and is not uploaded to BrowSync servers.",
-        "feat6.title": "☁️ iCloud Sync Across Multiple Macs",
-        "feat6.desc": "Use iCloud to sync BrowSync settings, browser routing rules, and tabs across multiple Macs for a continuous cross-device browsing workflow.",
-        "feat7.title": "📑 Cross-Browser Tab Sharing",
-        "feat7.desc": "Share the current tab or all open tabs across Safari, Chrome, Edge, Firefox, and other browsers without copying links one by one.",
-        "plans.title": "Free vs Pro",
-        "plans.desc": "Both tiers support BrowSync's core routing and sync workflow. The main differences are sync mode, usage limits, and cross-device capabilities.",
-        "plans.axis.title": "Comparison Dimensions",
-        "plans.axis.desc": "Compare the tiers side by side across feature scope, sync behavior, and cross-device capabilities so it's obvious which one fits your workflow.",
-        "plans.row1.title": "Routing Rules",
-        "plans.row1.desc": "How many browser routing rules you can keep active.",
-        "plans.row2.title": "Sync Browsers",
-        "plans.row2.desc": "How many browsers can participate in bookmark and state sync.",
-        "plans.row3.title": "Website Sync Rules",
-        "plans.row3.desc": "How many per-site sync policies you can configure.",
-        "plans.row4.title": "Bookmark and State Sync",
-        "plans.row4.desc": "Whether sync is manual or kept up to date automatically.",
-        "plans.row5.title": "Tab Sharing",
-        "plans.row5.desc": "Share only the current tab or all currently open tabs.",
-        "plans.row6.title": "iCloud Across Devices",
-        "plans.row6.desc": "Sync settings, rules, and tabs across multiple Macs.",
-        "plans.free.kicker": "Free",
-        "plans.free.title": "Best for lighter use and full-flow evaluation",
-        "plans.free.summary": "Bookmarks and browser state can still sync, but the experience is primarily manual and subject to free-tier limits.",
-        "plans.free.f1": "Up to 3 routing rules",
-        "plans.free.f2": "Up to 2 sync browsers",
-        "plans.free.f3": "Up to 3 website sync rules",
-        "plans.free.f4": "Manual sync for bookmarks and browser state",
-        "plans.free.f5": "Tab sharing syncs only the current active tab",
-        "plans.free.f6": "No iCloud sync",
-        "plans.pro.badge": "Recommended",
-        "plans.pro.kicker": "Pro",
-        "plans.pro.title": "Best for long-running multi-browser, multi-device workflows",
-        "plans.pro.summary": "Unlock unlimited sync configuration plus real-time automatic sync and iCloud continuity across Macs.",
-        "plans.pro.f1": "Unlimited routing rules",
-        "plans.pro.f2": "Unlimited sync browsers",
-        "plans.pro.f3": "Unlimited website sync rules",
-        "plans.pro.f4": "Real-time automatic sync for bookmarks and browser state",
-        "plans.pro.f5": "Tab sharing can sync all open tabs",
-        "plans.pro.f6": "iCloud sync for settings, rules, and open tabs",
-        "install.title": "Install BrowSync",
-        "install.extensions": "Extensions:",
-        "footer.copy": "© 2026 BrowSync. Privacy-first browser sync tool.",
-        "footer.github": "View GitHub",
-        "footer.readme": "Documentation",
-        "footer.privacy": "Privacy Policy",
-        "browsers.title": "🌐 Supported Browsers",
-        "browsers.desc": "BrowSync supports a wide range of popular browsers out of the box, and allows you to manually add almost any Chromium-based browser.",
-        "browsers.customTitle": "Custom Browsers",
-        "browsers.customDesc": "If your favorite Chromium browser is not listed, simply go to the 'Browsers' tab in the app, click the 'Add Custom Browser...' button at the bottom, and select your browser's .app file to easily add it!"
-      }
-    };
-
-    function applyLang(lang) {
-      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-      document.getElementById('lang-toggle').innerText = lang === "zh" ? "EN" : "中";
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        if (copy[lang][el.dataset.i18n]) el.innerText = copy[lang][el.dataset.i18n];
-      });
-      const readmeLink = document.getElementById('footer-readme-link');
-      if (readmeLink) {
-        readmeLink.href = lang === "zh" ? "README_zh.md" : "README.md";
-      }
-      document.querySelectorAll("[data-app-store-badge]").forEach(img => {
-        img.src = copy[lang]["appStore.badge"];
-        img.alt = copy[lang]["appStore.alt"];
-      });
-      document.querySelectorAll('.carousel-slide img').forEach((img, i) => {
-        const index = String(i + 1).padStart(6, '0');
-        img.src = `screenshots/${lang}/${index}.jpg`;
-      });
-      const lightboxImg = document.getElementById('lightbox-img');
-      if (lightboxImg && lightboxImg.src && lightboxImg.src.includes('screenshots/')) {
-        const match = lightboxImg.src.match(/00000\d/);
-        if (match) {
-          const index = match[0];
-          lightboxImg.src = `screenshots/${lang}/${index}.jpg`;
-        }
-      }
-    }
-
-    // This URL is the fixed Chinese locale. English is served at /en/.
-    applyLang("zh");
-
     // Auto theme sync
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
       document.documentElement.dataset.theme = event.matches ? "dark" : "light";

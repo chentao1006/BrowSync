@@ -1,0 +1,19 @@
+Fonctionnalités|Navigateurs|Comparatif|Télécharger|Guides|Langue|Précédent|Suivant|Fermer|Capture d’écran
+App native pour macOS|Synchronisation et ouverture des liens entre navigateurs sur Mac|Utilisez Safari, Chrome, Edge, Firefox et d’autres navigateurs Chromium ensemble. Ouvrez vos liens selon vos règles et synchronisez favoris, sessions et onglets en temps réel. Vos données restent sur votre Mac.
+🔗 Navigateur par défaut et ouverture des liens|Définissez BrowSync comme navigateur par défaut pour ouvrir les sites et les URL dans Safari, Chrome, Edge, Firefox ou un autre navigateur selon vos règles.
+🔖 Synchronisation des favoris entre navigateurs|Synchronisez vos favoris en temps réel. Choisissez un dossier pour chaque navigateur sans modifier les autres favoris.
+🔄 Synchronisation des sessions et des cookies|Synchronisez cookies, données de sites et caches entre Safari, Chrome, Edge et Firefox pour conserver vos sessions.
+🔒 Données traitées localement|Les favoris, sessions et règles de liens sont traités sur votre Mac. Vos données de navigation ne sont pas envoyées aux serveurs de BrowSync.
+☁️ Synchronisation iCloud entre Mac|Retrouvez les réglages, règles et onglets BrowSync sur plusieurs Mac grâce à iCloud.
+📑 Partage des onglets entre navigateurs|Partagez l’onglet actif ou tous les onglets ouverts sans copier les liens un à un.
+🌐 Navigateurs pris en charge|BrowSync reconnaît de nombreux navigateurs et permet d’ajouter presque tous les navigateurs basés sur Chromium.|Navigateurs personnalisés|Dans la section des navigateurs de BrowSync, choisissez d’ajouter un navigateur, puis sélectionnez son fichier .app.
+Gratuit ou Pro|Les deux versions offrent les fonctions essentielles. Elles diffèrent par leur mode de synchronisation, leurs limites et iCloud.|Comparaison des fonctions|Comparez les fonctions, les modes de synchronisation et l’utilisation sur plusieurs appareils.
+Règles d’ouverture|Nombre de règles actives|Jusqu’à 3 règles|Règles illimitées
+Navigateurs synchronisés|Navigateurs pour les favoris et les sessions|Jusqu’à 2 navigateurs|Nombre illimité de navigateurs
+Règles de synchronisation par site|Nombre de sites configurables|Jusqu’à 3 sites|Nombre illimité de sites
+Favoris et état du navigateur|Synchronisation manuelle ou automatique|Synchronisation manuelle|Synchronisation automatique en temps réel
+Partage des onglets|Onglet actif ou tous les onglets ouverts|Onglet actif uniquement|Tous les onglets ouverts
+iCloud entre appareils|Réglages, règles et onglets sur plusieurs Mac|Pas de synchronisation iCloud|Synchronisation iCloud des réglages, règles et onglets
+Gratuit|Pour découvrir l’app ou l’utiliser ponctuellement|Synchronisez manuellement les favoris et l’état du navigateur dans les limites de l’offre gratuite.
+Recommandé|Pro|Pour utiliser plusieurs navigateurs et appareils au quotidien|Configuration sans limites, synchronisation automatique en temps réel et iCloud sur plusieurs Mac.
+Installer BrowSync|Extensions :|© 2026 BrowSync. Synchronisation respectueuse de la vie privée.|Voir sur GitHub|Documentation|Confidentialité|Télécharger BrowSync sur le Mac App Store
