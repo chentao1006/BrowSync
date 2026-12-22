@@ -44,6 +44,43 @@ cleanup_old_extension_packages() {
     done
 }
 
+# Store archives live in Xcode's standard archive directory, not dist (Sparkle).
+archive_app_store() {
+    local archive_date archive_time archive_dir archive_path app_plist
+    archive_date=$(date +%F)
+    archive_time=$(date +%H.%M.%S)
+    archive_dir="$HOME/Library/Developer/Xcode/Archives/$archive_date"
+    archive_path="$archive_dir/BrowSync App Store $NEW_VERSION ($NEW_BUILD) $archive_time-$$.xcarchive"
+
+    echo "📦 Archiving BrowSync for the Mac App Store..."
+    mkdir -p "$archive_dir" || return 1
+    if ! xcodebuild archive \
+        -project BrowSync.xcodeproj \
+        -scheme BrowSyncAppStore \
+        -configuration Release \
+        -destination 'generic/platform=macOS' \
+        -archivePath "$archive_path" \
+        -allowProvisioningUpdates; then
+        echo "❌ App Store archive failed. The community release was already published." >&2
+        return 1
+    fi
+
+    app_plist="$archive_path/Products/Applications/BrowSync.app/Contents/Info.plist"
+    if [ ! -f "$archive_path/Info.plist" ] || [ ! -f "$app_plist" ] ||
+        [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app_plist")" != "$NEW_VERSION" ] ||
+        [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app_plist")" != "$NEW_BUILD" ]; then
+        echo "❌ App Store archive is missing or has the wrong version/build: $archive_path" >&2
+        return 1
+    fi
+
+    echo "✅ App Store archive ready: $archive_path"
+    if ! open -a Xcode "$archive_path"; then
+        echo "❌ Could not open Organizer. Open the archive manually: $archive_path" >&2
+        return 1
+    fi
+    echo "✅ Opened the App Store archive in Xcode Organizer."
+}
+
 CURRENT_VERSION=$(get_current_version)
 CURRENT_BUILD=$(get_current_build)
 
@@ -124,7 +161,10 @@ else
 
     # 3. Run Local Build
     chmod +x package.sh
-    ./package.sh "$NEW_VERSION"
+    if ! ./package.sh "$NEW_VERSION"; then
+        echo "❌ Local build failed." >&2
+        exit 1
+    fi
 
     if [ ! -f "${RESULT_DIR}/BrowSync.dmg" ]; then
         echo "❌ Local Build Failed: BrowSync.dmg not found in ${RESULT_DIR}"
@@ -190,8 +230,16 @@ if command -v gh >/dev/null 2>&1; then
                 exit 1
             fi
         fi
+
+        # 5. Build the Mac App Store version after the community release.
+        if [ "$SKIP_BUILD" = "true" ]; then
+            echo "⏩ Skipping App Store archive (--skip-build)."
+        elif ! archive_app_store; then
+            exit 1
+        fi
     else
         echo "❌ Error: GitHub Release failed to create. Please check the error above."
+        exit 1
     fi
 else
     echo "⚠️  Note: GitHub CLI (gh) not found or not authenticated. Please upload ${RESULT_DIR}/BrowSync.dmg and appcast.xml manually to the GitHub release page."
