@@ -22,6 +22,7 @@ struct StateSyncTabView: View {
                 appState.objectWillChange.send()
                 appState.settingsService.syncSettings = $0
                 appState.settingsService.save()
+                appState.broadcastSettings()
             }
         )
     }

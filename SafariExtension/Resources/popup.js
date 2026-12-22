@@ -347,6 +347,66 @@ function renderOpenInBrowsers(installedBrowsers, currentBrowserId, currentUrl, i
   section.style.display = 'block';
 }
 
+// The native app is authoritative. Resolve the current site's effective policy
+// using the same normalized, first-matching host rule as the native sync service.
+function normalizeStateSyncHost(value) {
+  return String(value || '').trim().toLowerCase().replace(/^\./, '');
+}
+
+function matchStateSyncWebsite(settings, hostname) {
+  const host = normalizeStateSyncHost(hostname);
+  if (!host) return undefined;
+  return (settings || []).find(setting => {
+    const listed = normalizeStateSyncHost(setting?.domain);
+    return listed && (host === listed || host.endsWith('.' + listed) || listed.endsWith('.' + host));
+  });
+}
+
+function isStateSyncDomainExcluded(appSettings, hostname) {
+  const host = normalizeStateSyncHost(hostname);
+  return (appSettings.syncDisabledDomains || []).some(domain => {
+    const excluded = normalizeStateSyncHost(domain);
+    return excluded && (host === excluded || host.endsWith('.' + excluded));
+  });
+}
+
+function resolveEffectiveSitePolicy(appSettings, hostname) {
+  if (!normalizeStateSyncHost(hostname) || appSettings.stateSyncEnabled === false ||
+      isStateSyncDomainExcluded(appSettings, hostname)) return null;
+  const site = matchStateSyncWebsite(appSettings.websiteSettings, hostname);
+  const policy = appSettings.websiteListPolicy || 'allow_list';
+  if ((policy === 'allow_list' && !site) || (policy === 'block_list' && site)) return null;
+  if (policy !== 'allow_list' && policy !== 'block_list') return null;
+
+  const override = policy === 'allow_list' ? site : null;
+  const strategy = override?.strategy ?? appSettings.browserDataSyncStrategy;
+  return {
+    strategy: strategy === 'primary_wins' || strategy === 'latest_wins' ? strategy : null,
+    sourceBrowser: strategy === 'primary_wins' ? (override?.sourceBrowser ?? appSettings.stateSourceBrowser ?? null) : null
+  };
+}
+
+function renderEffectiveSitePolicy(appSettings, hostname, isSiteEnabled) {
+  const policy = isSiteEnabled ? resolveEffectiveSitePolicy(appSettings, hostname) : null;
+  const strategyRow = document.getElementById('siteStrategyRow');
+  const sourceRow = document.getElementById('siteSourceBrowserRow');
+  const strategyValue = document.getElementById('siteStrategyValue');
+  const sourceValue = document.getElementById('siteSourceBrowserValue');
+  if (strategyRow) strategyRow.style.display = policy ? 'flex' : 'none';
+  if (sourceRow) sourceRow.style.display = policy?.strategy === 'primary_wins' ? 'flex' : 'none';
+  if (strategyValue) {
+    strategyValue.textContent = policy?.strategy === 'primary_wins'
+      ? localizedMessage('strategyPrimaryWins', 'Primary Wins')
+      : policy?.strategy === 'latest_wins'
+        ? localizedMessage('strategyLatestWins', 'Latest Wins') : '—';
+  }
+  if (sourceValue) {
+    const source = policy?.sourceBrowser;
+    const detail = (appSettings.installedBrowserDetails || []).find(item => item.id === source);
+    sourceValue.textContent = source ? displayBrowserName(source, detail) : '—';
+  }
+}
+
 async function loadSettings() {
   const { appSettings, currentBrowserId, optionalPermissionState } = await chrome.storage.local.get([
     'appSettings', 'currentBrowserId', 'optionalPermissionState'
@@ -410,8 +470,6 @@ async function loadSettings() {
   const siteSyncSection = document.getElementById('siteSyncSection');
   const siteDomainName = document.getElementById('siteDomainName');
   const toggleSiteSync = document.getElementById('toggleSiteSync');
-  const selectSiteStrategy = document.getElementById('selectSiteStrategy');
-  const selectSiteSourceBrowser = document.getElementById('selectSiteSourceBrowser');
   const btnSyncSiteNow = document.getElementById('btnSyncSiteNow');
 
   function getBaseDomain(hostname) {
@@ -430,11 +488,13 @@ async function loadSettings() {
       siteSyncSection.style.display = 'block'; // ALWAYS SHOW
       const url = tabs.length > 0 ? tabs[0].url : null;
       let activeHostname = null;
+      let currentHost = null;
       renderOpenInBrowsers(appSettings.installedBrowsers || ['safari', 'chrome'], browserId, url, appSettings.installedBrowserDetails);
 
       if (url && /^https?:/i.test(url)) {
         try {
-          activeHostname = getBaseDomain(new URL(url).hostname);
+          currentHost = new URL(url).hostname;
+          activeHostname = getBaseDomain(currentHost);
         } catch (e) {}
       }
 
@@ -457,8 +517,8 @@ async function loadSettings() {
 
       if (siteDomainName) siteDomainName.textContent = activeHostname;
       
-      const SYNC_DISABLED_DOMAINS = appSettings.syncDisabledDomains || [];
-      const isDisabledDomain = SYNC_DISABLED_DOMAINS.some(d => activeHostname === d || activeHostname.endsWith('.' + d));
+      const isDisabledDomain = isStateSyncDomainExcluded(appSettings, currentHost) ||
+        isStateSyncDomainExcluded(appSettings, activeHostname);
 
       if (isDisabledDomain) {
         if (toggleSiteSync) {
@@ -476,10 +536,9 @@ async function loadSettings() {
       const policy = appSettings.websiteListPolicy || 'allow_list';
       const settingsList = appSettings.websiteSettings || [];
       
-      const siteSetting = settingsList.find(s => {
-        const listed = s.domain;
-        return activeHostname === listed || activeHostname.endsWith('.' + listed) || listed.endsWith('.' + activeHostname);
-      });
+      const siteSetting = matchStateSyncWebsite(settingsList, currentHost);
+      const ruleDomain = siteSetting?.domain || activeHostname;
+      if (siteDomainName) siteDomainName.textContent = ruleDomain;
       
       const inList = !!siteSetting;
       let isSiteEnabled = false;
@@ -489,52 +548,14 @@ async function loadSettings() {
       if (toggleSiteSync) {
         toggleSiteSync.checked = isSiteEnabled;
         toggleSiteSync.disabled = false;
-        toggleSiteSync.dataset.domain = activeHostname;
+        toggleSiteSync.dataset.domain = ruleDomain;
         const label = document.getElementById('toggleSiteSyncLabel');
         if (label) label.title = "";
       }
       
-      if (isSiteEnabled) {
-        if (siteStrategyRow) siteStrategyRow.style.display = policy === 'allow_list' ? 'flex' : 'none';
-        if (btnSyncSiteNow) btnSyncSiteNow.style.display = 'block';
-        if (siteSourceBrowserRow) {
-           const strat = siteSetting?.strategy || 'default';
-           siteSourceBrowserRow.style.display = policy === 'allow_list' && strat === 'primary_wins' ? 'flex' : 'none';
-        }
-      } else {
-        if (siteStrategyRow) siteStrategyRow.style.display = 'none';
-        if (btnSyncSiteNow) btnSyncSiteNow.style.display = 'none';
-        if (siteSourceBrowserRow) siteSourceBrowserRow.style.display = 'none';
-      }
-      
-      if (selectSiteStrategy) {
-        selectSiteStrategy.value = siteSetting?.strategy || 'default';
-        selectSiteStrategy.disabled = !isSiteEnabled || policy === 'block_list';
-        selectSiteStrategy.dataset.domain = activeHostname;
-      }
-      
-      if (selectSiteSourceBrowser) {
-        const installedBrowsers = appSettings.installedBrowsers || ['safari', 'chrome'];
-        const detailsById = new Map((appSettings.installedBrowserDetails || []).map(detail => [detail.id, detail]));
-        selectSiteSourceBrowser.innerHTML = '';
+      renderEffectiveSitePolicy(appSettings, currentHost, isSiteEnabled);
+      if (btnSyncSiteNow) btnSyncSiteNow.style.display = isSiteEnabled ? 'block' : 'none';
 
-        installedBrowsers.forEach(b => {
-          const opt = document.createElement('option');
-          opt.value = b;
-          opt.textContent = displayBrowserName(b, detailsById.get(b));
-          selectSiteSourceBrowser.appendChild(opt);
-        });
-        
-        let sourceBrowser = siteSetting?.sourceBrowser;
-        if (!sourceBrowser || !installedBrowsers.includes(sourceBrowser)) {
-           sourceBrowser = installedBrowsers.length > 0 ? installedBrowsers[0] : 'safari';
-        }
-
-        selectSiteSourceBrowser.value = sourceBrowser;
-        selectSiteSourceBrowser.disabled = !isSiteEnabled || policy === 'block_list';
-        selectSiteSourceBrowser.dataset.domain = activeHostname;
-      }
-      
       if (btnSyncSiteNow) {
         btnSyncSiteNow.disabled = !isSiteEnabled;
         btnSyncSiteNow.dataset.domain = activeHostname;
@@ -598,35 +619,6 @@ if (toggleSiteSync) {
   toggleSiteSync.addEventListener('change', (e) => {
     if (e.target.dataset.domain) {
       chrome.runtime.sendMessage({ type: 'UPDATE_SITE_SETTING', domain: e.target.dataset.domain, value: e.target.checked });
-    }
-  });
-}
-
-const selectSiteStrategy = document.getElementById('selectSiteStrategy');
-if (selectSiteStrategy) {
-  selectSiteStrategy.addEventListener('change', (e) => {
-    if (e.target.dataset.domain) {
-      const strategy = e.target.value === 'default' ? null : e.target.value;
-      chrome.runtime.sendMessage({ type: 'UPDATE_SITE_STRATEGY', domain: e.target.dataset.domain, strategy: strategy });
-      const siteSourceBrowserRow = document.getElementById('siteSourceBrowserRow');
-      if (siteSourceBrowserRow) {
-         siteSourceBrowserRow.style.display = (strategy === 'primary_wins') ? 'flex' : 'none';
-      }
-      if (strategy === 'primary_wins') {
-        const sourceSelect = document.getElementById('selectSiteSourceBrowser');
-        if (sourceSelect?.value) {
-          chrome.runtime.sendMessage({ type: 'UPDATE_SITE_SOURCE_BROWSER', domain: e.target.dataset.domain, browser: sourceSelect.value });
-        }
-      }
-    }
-  });
-}
-
-const selectSiteSourceBrowser = document.getElementById('selectSiteSourceBrowser');
-if (selectSiteSourceBrowser) {
-  selectSiteSourceBrowser.addEventListener('change', (e) => {
-    if (e.target.dataset.domain) {
-      chrome.runtime.sendMessage({ type: 'UPDATE_SITE_SOURCE_BROWSER', domain: e.target.dataset.domain, browser: e.target.value });
     }
   });
 }

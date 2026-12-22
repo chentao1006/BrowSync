@@ -383,6 +383,24 @@ async function testWorker(relativePath, browser, reportedBrowser = browser) {
                `${relativePath}: stale app plan was reported as verified`);
 }
 
+async function testStatePolicyBroadcast(path, browser) {
+  const worker = await loadWorker(path, browser);
+  const socket = worker.sockets.at(-1);
+  const sendSettings = async raw => {
+    socket.onmessage({ data: JSON.stringify({ type: 'settings', payload: { kind: 'raw', raw } }) });
+    await waitForMicrotasks();
+  };
+  await sendSettings({ browserDataSyncStrategy: 'primary_wins', stateSourceBrowser: 'aside' });
+  assert.equal(worker.values.appSettings.browserDataSyncStrategy, 'primary_wins');
+  assert.equal(worker.values.appSettings.stateSourceBrowser, 'aside');
+  await sendSettings({ browserDataSyncStrategy: 'latest_wins', stateSourceBrowser: 'chrome' });
+  assert.equal(worker.values.appSettings.browserDataSyncStrategy, 'latest_wins');
+  assert.equal(worker.values.appSettings.stateSourceBrowser, 'chrome');
+  await sendSettings({ stateSyncEnabled: true }); // Older App has no global policy payload.
+  assert.equal(worker.values.appSettings.browserDataSyncStrategy, null);
+  assert.equal(worker.values.appSettings.stateSourceBrowser, null);
+}
+
 async function testPairingRestart(path, host, reported, previous, expectedLegacy) {
   const initial = await loadWorker(path, host, reported, { currentBrowserId: previous, installationID: 'invalid' }, true);
   assert.equal(initial.sockets[0].readyState, 3);
@@ -408,6 +426,8 @@ async function testPairingRestart(path, host, reported, previous, expectedLegacy
     assert.doesNotThrow(() => new vm.Script(fs.readFileSync(path.join(process.cwd(), worker), 'utf8'), { filename: worker }),
                         `${worker}: no top-level await before listener registration`);
   }
+  await testStatePolicyBroadcast('ChromiumExtension/background/service-worker.js', 'chrome');
+  await testStatePolicyBroadcast('FirefoxExtension/background/service-worker.js', 'firefox');
   await testWorker('ChromiumExtension/background/service-worker.js', 'chrome');
   await testWorker('FirefoxExtension/background/service-worker.js', 'firefox');
   await testWorker('FirefoxExtension/background/service-worker.js', 'librewolf');

@@ -416,6 +416,10 @@ async function handleIncoming(message) {
           if (raw.bookmarkSourceBrowser !== undefined) settings.bookmarkSourceBrowser = raw.bookmarkSourceBrowser;
           if (raw.bookmarkSafeMode !== undefined) settings.bookmarkSafeMode = raw.bookmarkSafeMode;
           if (raw.stateSyncEnabled !== undefined) settings.stateSyncEnabled = raw.stateSyncEnabled;
+          // Full native settings snapshot. An older app omits these fields;
+          // clear cached values rather than guessing the source or strategy.
+          settings.browserDataSyncStrategy = raw.browserDataSyncStrategy ?? null;
+          settings.stateSourceBrowser = raw.stateSourceBrowser ?? null;
           if (raw.automaticSync !== undefined) settings.automaticSync = raw.automaticSync;
           if (raw.tabSharingEnabled !== undefined) settings.tabSharingEnabled = raw.tabSharingEnabled;
           if (raw.stateParticipatingBrowsers) settings.stateParticipatingBrowsers = raw.stateParticipatingBrowsers;
@@ -1482,26 +1486,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     send({
       type: 'settings', browser: CURRENT_BROWSER_ID,
       payload: { kind: 'raw', raw: { toggleSiteSync: { domain: message.domain, value: message.value } } },
-      messageId: crypto.randomUUID(), timestamp: Date.now()
-    });
-    sendResponse({ ok: true });
-    return true;
-  }
-  
-  if (message.type === 'UPDATE_SITE_STRATEGY') {
-    send({
-      type: 'settings', browser: CURRENT_BROWSER_ID,
-      payload: { kind: 'raw', raw: { updateSiteStrategy: { domain: message.domain, strategy: message.strategy } } },
-      messageId: crypto.randomUUID(), timestamp: Date.now()
-    });
-    sendResponse({ ok: true });
-    return true;
-  }
-  
-  if (message.type === 'UPDATE_SITE_SOURCE_BROWSER') {
-    send({
-      type: 'settings', browser: CURRENT_BROWSER_ID,
-      payload: { kind: 'raw', raw: { updateSiteSourceBrowser: { domain: message.domain, browser: message.browser } } },
       messageId: crypto.randomUUID(), timestamp: Date.now()
     });
     sendResponse({ ok: true });

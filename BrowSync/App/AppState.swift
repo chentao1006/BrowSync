@@ -667,40 +667,13 @@ extension AppState: DaemonServerDelegate {
                 changed = true
             }
             
-            if let siteStrat = raw["updateSiteStrategy"]?.value as? [String: Any],
-               let domain = siteStrat["domain"] as? String,
-               self.settingsService.syncSettings.websiteListPolicy == .allowList {
-                let strategyStr = siteStrat["strategy"] as? String
-                let strat = strategyStr.flatMap { BrowserDataSyncStrategy(rawValue: $0) }
-                if let idx = self.settingsService.syncSettings.websiteSettings.firstIndex(where: { $0.domain == domain }) {
-                    self.settingsService.syncSettings.websiteSettings[idx].strategy = strat
-                } else {
-                    if self.purchaseService.isProUnlocked ||
-                        self.settingsService.syncSettings.websiteSettings.count < ProLimits.freeWebsiteRuleCount {
-                        self.settingsService.syncSettings.websiteSettings.append(WebsiteSyncSetting(domain: domain, strategy: strat))
-                    }
-                }
-                changed = true
-            }
-
-            if let siteBrowser = raw["updateSiteSourceBrowser"]?.value as? [String: Any],
-               let domain = siteBrowser["domain"] as? String,
-               self.settingsService.syncSettings.websiteListPolicy == .allowList {
-                let browserStr = siteBrowser["browser"] as? String
-                let browser = browserStr.flatMap { Browser(rawValue: $0) }
-                if let idx = self.settingsService.syncSettings.websiteSettings.firstIndex(where: { $0.domain == domain }) {
-                    self.settingsService.syncSettings.websiteSettings[idx].sourceBrowser = browser
-                } else {
-                    if self.purchaseService.isProUnlocked ||
-                        self.settingsService.syncSettings.websiteSettings.count < ProLimits.freeWebsiteRuleCount {
-                        self.settingsService.syncSettings.websiteSettings.append(WebsiteSyncSetting(domain: domain, strategy: nil, sourceBrowser: browser))
-                    }
-                }
-                changed = true
-            }
-
+            // Older installed extensions still have editable policy pickers. Do
+            // not accept their writes: the native App is the sole policy editor.
+            let legacySitePolicyWrite = raw["updateSiteStrategy"] != nil || raw["updateSiteSourceBrowser"] != nil
             if changed {
                 self.settingsService.save()
+            }
+            if changed || legacySitePolicyWrite {
                 self.broadcastSettings()
             }
         }
@@ -731,6 +704,8 @@ extension AppState: DaemonServerDelegate {
             "bookmarkSourceBrowser": AnyCodable(settingsService.syncSettings.bookmarkSourceBrowser.rawValue),
             "bookmarkSafeMode": AnyCodable(settingsService.syncSettings.bookmarkSafeMode),
             "stateSyncEnabled": AnyCodable(settingsService.syncSettings.enabledCategories.contains(.browserData)),
+            "browserDataSyncStrategy": AnyCodable(settingsService.syncSettings.browserDataSyncStrategy.rawValue),
+            "stateSourceBrowser": AnyCodable(settingsService.syncSettings.stateSourceBrowser.rawValue),
             // Extensions use this value to decide whether navigation and cookie
             // changes may start an automatic state pull.  Keep it aligned with
             // the master State Sync switch, not only the secondary real-time

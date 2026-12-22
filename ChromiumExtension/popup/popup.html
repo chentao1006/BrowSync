@@ -408,22 +408,13 @@
       <input type="checkbox" id="toggleSiteSync">
       <span class="slider"></span>
     </label>
-    <div id="siteStrategyRow" style="display: flex; justify-content: space-between; align-items: center;">
-      <span style="font-size: 13px; font-weight: 500;" data-i18n="syncStrategy">Strategy</span>
-      <select id="selectSiteStrategy"
-        style="font-size: 12px; padding: 2px 4px; border-radius: 4px; background: var(--bg-color); color: var(--text-color); border: 1px solid rgba(128,128,128,0.3);">
-        <option value="default" data-i18n="strategyDefault">Default Policy</option>
-        <option value="primary_wins" data-i18n="strategyPrimaryWins">Primary Wins</option>
-        <option value="latest_wins" data-i18n="strategyLatestWins">Latest Wins</option>
-        <option value="two_way_merge" data-i18n="strategyMerge">Two-way Merge</option>
-      </select>
+    <div id="siteStrategyRow" style="display:none; justify-content:space-between; align-items:center; gap:8px;">
+      <span style="font-size:13px; font-weight:500;" data-i18n="syncStrategy">Strategy</span>
+      <span id="siteStrategyValue" style="font-size:12px; text-align:right; overflow-wrap:anywhere;">—</span>
     </div>
-    <div id="siteSourceBrowserRow"
-      style="display: none; justify-content: space-between; align-items: center; margin-top: 8px;">
-      <span style="font-size: 13px; font-weight: 500;" data-i18n="sourceBrowser">Source Browser</span>
-      <select id="selectSiteSourceBrowser"
-        style="font-size: 12px; padding: 2px 4px; border-radius: 4px; background: var(--bg-color); color: var(--text-color); border: 1px solid rgba(128,128,128,0.3);">
-      </select>
+    <div id="siteSourceBrowserRow" style="display:none; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
+      <span style="font-size:13px; font-weight:500;" data-i18n="sourceBrowser">Source Browser</span>
+      <span id="siteSourceBrowserValue" style="font-size:12px; text-align:right; overflow-wrap:anywhere;">—</span>
     </div>
     <div id="openInBrowserSection" style="display:none; margin-top: 14px;">
       <div class="section-title" data-i18n="openInOtherBrowser">Open in Another Browser</div>
