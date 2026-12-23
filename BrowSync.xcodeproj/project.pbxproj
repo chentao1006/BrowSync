@@ -185,6 +185,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		AA022D00FC221155DA01EE45 /* Analytics.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Analytics.xcconfig; sourceTree = "<group>"; };
         E91200000000000000000003 /* DaemonConnectionPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaemonConnectionPolicy.swift; sourceTree = "<group>"; };
 		005114DBA010E2061038E501 /* RouterModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouterModels.swift; sourceTree = "<group>"; };
 		01878D8F3BC20991BBF106DD /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -396,6 +397,7 @@
 		CDFD277E2BFDC5553C9BE04F = {
 			isa = PBXGroup;
 			children = (
+				AA022D00FC221155DA01EE45 /* Analytics.xcconfig */,
 				B5B81522FABEA38722F4B7BF /* _locales */,
 				5DE281CEF76E46A6A199A351 /* icons */,
 				6AE3195C9D56F2B984A7F464 /* BrowSync */,
@@ -993,6 +995,7 @@
 		};
 		11D473C9B111A30FB28A0ABD /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA022D00FC221155DA01EE45 /* Analytics.xcconfig */;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -1117,6 +1120,7 @@
 		};
 		DB8B70B8A3678B8AB387B6AA /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA022D00FC221155DA01EE45 /* Analytics.xcconfig */;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -1143,6 +1147,7 @@
 		};
 		DC9FE259C17DDA61C792E785 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA022D00FC221155DA01EE45 /* Analytics.xcconfig */;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -1254,6 +1259,7 @@
 		};
 		FAE2D1411074FC5BC55762B7 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA022D00FC221155DA01EE45 /* Analytics.xcconfig */;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;

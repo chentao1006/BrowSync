@@ -42,3 +42,5 @@ ExportOptions.plist
 .env
 *.pem
 *.p12
+
+/Analytics.local.xcconfig

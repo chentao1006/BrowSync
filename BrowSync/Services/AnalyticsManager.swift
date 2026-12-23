@@ -11,12 +11,15 @@ final class AnalyticsManager {
     private init() {}
     
     func initialize() {
-        guard !isInitialized else { return }
+        guard !isInitialized,
+              let appKey = Bundle.main.object(forInfoDictionaryKey: "AptabaseAppKey") as? String,
+              !appKey.isEmpty,
+              let host = Bundle.main.object(forInfoDictionaryKey: "AptabaseHost") as? String,
+              !host.isEmpty else { return }
+
+        Aptabase.shared.initialize(appKey: appKey, with: InitOptions(host: host))
         isInitialized = true
 
-        // We initialize Aptabase. It doesn't send events unless trackEvent is called.
-        Aptabase.shared.initialize(appKey: "A-US-7527250881")
-        
         let settings = AppState.shared.settingsService.general
         if settings.analyticsEnabled {
             trackEvent("App Started")
@@ -27,7 +30,7 @@ final class AnalyticsManager {
     
     func trackEvent(_ eventName: String, props: [String: Any]? = nil) {
         let settings = AppState.shared.settingsService.general
-        guard settings.analyticsEnabled else { return }
+        guard isInitialized, settings.analyticsEnabled else { return }
         
         if let props = props {
             var aptabaseProps: [String: Value] = [:]

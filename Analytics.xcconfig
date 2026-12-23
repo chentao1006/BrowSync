@@ -1,0 +1,5 @@
+// To enable analytics, copy the two settings to Analytics.local.xcconfig
+// and fill them in. Write URLs as https:/$()/example.com to escape //.
+APTABASE_APP_KEY =
+APTABASE_HOST =
+#include? "Analytics.local.xcconfig"
