@@ -3,6 +3,14 @@
     <channel>
         <title>BrowSync</title>
         <item>
+            <title>1.3.8</title>
+            <pubDate>Thu, 24 Dec 2026 00:28:37 +0800</pubDate>
+            <sparkle:version>92</sparkle:version>
+            <sparkle:shortVersionString>1.3.8</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/chentao1006/browsync/releases/download/v1.3.8/BrowSync.dmg" length="7903255" type="application/octet-stream" sparkle:edSignature="b3tU5/9yqwoGCJKPmrq3p63vHV8SpHCRSwrRxWWlAADBgXJ/iynse8U2KKlIPZy6KI9WpGOXUOZp7Ms1wsD+Ag=="/>
+        </item>
+        <item>
             <title>1.3.7</title>
             <pubDate>Tue, 22 Dec 2026 20:14:29 +0800</pubDate>
             <sparkle:version>91</sparkle:version>
@@ -17,14 +25,6 @@
             <sparkle:shortVersionString>1.3.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <enclosure url="https://github.com/chentao1006/browsync/releases/download/v1.3.7/BrowSync.dmg" length="7906901" type="application/octet-stream" sparkle:edSignature="r+g1fgwvTWwitm0N+njysJTt85DEQtV9mLwI7ibkmGr8kQZFF5KwGmFXl7lP5Vz0LWNSzD86199RpWzjWudJDw=="/>
-        </item>
-        <item>
-            <title>1.3.6</title>
-            <pubDate>Tue, 08 Dec 2026 14:18:33 +0800</pubDate>
-            <sparkle:version>89</sparkle:version>
-            <sparkle:shortVersionString>1.3.6</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/chentao1006/browsync/releases/download/v1.3.6/BrowSync.dmg" length="7851937" type="application/octet-stream" sparkle:edSignature="6EAteOhDLoEr+JgHsqBwoXgIdgYhXZhfrsgymw1+I3leHSiQxdTHQiy101kbazP4hezEvJ+CqTsBXs19zT6JBg=="/>
         </item>
         <item>
             <title>1.1.2</title>
