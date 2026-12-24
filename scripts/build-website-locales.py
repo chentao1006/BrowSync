@@ -22,7 +22,7 @@ GROUPS = [
     *[f'plans.row{i}.title plans.row{i}.desc plans.free.f{i} plans.pro.f{i}' for i in range(1, 7)],
     'plans.free.kicker plans.free.title plans.free.summary',
     'plans.pro.badge plans.pro.kicker plans.pro.title plans.pro.summary',
-    'install.title install.extensions footer.copy footer.github footer.readme footer.privacy appStore.alt',
+    'install.title footer.copy footer.github footer.readme footer.privacy appStore.alt',
     'workflow.title workflow.bookmarks workflow.routing workflow.compare',
 ]
 GROUPS = [g.split() for g in GROUPS]
