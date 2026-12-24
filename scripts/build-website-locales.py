@@ -150,6 +150,8 @@ def translate(page, lang, copy):
     page = page.replace('alt="Large Screenshot"', f'alt="{copy["screenshot"]}"').replace('alt="Logo"', 'alt="BrowSync"')
     page = page.replace('BrowSync - Cross-Browser Routing &amp; Sync Hub | Product Hunt', 'BrowSync | Product Hunt').replace('Featured on HiCyou', 'BrowSync | HiCyou').replace('title="Firefox Add-on"', 'title="Firefox Add-ons"')
     page = re.sub(r'(<a id="footer-readme-link" href=")README.md(")', rf'\g<1>/guides/{lang}/\2', page)
+    firefox_labels = {'de':'Add-on für','es':'Complemento para','fr':'Extension pour','it':'Componente per','ja':'アドオンを入手','ko':'부가 기능 받기'}
+    page = re.sub(r'(<span class="badge-label" data-firefox-label>)[^<]+', lambda m:m[1]+firefox_labels[lang], page)
     return page
 
 def main():

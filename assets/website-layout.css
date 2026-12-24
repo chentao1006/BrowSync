@@ -58,3 +58,18 @@ header {position:sticky;top:0;}
   .carousel-btn.prev {left:6px;}
   .carousel-btn.next {right:6px;}
 }
+
+/* Use the same store artwork and Firefox badge treatment as Dark Light. */
+.cta-group {flex-wrap:wrap;white-space:normal;overflow:visible;gap:12px;}
+.extension-badges {display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-width:0;}
+.extension-label {color:var(--muted);font-size:.95rem;line-height:1.3;}
+.extension-badge {display:inline-flex;align-items:center;text-decoration:none;transition:opacity .15s ease;flex:none;}
+.extension-badge:hover {text-decoration:none;opacity:.86;}
+.chrome-store img {height:44px;width:auto;max-width:100%;display:block;border:1px solid #d0d0d0;border-radius:5px;}
+.firefox-store {height:44px;gap:8px;background:#20123a;color:#fff;border-radius:7px;padding:0 12px;white-space:nowrap;font-size:12px;line-height:1.15;}
+.firefox-store img {width:26px;height:26px;flex-shrink:0;}
+.firefox-store>span {display:flex;flex-direction:column;}
+.firefox-store .badge-label {font-size:10px;font-weight:400;opacity:.85;}
+.firefox-store .badge-name {font-size:14px;font-weight:700;}
+@media(max-width:1000px){.extension-badges{justify-content:center;}}
+@media(max-width:600px){.chrome-store img,.firefox-store{height:40px;}.extension-label{flex-basis:100%;text-align:center;}.extension-badges{max-width:100%;}.cta-group{gap:12px;}}

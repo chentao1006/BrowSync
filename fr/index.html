@@ -4,7 +4,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Utilisez Safari, Chrome, Edge et Firefox ensemble sur votre Mac. Synchronisez gratuitement vos dossiers de favoris manuellement, automatisez la synchronisation avec Pro et ouvrez les liens dans le navigateur choisi.">
+  <meta name="description" content="Synchronisez favoris, sessions et données de sites, partagez vos onglets et redirigez les liens entre navigateurs.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://browsync.ct106.com/fr/">
   <link rel="alternate" hreflang="zh-CN" href="https://browsync.ct106.com/">
@@ -26,13 +26,13 @@
   <meta property="og:locale:alternate" content="it_IT">
   <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:locale:alternate" content="ko_KR">
-  <meta property="og:title" content="Synchronisation des favoris et routage des liens sur Mac - BrowSync">
-  <meta property="og:description" content="Utilisez Safari, Chrome, Edge et Firefox ensemble sur votre Mac. Synchronisez gratuitement vos dossiers de favoris manuellement, automatisez la synchronisation avec Pro et ouvrez les liens dans le navigateur choisi.">
+  <meta property="og:title" content="Synchronisation des données et routage des liens entre navigateurs sur Mac - BrowSync">
+  <meta property="og:description" content="Synchronisez favoris, sessions et données de sites, partagez vos onglets et redirigez les liens entre navigateurs.">
   <meta property="og:url" content="https://browsync.ct106.com/fr/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Synchronisation des favoris et routage des liens sur Mac - BrowSync">
-  <meta name="twitter:description" content="Utilisez Safari, Chrome, Edge et Firefox ensemble sur votre Mac. Synchronisez gratuitement vos dossiers de favoris manuellement, automatisez la synchronisation avec Pro et ouvrez les liens dans le navigateur choisi.">
-  <title>Synchronisation des favoris et routage des liens sur Mac - BrowSync</title>
+  <meta name="twitter:title" content="Synchronisation des données et routage des liens entre navigateurs sur Mac - BrowSync">
+  <meta name="twitter:description" content="Synchronisez favoris, sessions et données de sites, partagez vos onglets et redirigez les liens entre navigateurs.">
+  <title>Synchronisation des données et routage des liens entre navigateurs sur Mac - BrowSync</title>
   <base href="/">
   <script type="application/ld+json">
 {
@@ -40,12 +40,12 @@
   "@type": "SoftwareApplication",
   "name": "BrowSync",
   "alternateName": [
-    "Synchronisation des favoris et routage des liens sur Mac"
+    "Synchronisation des données et routage des liens entre navigateurs sur Mac"
   ],
   "inLanguage": "fr",
   "applicationCategory": "BrowserApplication",
   "operatingSystem": "macOS",
-  "description": "Utilisez Safari, Chrome, Edge et Firefox ensemble sur votre Mac. Synchronisez gratuitement vos dossiers de favoris manuellement, automatisez la synchronisation avec Pro et ouvrez les liens dans le navigateur choisi.",
+  "description": "Synchronisez favoris, sessions et données de sites, partagez vos onglets et redirigez les liens entre navigateurs.",
   "featureList": "🔗 Navigateur par défaut et ouverture des liens; 🔖 Synchronisation des favoris entre navigateurs; 🔄 Synchronisation des sessions et des cookies; 🔒 Données traitées localement; ☁️ Synchronisation iCloud entre Mac; 📑 Partage des onglets entre navigateurs",
   "url": "https://browsync.ct106.com/fr/",
   "downloadUrl": "https://apps.apple.com/app/id6784604835?mt=12",
@@ -1135,8 +1135,8 @@
     <section class="hero">
       <div class="hero-content">
         <div class="eyebrow" data-i18n="hero.eyebrow">App native pour macOS</div>
-        <h1 data-i18n="hero.title">Synchronisation des favoris et routage des liens sur Mac</h1>
-        <p data-i18n="hero.lead">Utilisez Safari, Chrome, Edge et Firefox ensemble sur votre Mac. Synchronisez gratuitement vos dossiers de favoris manuellement, automatisez la synchronisation avec Pro et ouvrez les liens dans le navigateur choisi.</p>
+        <h1 data-i18n="hero.title">Synchronisation des données et routage des liens entre navigateurs sur Mac</h1>
+        <p data-i18n="hero.lead">Synchronisez favoris, sessions et données de sites, partagez vos onglets et redirigez les liens entre navigateurs.</p>
         <div class="cta-container">
           <div class="cta-group">
             <div class="main-downloads" style="display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap;">
@@ -1147,17 +1147,10 @@
                   alt="Télécharger BrowSync sur le Mac App Store">
               </a>
             </div>
-            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0;">
-              <span style="color: var(--muted); font-size: 0.95rem; margin-left: 8px;"
-                data-i18n="install.extensions">Extensions :</span>
-              <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh" target="_blank"
-                class="btn-icon" title="Chrome Web Store">
-                <img src="assets/chrome.svg" alt="Chrome">
-              </a>
-              <a href="https://addons.mozilla.org/en-US/firefox/addon/brow-sync/" target="_blank" class="btn-icon"
-                title="Firefox Add-ons">
-                <img src="ChromiumExtension/icons/firefox.png" alt="Firefox">
-              </a>
+            <div class="extension-badges">
+              <span class="extension-label" data-i18n="install.extensions">Extensions :</span>
+              <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh" target="_blank" rel="noopener" class="extension-badge chrome-store" aria-label="Available in the Chrome Web Store"><img src="/BrowSync/Resources/Marketing/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" width="206" height="58"></a>
+              <a href="https://addons.mozilla.org/en-US/firefox/addon/brow-sync/" target="_blank" rel="noopener" class="extension-badge firefox-store" aria-label="Get the Add-on for Firefox"><img src="/ChromiumExtension/icons/firefox.png" alt="" width="28" height="28"><span><span class="badge-label" data-firefox-label>Extension pour</span><span class="badge-name">Firefox</span></span></a>
             </div>
           </div>
 
@@ -1411,17 +1404,10 @@
               <img data-app-store-badge src="BrowSync/Resources/Marketing/download-on-app-store-en.svg"
                 alt="Télécharger BrowSync sur le Mac App Store">
             </a>
-            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0;">
-              <span style="color: var(--muted); font-size: 0.95rem; margin-left: 8px;"
-                data-i18n="install.extensions">Extensions :</span>
-              <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh" target="_blank"
-                class="btn-icon" title="Chrome Web Store">
-                <img src="assets/chrome.svg" alt="Chrome">
-              </a>
-              <a href="https://addons.mozilla.org/en-US/firefox/addon/brow-sync/" target="_blank" class="btn-icon"
-                title="Firefox Add-ons">
-                <img src="ChromiumExtension/icons/firefox.png" alt="Firefox">
-              </a>
+            <div class="extension-badges">
+              <span class="extension-label" data-i18n="install.extensions">Extensions :</span>
+              <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh" target="_blank" rel="noopener" class="extension-badge chrome-store" aria-label="Available in the Chrome Web Store"><img src="/BrowSync/Resources/Marketing/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" width="206" height="58"></a>
+              <a href="https://addons.mozilla.org/en-US/firefox/addon/brow-sync/" target="_blank" rel="noopener" class="extension-badge firefox-store" aria-label="Get the Add-on for Firefox"><img src="/ChromiumExtension/icons/firefox.png" alt="" width="28" height="28"><span><span class="badge-label" data-firefox-label>Extension pour</span><span class="badge-name">Firefox</span></span></a>
             </div>
           </div>
 

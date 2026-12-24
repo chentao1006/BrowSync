@@ -6,7 +6,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description"
-    content="BrowSync 是 Mac 浏览器书签同步工具，可在 Safari、Chrome、Edge、Firefox 间实时同步书签，并支持默认浏览器链接分流、登录状态同步和标签页共享。数据仅在本机处理。" />
+    content="让 Safari、Chrome、Edge 和 Firefox 协同工作：同步书签、登录状态和网站数据，共享标签页，按规则自动分流链接。书签支持免费手动同步，Pro 支持实时自动同步。" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://browsync.ct106.com/" />
   <link rel="alternate" hreflang="zh-CN" href="https://browsync.ct106.com/">
@@ -28,13 +28,13 @@
   <meta property="og:locale:alternate" content="it_IT">
   <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:locale:alternate" content="ko_KR">
-  <meta property="og:title" content="Mac 浏览器书签同步与链接分流 - BrowSync" />
-  <meta property="og:description" content="让 Mac 上的 Safari、Chrome、Edge 和 Firefox 协同工作。免费手动同步指定书签文件夹，Pro 支持实时自动同步。按规则在合适的浏览器打开链接。" />
+  <meta property="og:title" content="Mac 跨浏览器数据同步与链接分流 - BrowSync" />
+  <meta property="og:description" content="让 Safari、Chrome、Edge 和 Firefox 协同工作：同步书签、登录状态和网站数据，共享标签页，按规则自动分流链接。书签支持免费手动同步，Pro 支持实时自动同步。" />
   <meta property="og:url" content="https://browsync.ct106.com/" />
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mac 浏览器书签同步与链接分流 - BrowSync" />
-  <meta name="twitter:description" content="让 Mac 上的 Safari、Chrome、Edge 和 Firefox 协同工作。免费手动同步指定书签文件夹，Pro 支持实时自动同步。按规则在合适的浏览器打开链接。" />
-  <title>Mac 浏览器书签同步与链接分流 - BrowSync</title>
+  <meta name="twitter:title" content="Mac 跨浏览器数据同步与链接分流 - BrowSync" />
+  <meta name="twitter:description" content="让 Safari、Chrome、Edge 和 Firefox 协同工作：同步书签、登录状态和网站数据，共享标签页，按规则自动分流链接。书签支持免费手动同步，Pro 支持实时自动同步。" />
+  <title>Mac 跨浏览器数据同步与链接分流 - BrowSync</title>
   <base href="/">
   <script type="application/ld+json">
     {
@@ -46,7 +46,7 @@
       "keywords": "Mac 浏览器书签同步,跨浏览器书签同步,Safari Chrome 书签同步,Firefox 书签同步,Mac 默认浏览器,浏览器链接分流,浏览器登录状态同步,Cookie 同步,跨浏览器标签页共享,iCloud 多 Mac 同步,macOS browser routing,bookmark sync,Safari bookmark sync,Chrome bookmark sync,Firefox bookmark sync,browser session sync,cookie sync,tab sharing",
       "applicationCategory": "BrowserApplication",
       "operatingSystem": "macOS",
-      "description": "Mac 浏览器书签同步与链接分流工具。A local macOS app for cross-browser bookmark sync, link routing, session and cookie sync, and tab sharing across Safari, Chrome, Edge, and Firefox.",
+      "description": "Mac 跨浏览器数据同步与链接分流工具。A local macOS app for cross-browser bookmark sync, link routing, session and cookie sync, and tab sharing across Safari, Chrome, Edge, and Firefox.",
       "featureList": "Mac 默认浏览器与按规则分流链接 / Rule-based browser routing；Safari、Chrome、Edge 与 Firefox 跨浏览器书签同步 / Bookmark sync；浏览器登录状态与 Cookie 同步 / Session and cookie sync；跨浏览器标签页共享 / Tab sharing；iCloud 多台 Mac 设置同步 / Multi-Mac settings sync；本地运行与隐私保护 / Local and private",
       "url": "https://browsync.ct106.com/",
       "downloadUrl": "https://apps.apple.com/cn/app/id6784604835?mt=12",
@@ -1134,8 +1134,8 @@
     <section class="hero">
       <div class="hero-content">
         <div class="eyebrow" data-i18n="hero.eyebrow">macOS 原生应用</div>
-        <h1 data-i18n="hero.title">Mac 浏览器书签同步与链接分流</h1>
-        <p data-i18n="hero.lead">让 Mac 上的 Safari、Chrome、Edge 和 Firefox 协同工作。免费手动同步指定书签文件夹，Pro 支持实时自动同步。按规则在合适的浏览器打开链接。</p>
+        <h1 data-i18n="hero.title">Mac 跨浏览器数据同步与链接分流</h1>
+        <p data-i18n="hero.lead">同步书签、登录状态和网站数据，共享标签页，按规则自动分流链接。</p>
         <div class="cta-container">
           <div class="cta-group">
             <div class="main-downloads" style="display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap;">
@@ -1155,17 +1155,10 @@
                   alt="从 Mac App Store 下载 BrowSync 浏览器书签同步工具">
               </a>
             </div>
-            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0;">
-              <span style="color: var(--muted); font-size: 0.95rem; margin-left: 8px;"
-                data-i18n="install.extensions">浏览器扩展：</span>
-              <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh" target="_blank"
-                class="btn-icon" title="Chrome Web Store">
-                <img src="assets/chrome.svg" alt="Chrome">
-              </a>
-              <a href="https://addons.mozilla.org/zh-CN/firefox/addon/brow-sync/" target="_blank" class="btn-icon"
-                title="Firefox Add-on">
-                <img src="ChromiumExtension/icons/firefox.png" alt="Firefox">
-              </a>
+            <div class="extension-badges">
+              <span class="extension-label" data-i18n="install.extensions">浏览器扩展：</span>
+              <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh" target="_blank" rel="noopener" class="extension-badge chrome-store" aria-label="Available in the Chrome Web Store"><img src="/BrowSync/Resources/Marketing/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" width="206" height="58"></a>
+              <a href="https://addons.mozilla.org/zh-CN/firefox/addon/brow-sync/" target="_blank" rel="noopener" class="extension-badge firefox-store" aria-label="Get the Add-on for Firefox"><img src="/ChromiumExtension/icons/firefox.png" alt="" width="28" height="28"><span><span class="badge-label" data-firefox-label>获取扩展</span><span class="badge-name">Firefox</span></span></a>
             </div>
           </div>
 
@@ -1442,17 +1435,10 @@
               <img data-app-store-badge src="BrowSync/Resources/Marketing/download-on-app-store-zh.svg"
                 alt="从 App Store 下载">
             </a>
-            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0;">
-              <span style="color: var(--muted); font-size: 0.95rem; margin-left: 8px;"
-                data-i18n="install.extensions">浏览器扩展：</span>
-              <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh" target="_blank"
-                class="btn-icon" title="Chrome Web Store">
-                <img src="assets/chrome.svg" alt="Chrome">
-              </a>
-              <a href="https://addons.mozilla.org/zh-CN/firefox/addon/brow-sync/" target="_blank" class="btn-icon"
-                title="Firefox Add-on">
-                <img src="ChromiumExtension/icons/firefox.png" alt="Firefox">
-              </a>
+            <div class="extension-badges">
+              <span class="extension-label" data-i18n="install.extensions">浏览器扩展：</span>
+              <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh" target="_blank" rel="noopener" class="extension-badge chrome-store" aria-label="Available in the Chrome Web Store"><img src="/BrowSync/Resources/Marketing/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" width="206" height="58"></a>
+              <a href="https://addons.mozilla.org/zh-CN/firefox/addon/brow-sync/" target="_blank" rel="noopener" class="extension-badge firefox-store" aria-label="Get the Add-on for Firefox"><img src="/ChromiumExtension/icons/firefox.png" alt="" width="28" height="28"><span><span class="badge-label" data-firefox-label>获取扩展</span><span class="badge-name">Firefox</span></span></a>
             </div>
           </div>
 

@@ -4,7 +4,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mac에서 Safari, Chrome, Edge, Firefox를 함께 사용하세요. 선택한 북마크 폴더를 무료로 수동 동기화하거나 Pro로 자동 동기화하고, 원하는 브라우저에서 링크를 여세요.">
+  <meta name="description" content="북마크, 로그인 상태, 사이트 데이터 동기화, 탭 공유 및 브라우저 간 링크 분배.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://browsync.ct106.com/ko/">
   <link rel="alternate" hreflang="zh-CN" href="https://browsync.ct106.com/">
@@ -26,13 +26,13 @@
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:locale:alternate" content="it_IT">
   <meta property="og:locale:alternate" content="ja_JP">
-  <meta property="og:title" content="Mac 북마크 동기화 및 링크 라우팅 - BrowSync">
-  <meta property="og:description" content="Mac에서 Safari, Chrome, Edge, Firefox를 함께 사용하세요. 선택한 북마크 폴더를 무료로 수동 동기화하거나 Pro로 자동 동기화하고, 원하는 브라우저에서 링크를 여세요.">
+  <meta property="og:title" content="Mac 브라우저 간 데이터 동기화 및 링크 라우팅 - BrowSync">
+  <meta property="og:description" content="북마크, 로그인 상태, 사이트 데이터 동기화, 탭 공유 및 브라우저 간 링크 분배.">
   <meta property="og:url" content="https://browsync.ct106.com/ko/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mac 북마크 동기화 및 링크 라우팅 - BrowSync">
-  <meta name="twitter:description" content="Mac에서 Safari, Chrome, Edge, Firefox를 함께 사용하세요. 선택한 북마크 폴더를 무료로 수동 동기화하거나 Pro로 자동 동기화하고, 원하는 브라우저에서 링크를 여세요.">
-  <title>Mac 북마크 동기화 및 링크 라우팅 - BrowSync</title>
+  <meta name="twitter:title" content="Mac 브라우저 간 데이터 동기화 및 링크 라우팅 - BrowSync">
+  <meta name="twitter:description" content="북마크, 로그인 상태, 사이트 데이터 동기화, 탭 공유 및 브라우저 간 링크 분배.">
+  <title>Mac 브라우저 간 데이터 동기화 및 링크 라우팅 - BrowSync</title>
   <base href="/">
   <script type="application/ld+json">
 {
@@ -40,12 +40,12 @@
   "@type": "SoftwareApplication",
   "name": "BrowSync",
   "alternateName": [
-    "Mac 북마크 동기화 및 링크 라우팅"
+    "Mac 브라우저 간 데이터 동기화 및 링크 라우팅"
   ],
   "inLanguage": "ko",
   "applicationCategory": "BrowserApplication",
   "operatingSystem": "macOS",
-  "description": "Mac에서 Safari, Chrome, Edge, Firefox를 함께 사용하세요. 선택한 북마크 폴더를 무료로 수동 동기화하거나 Pro로 자동 동기화하고, 원하는 브라우저에서 링크를 여세요.",
+  "description": "북마크, 로그인 상태, 사이트 데이터 동기화, 탭 공유 및 브라우저 간 링크 분배.",
   "featureList": "🔗 기본 브라우저 및 링크 열기 규칙; 🔖 브라우저 간 북마크 동기화; 🔄 로그인 상태 및 쿠키 동기화; 🔒 로컬 처리 및 개인정보 보호; ☁️ iCloud로 여러 Mac 동기화; 📑 브라우저 간 탭 공유",
   "url": "https://browsync.ct106.com/ko/",
   "downloadUrl": "https://apps.apple.com/app/id6784604835?mt=12",
@@ -1135,8 +1135,8 @@
     <section class="hero">
       <div class="hero-content">
         <div class="eyebrow" data-i18n="hero.eyebrow">macOS 네이티브 앱</div>
-        <h1 data-i18n="hero.title">Mac 북마크 동기화 및 링크 라우팅</h1>
-        <p data-i18n="hero.lead">Mac에서 Safari, Chrome, Edge, Firefox를 함께 사용하세요. 선택한 북마크 폴더를 무료로 수동 동기화하거나 Pro로 자동 동기화하고, 원하는 브라우저에서 링크를 여세요.</p>
+        <h1 data-i18n="hero.title">Mac 브라우저 간 데이터 동기화 및 링크 라우팅</h1>
+        <p data-i18n="hero.lead">북마크, 로그인 상태, 사이트 데이터 동기화, 탭 공유 및 브라우저 간 링크 분배.</p>
         <div class="cta-container">
           <div class="cta-group">
             <div class="main-downloads" style="display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap;">
@@ -1147,17 +1147,10 @@
                   alt="Mac App Store에서 BrowSync 다운로드">
               </a>
             </div>
-            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0;">
-              <span style="color: var(--muted); font-size: 0.95rem; margin-left: 8px;"
-                data-i18n="install.extensions">확장 프로그램:</span>
-              <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh" target="_blank"
-                class="btn-icon" title="Chrome Web Store">
-                <img src="assets/chrome.svg" alt="Chrome">
-              </a>
-              <a href="https://addons.mozilla.org/en-US/firefox/addon/brow-sync/" target="_blank" class="btn-icon"
-                title="Firefox Add-ons">
-                <img src="ChromiumExtension/icons/firefox.png" alt="Firefox">
-              </a>
+            <div class="extension-badges">
+              <span class="extension-label" data-i18n="install.extensions">확장 프로그램:</span>
+              <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh" target="_blank" rel="noopener" class="extension-badge chrome-store" aria-label="Available in the Chrome Web Store"><img src="/BrowSync/Resources/Marketing/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" width="206" height="58"></a>
+              <a href="https://addons.mozilla.org/en-US/firefox/addon/brow-sync/" target="_blank" rel="noopener" class="extension-badge firefox-store" aria-label="Get the Add-on for Firefox"><img src="/ChromiumExtension/icons/firefox.png" alt="" width="28" height="28"><span><span class="badge-label" data-firefox-label>부가 기능 받기</span><span class="badge-name">Firefox</span></span></a>
             </div>
           </div>
 
@@ -1411,17 +1404,10 @@
               <img data-app-store-badge src="BrowSync/Resources/Marketing/download-on-app-store-en.svg"
                 alt="Mac App Store에서 BrowSync 다운로드">
             </a>
-            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0;">
-              <span style="color: var(--muted); font-size: 0.95rem; margin-left: 8px;"
-                data-i18n="install.extensions">확장 프로그램:</span>
-              <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh" target="_blank"
-                class="btn-icon" title="Chrome Web Store">
-                <img src="assets/chrome.svg" alt="Chrome">
-              </a>
-              <a href="https://addons.mozilla.org/en-US/firefox/addon/brow-sync/" target="_blank" class="btn-icon"
-                title="Firefox Add-ons">
-                <img src="ChromiumExtension/icons/firefox.png" alt="Firefox">
-              </a>
+            <div class="extension-badges">
+              <span class="extension-label" data-i18n="install.extensions">확장 프로그램:</span>
+              <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh" target="_blank" rel="noopener" class="extension-badge chrome-store" aria-label="Available in the Chrome Web Store"><img src="/BrowSync/Resources/Marketing/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" width="206" height="58"></a>
+              <a href="https://addons.mozilla.org/en-US/firefox/addon/brow-sync/" target="_blank" rel="noopener" class="extension-badge firefox-store" aria-label="Get the Add-on for Firefox"><img src="/ChromiumExtension/icons/firefox.png" alt="" width="28" height="28"><span><span class="badge-label" data-firefox-label>부가 기능 받기</span><span class="badge-name">Firefox</span></span></a>
             </div>
           </div>
 

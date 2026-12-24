@@ -4,7 +4,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mac で Safari、Chrome、Edge、Firefox を使い分けましょう。指定したブックマークフォルダを無料で手動同期し、Pro なら自動同期。リンクはルールに沿って好みのブラウザで開けます。">
+  <meta name="description" content="ブックマーク、ログイン状態、サイトデータの同期、タブ共有、ブラウザ間のリンク振り分け。">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://browsync.ct106.com/ja/">
   <link rel="alternate" hreflang="zh-CN" href="https://browsync.ct106.com/">
@@ -26,13 +26,13 @@
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:locale:alternate" content="it_IT">
   <meta property="og:locale:alternate" content="ko_KR">
-  <meta property="og:title" content="Mac のブックマーク同期とリンク振り分け - BrowSync">
-  <meta property="og:description" content="Mac で Safari、Chrome、Edge、Firefox を使い分けましょう。指定したブックマークフォルダを無料で手動同期し、Pro なら自動同期。リンクはルールに沿って好みのブラウザで開けます。">
+  <meta property="og:title" content="Mac のブラウザ間データ同期とリンク振り分け - BrowSync">
+  <meta property="og:description" content="ブックマーク、ログイン状態、サイトデータの同期、タブ共有、ブラウザ間のリンク振り分け。">
   <meta property="og:url" content="https://browsync.ct106.com/ja/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mac のブックマーク同期とリンク振り分け - BrowSync">
-  <meta name="twitter:description" content="Mac で Safari、Chrome、Edge、Firefox を使い分けましょう。指定したブックマークフォルダを無料で手動同期し、Pro なら自動同期。リンクはルールに沿って好みのブラウザで開けます。">
-  <title>Mac のブックマーク同期とリンク振り分け - BrowSync</title>
+  <meta name="twitter:title" content="Mac のブラウザ間データ同期とリンク振り分け - BrowSync">
+  <meta name="twitter:description" content="ブックマーク、ログイン状態、サイトデータの同期、タブ共有、ブラウザ間のリンク振り分け。">
+  <title>Mac のブラウザ間データ同期とリンク振り分け - BrowSync</title>
   <base href="/">
   <script type="application/ld+json">
 {
@@ -40,12 +40,12 @@
   "@type": "SoftwareApplication",
   "name": "BrowSync",
   "alternateName": [
-    "Mac のブックマーク同期とリンク振り分け"
+    "Mac のブラウザ間データ同期とリンク振り分け"
   ],
   "inLanguage": "ja",
   "applicationCategory": "BrowserApplication",
   "operatingSystem": "macOS",
-  "description": "Mac で Safari、Chrome、Edge、Firefox を使い分けましょう。指定したブックマークフォルダを無料で手動同期し、Pro なら自動同期。リンクはルールに沿って好みのブラウザで開けます。",
+  "description": "ブックマーク、ログイン状態、サイトデータの同期、タブ共有、ブラウザ間のリンク振り分け。",
   "featureList": "🔗 デフォルトブラウザとリンクの振り分け; 🔖 ブラウザ間のブックマーク同期; 🔄 ログイン状態と Cookie の同期; 🔒 Mac 内で処理してプライバシーを保護; ☁️ iCloud で複数の Mac を同期; 📑 ブラウザ間でタブを共有",
   "url": "https://browsync.ct106.com/ja/",
   "downloadUrl": "https://apps.apple.com/app/id6784604835?mt=12",
@@ -1135,8 +1135,8 @@
     <section class="hero">
       <div class="hero-content">
         <div class="eyebrow" data-i18n="hero.eyebrow">macOS ネイティブアプリ</div>
-        <h1 data-i18n="hero.title">Mac のブックマーク同期とリンク振り分け</h1>
-        <p data-i18n="hero.lead">Mac で Safari、Chrome、Edge、Firefox を使い分けましょう。指定したブックマークフォルダを無料で手動同期し、Pro なら自動同期。リンクはルールに沿って好みのブラウザで開けます。</p>
+        <h1 data-i18n="hero.title">Mac のブラウザ間データ同期とリンク振り分け</h1>
+        <p data-i18n="hero.lead">ブックマーク、ログイン状態、サイトデータの同期、タブ共有、ブラウザ間のリンク振り分け。</p>
         <div class="cta-container">
           <div class="cta-group">
             <div class="main-downloads" style="display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap;">
@@ -1147,17 +1147,10 @@
                   alt="Mac App Store で BrowSync をダウンロード">
               </a>
             </div>
-            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0;">
-              <span style="color: var(--muted); font-size: 0.95rem; margin-left: 8px;"
-                data-i18n="install.extensions">ブラウザ拡張機能：</span>
-              <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh" target="_blank"
-                class="btn-icon" title="Chrome Web Store">
-                <img src="assets/chrome.svg" alt="Chrome">
-              </a>
-              <a href="https://addons.mozilla.org/en-US/firefox/addon/brow-sync/" target="_blank" class="btn-icon"
-                title="Firefox Add-ons">
-                <img src="ChromiumExtension/icons/firefox.png" alt="Firefox">
-              </a>
+            <div class="extension-badges">
+              <span class="extension-label" data-i18n="install.extensions">ブラウザ拡張機能：</span>
+              <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh" target="_blank" rel="noopener" class="extension-badge chrome-store" aria-label="Available in the Chrome Web Store"><img src="/BrowSync/Resources/Marketing/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" width="206" height="58"></a>
+              <a href="https://addons.mozilla.org/en-US/firefox/addon/brow-sync/" target="_blank" rel="noopener" class="extension-badge firefox-store" aria-label="Get the Add-on for Firefox"><img src="/ChromiumExtension/icons/firefox.png" alt="" width="28" height="28"><span><span class="badge-label" data-firefox-label>アドオンを入手</span><span class="badge-name">Firefox</span></span></a>
             </div>
           </div>
 
@@ -1411,17 +1404,10 @@
               <img data-app-store-badge src="BrowSync/Resources/Marketing/download-on-app-store-en.svg"
                 alt="Mac App Store で BrowSync をダウンロード">
             </a>
-            <div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0;">
-              <span style="color: var(--muted); font-size: 0.95rem; margin-left: 8px;"
-                data-i18n="install.extensions">ブラウザ拡張機能：</span>
-              <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh" target="_blank"
-                class="btn-icon" title="Chrome Web Store">
-                <img src="assets/chrome.svg" alt="Chrome">
-              </a>
-              <a href="https://addons.mozilla.org/en-US/firefox/addon/brow-sync/" target="_blank" class="btn-icon"
-                title="Firefox Add-ons">
-                <img src="ChromiumExtension/icons/firefox.png" alt="Firefox">
-              </a>
+            <div class="extension-badges">
+              <span class="extension-label" data-i18n="install.extensions">ブラウザ拡張機能：</span>
+              <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh" target="_blank" rel="noopener" class="extension-badge chrome-store" aria-label="Available in the Chrome Web Store"><img src="/BrowSync/Resources/Marketing/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" width="206" height="58"></a>
+              <a href="https://addons.mozilla.org/en-US/firefox/addon/brow-sync/" target="_blank" rel="noopener" class="extension-badge firefox-store" aria-label="Get the Add-on for Firefox"><img src="/ChromiumExtension/icons/firefox.png" alt="" width="28" height="28"><span><span class="badge-label" data-firefox-label>アドオンを入手</span><span class="badge-name">Firefox</span></span></a>
             </div>
           </div>
 
