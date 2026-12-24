@@ -1,8 +1,8 @@
 Funciones|Navegadores|Comparar|Descargar|Guías|Idioma|Anterior|Siguiente|Cerrar|Captura de pantalla
-App nativa para macOS|Sincronización y apertura de enlaces entre navegadores en Mac|Usa Safari, Chrome, Edge, Firefox y otros navegadores Chromium a la vez. Abre enlaces según tus reglas y sincroniza marcadores, sesiones y pestañas en tiempo real. Tus datos se quedan en tu Mac.
+App nativa para macOS|Sincroniza marcadores y dirige enlaces en Mac|Usa Safari, Chrome, Edge y Firefox juntos en tu Mac. Sincroniza manualmente las carpetas de marcadores gratis o automáticamente con Pro y abre enlaces en el navegador que prefieras.
 🔗 Navegador predeterminado y reglas para enlaces|Configura BrowSync como navegador predeterminado para abrir sitios y URL en Safari, Chrome, Edge, Firefox u otro navegador según tus reglas.
-🔖 Sincronización de marcadores entre navegadores|Sincroniza marcadores en tiempo real. Elige una carpeta distinta para cada navegador sin modificar el resto de los marcadores.
-🔄 Sincronización de sesiones y cookies|Sincroniza cookies, datos de sitios y cachés entre Safari, Chrome, Edge y Firefox para mantener abiertas tus sesiones.
+🔖 Sincronización de marcadores entre navegadores|Elige una carpeta de marcadores distinta en cada navegador. Sincroniza dos navegadores manualmente gratis; Pro ofrece sincronización automática en tiempo real.
+🔄 Sincronización de sesiones y cookies|Sincroniza cookies, datos y cachés de los sitios activados. El resultado depende de cómo cada sitio gestione sus sesiones.
 🔒 Datos locales y privacidad|Los marcadores, las sesiones y las reglas de enlaces se procesan en tu Mac. Los datos de navegación no se suben a los servidores de BrowSync.
 ☁️ Sincronización de varios Mac por iCloud|Usa iCloud para sincronizar ajustes, reglas y pestañas de BrowSync en varios Mac.
 📑 Compartir pestañas entre navegadores|Comparte la pestaña activa o todas las abiertas sin copiar los enlaces uno por uno.
@@ -17,3 +17,4 @@ iCloud entre dispositivos|Ajustes, reglas y pestañas en varios Mac|Sin sincroni
 Gratis|Para empezar o para un uso ocasional|Sincroniza marcadores y estado del navegador manualmente dentro de los límites gratuitos.
 Recomendado|Pro|Para usar varios navegadores y dispositivos a diario|Configuración sin límites, sincronización automática en tiempo real e iCloud en varios Mac.
 Instalar BrowSync|Extensiones:|© 2026 BrowSync. Sincronización centrada en la privacidad.|Ver en GitHub|Documentación|Privacidad|Descargar BrowSync en el Mac App Store
+Empieza por lo que necesitas|Configura la sincronización de marcadores|Abre enlaces de trabajo en Chrome|Sincronizar frente a importar

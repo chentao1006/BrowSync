@@ -23,6 +23,7 @@ GROUPS = [
     'plans.free.kicker plans.free.title plans.free.summary',
     'plans.pro.badge plans.pro.kicker plans.pro.title plans.pro.summary',
     'install.title install.extensions footer.copy footer.github footer.readme footer.privacy appStore.alt',
+    'workflow.title workflow.bookmarks workflow.routing workflow.compare',
 ]
 GROUPS = [g.split() for g in GROUPS]
 CSS = '''
@@ -59,7 +60,7 @@ def catalog(lang):
         values = line.split('|')
         assert len(keys) == len(values) and all(values), (lang, keys, values)
         copy.update(zip(keys, values))
-    copy.update(brand='BrowSync', **{'features.title': copy['hero.title'], 'hero.cta': copy['nav.download']})
+    copy.update(brand='BrowSync', **{'features.title': copy['nav.features'], 'hero.cta': copy['nav.download']})
     return copy
 
 def sub(pattern, result, page, flags=0):
@@ -116,6 +117,8 @@ def translate(page, lang, copy):
     page = page.replace(HOST + '/en/','__BROWSYNC_CANONICAL__')
     page = page.replace('href="/en/', f'href="{URLS[lang]}')
     page = page.replace('__BROWSYNC_CANONICAL__', url)
+    page = page.replace(f'href="/{lang}/sync-safari-chrome-bookmarks/"', f'href="/guides/{lang}/sync-safari-chrome-bookmarks/"')
+    page = page.replace('/guides/en/', f'/guides/{lang}/')
     for selector in ('name="description"', 'property="og:description"', 'name="twitter:description"',
                      'property="og:title"', 'name="twitter:title"', 'property="og:locale"'):
         value = locale if selector.endswith('og:locale"') else title if 'title' in selector else lead
@@ -141,7 +144,7 @@ def translate(page, lang, copy):
         page = page.replace(f'aria-label="{english}"', f'aria-label="{copy[token]}"')
     page = re.sub(r'(<img[^>]+data-app-store-badge[^>]+alt=")[^"]*(")',
                   lambda m: m[1] + html.escape(copy['appStore.alt']) + m[2], page)
-    shot_labels = ['feat2.title','feat2.title','feat1.title','feat3.title','feat7.title','browsers.title','feat4.title','hero.eyebrow']
+    shot_labels = ['feat1.title','feat2.title','feat1.title','feat3.title','feat7.title','browsers.title','feat4.title','hero.eyebrow']
     page = re.sub(r'(src="screenshots/en/00000([1-8]).jpg" alt=")[^"]+(")',
                   lambda m: m[1] + html.escape(f"BrowSync · {copy['screenshot']} · {copy[shot_labels[int(m[2])-1]][2:].strip() if int(m[2]) < 8 else copy['hero.eyebrow']}") + m[3], page)
     page = page.replace('alt="Large Screenshot"', f'alt="{copy["screenshot"]}"').replace('alt="Logo"', 'alt="BrowSync"')

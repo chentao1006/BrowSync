@@ -4,7 +4,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Usa Safari, Chrome, Edge, Firefox y otros navegadores Chromium a la vez. Abre enlaces según tus reglas y sincroniza marcadores, sesiones y pestañas en tiempo real. Tus datos se quedan en tu Mac.">
+  <meta name="description" content="Usa Safari, Chrome, Edge y Firefox juntos en tu Mac. Sincroniza manualmente las carpetas de marcadores gratis o automáticamente con Pro y abre enlaces en el navegador que prefieras.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://browsync.ct106.com/es/">
   <link rel="alternate" hreflang="zh-CN" href="https://browsync.ct106.com/">
@@ -26,13 +26,13 @@
   <meta property="og:locale:alternate" content="it_IT">
   <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:locale:alternate" content="ko_KR">
-  <meta property="og:title" content="Sincronización y apertura de enlaces entre navegadores en Mac - BrowSync">
-  <meta property="og:description" content="Usa Safari, Chrome, Edge, Firefox y otros navegadores Chromium a la vez. Abre enlaces según tus reglas y sincroniza marcadores, sesiones y pestañas en tiempo real. Tus datos se quedan en tu Mac.">
+  <meta property="og:title" content="Sincroniza marcadores y dirige enlaces en Mac - BrowSync">
+  <meta property="og:description" content="Usa Safari, Chrome, Edge y Firefox juntos en tu Mac. Sincroniza manualmente las carpetas de marcadores gratis o automáticamente con Pro y abre enlaces en el navegador que prefieras.">
   <meta property="og:url" content="https://browsync.ct106.com/es/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Sincronización y apertura de enlaces entre navegadores en Mac - BrowSync">
-  <meta name="twitter:description" content="Usa Safari, Chrome, Edge, Firefox y otros navegadores Chromium a la vez. Abre enlaces según tus reglas y sincroniza marcadores, sesiones y pestañas en tiempo real. Tus datos se quedan en tu Mac.">
-  <title>Sincronización y apertura de enlaces entre navegadores en Mac - BrowSync</title>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sincroniza marcadores y dirige enlaces en Mac - BrowSync">
+  <meta name="twitter:description" content="Usa Safari, Chrome, Edge y Firefox juntos en tu Mac. Sincroniza manualmente las carpetas de marcadores gratis o automáticamente con Pro y abre enlaces en el navegador que prefieras.">
+  <title>Sincroniza marcadores y dirige enlaces en Mac - BrowSync</title>
   <base href="/">
   <script type="application/ld+json">
 {
@@ -40,12 +40,12 @@
   "@type": "SoftwareApplication",
   "name": "BrowSync",
   "alternateName": [
-    "Sincronización y apertura de enlaces entre navegadores en Mac"
+    "Sincroniza marcadores y dirige enlaces en Mac"
   ],
   "inLanguage": "es",
   "applicationCategory": "BrowserApplication",
   "operatingSystem": "macOS",
-  "description": "Usa Safari, Chrome, Edge, Firefox y otros navegadores Chromium a la vez. Abre enlaces según tus reglas y sincroniza marcadores, sesiones y pestañas en tiempo real. Tus datos se quedan en tu Mac.",
+  "description": "Usa Safari, Chrome, Edge y Firefox juntos en tu Mac. Sincroniza manualmente las carpetas de marcadores gratis o automáticamente con Pro y abre enlaces en el navegador que prefieras.",
   "featureList": "🔗 Navegador predeterminado y reglas para enlaces; 🔖 Sincronización de marcadores entre navegadores; 🔄 Sincronización de sesiones y cookies; 🔒 Datos locales y privacidad; ☁️ Sincronización de varios Mac por iCloud; 📑 Compartir pestañas entre navegadores",
   "url": "https://browsync.ct106.com/es/",
   "downloadUrl": "https://apps.apple.com/app/id6784604835?mt=12",
@@ -1092,6 +1092,9 @@
       .controls .toggle-btn { padding: 6px 8px; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/website-layout.css">
+  <meta property="og:image" content="https://browsync.ct106.com/screenshots/en/000002.jpg">
+  <meta name="twitter:image" content="https://browsync.ct106.com/screenshots/en/000002.jpg">
   <script defer src="/assets/website-language.js"></script>
 </head>
 
@@ -1099,10 +1102,10 @@
   <header>
     <div class="nav-container">
       <a href="/es/" class="brand">
-        <img src="assets/BrowSync.png" alt="BrowSync">
+        <img src="assets/browsync-icon-96.png" width="32" height="32" alt="BrowSync">
         <span data-i18n="brand">BrowSync</span>
       </a>
-      <div class="nav-links">
+      <div class="nav-links" role="navigation">
         <a href="/es/#features" data-i18n="nav.features">Funciones</a>
         <a href="/es/#browsers" data-i18n="nav.browsers">Navegadores</a>
         <a href="/es/#plans" data-i18n="nav.plans">Comparar</a>
@@ -1110,7 +1113,7 @@
       </div>
       <div class="controls">
         <a class="toggle-btn" href="/guides/es/">Guías</a>
-                    <a class="toggle-btn" href="/blog/en/" hreflang="en">Artículos</a>
+        <a class="toggle-btn" href="/blog/en/" hreflang="en">Artículos</a>
         <details class="website-languages">
           <summary class="toggle-btn" aria-label="Idioma">Español ▾</summary>
           <div role="navigation" aria-label="Idioma">
@@ -1132,8 +1135,8 @@
     <section class="hero">
       <div class="hero-content">
         <div class="eyebrow" data-i18n="hero.eyebrow">App nativa para macOS</div>
-        <h1 data-i18n="hero.title">Sincronización y apertura de enlaces entre navegadores en Mac</h1>
-        <p data-i18n="hero.lead">Usa Safari, Chrome, Edge, Firefox y otros navegadores Chromium a la vez. Abre enlaces según tus reglas y sincroniza marcadores, sesiones y pestañas en tiempo real. Tus datos se quedan en tu Mac.</p>
+        <h1 data-i18n="hero.title">Sincroniza marcadores y dirige enlaces en Mac</h1>
+        <p data-i18n="hero.lead">Usa Safari, Chrome, Edge y Firefox juntos en tu Mac. Sincroniza manualmente las carpetas de marcadores gratis o automáticamente con Pro y abre enlaces en el navegador que prefieras.</p>
         <div class="cta-container">
           <div class="cta-group">
             <div class="main-downloads" style="display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap;">
@@ -1187,22 +1190,32 @@
           <button class="carousel-btn prev" aria-label="Anterior">‹</button>
           <button class="carousel-btn next" aria-label="Siguiente">›</button>
           <div class="carousel-slides" id="carousel">
-            <div class="carousel-slide"><img src="screenshots/en/000001.jpg" alt="BrowSync · Captura de pantalla · Sincronización de marcadores entre navegadores"></div>
-            <div class="carousel-slide"><img src="screenshots/en/000002.jpg" alt="BrowSync · Captura de pantalla · Sincronización de marcadores entre navegadores"></div>
-            <div class="carousel-slide"><img src="screenshots/en/000003.jpg" alt="BrowSync · Captura de pantalla · Navegador predeterminado y reglas para enlaces"></div>
-            <div class="carousel-slide"><img src="screenshots/en/000004.jpg" alt="BrowSync · Captura de pantalla · Sincronización de sesiones y cookies"></div>
-            <div class="carousel-slide"><img src="screenshots/en/000005.jpg" alt="BrowSync · Captura de pantalla · Compartir pestañas entre navegadores"></div>
-            <div class="carousel-slide"><img src="screenshots/en/000006.jpg" alt="BrowSync · Captura de pantalla · Navegadores compatibles"></div>
-            <div class="carousel-slide"><img src="screenshots/en/000007.jpg" alt="BrowSync · Captura de pantalla · Datos locales y privacidad"></div>
-            <div class="carousel-slide"><img src="screenshots/en/000008.jpg" alt="BrowSync · Captura de pantalla · App nativa para macOS"></div>
+            <div class="carousel-slide"><a href="screenshots/en/000002.jpg"><img src="screenshots/en/000002.jpg" alt="BrowSync · Captura de pantalla · Sincronización de marcadores entre navegadores" width="1500" height="1304" decoding="async" fetchpriority="high"></a></div>
+            <div class="carousel-slide"><a href="screenshots/en/000001.jpg"><img src="screenshots/en/000001.jpg" alt="BrowSync · Captura de pantalla · Navegador predeterminado y reglas para enlaces" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/en/000003.jpg"><img src="screenshots/en/000003.jpg" alt="BrowSync · Captura de pantalla · Navegador predeterminado y reglas para enlaces" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/en/000004.jpg"><img src="screenshots/en/000004.jpg" alt="BrowSync · Captura de pantalla · Sincronización de sesiones y cookies" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/en/000005.jpg"><img src="screenshots/en/000005.jpg" alt="BrowSync · Captura de pantalla · Compartir pestañas entre navegadores" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/en/000006.jpg"><img src="screenshots/en/000006.jpg" alt="BrowSync · Captura de pantalla · Navegadores compatibles" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/en/000007.jpg"><img src="screenshots/en/000007.jpg" alt="BrowSync · Captura de pantalla · Datos locales y privacidad" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/en/000008.jpg"><img src="screenshots/en/000008.jpg" alt="BrowSync · Captura de pantalla · App nativa para macOS" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
           </div>
           <div class="carousel-dots" id="carousel-dots"></div>
         </div>
       </div>
     </section>
 
+
+    <section class="workflow-section" aria-labelledby="workflow-title">
+      <h2 id="workflow-title" data-i18n="workflow.title">Empieza por lo que necesitas</h2>
+      <div class="workflow-grid">
+        <a href="/guides/es/sync-safari-chrome-bookmarks/"><span data-i18n="workflow.bookmarks">Configura la sincronización de marcadores</span><span aria-hidden="true">→</span></a>
+        <a href="/guides/es/open-work-links-in-chrome/"><span data-i18n="workflow.routing">Abre enlaces de trabajo en Chrome</span><span aria-hidden="true">→</span></a>
+        <a href="/guides/es/bookmark-sync-vs-import/"><span data-i18n="workflow.compare">Sincronizar frente a importar</span><span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
     <section id="features" class="bento-section">
-      <h2 class="section-title" data-i18n="features.title">Sincronización y apertura de enlaces entre navegadores en Mac</h2>
+      <h2 class="section-title" data-i18n="features.title">Funciones</h2>
 
       <div class="bento-grid">
 
@@ -1214,14 +1227,14 @@
 
         <div class="bento-card card-large">
           <h3 data-i18n="feat2.title">🔖 Sincronización de marcadores entre navegadores</h3>
-          <p data-i18n="feat2.desc">Sincroniza marcadores en tiempo real. Elige una carpeta distinta para cada navegador sin modificar el resto de los marcadores.</p>
-          <p><a href="/es/sync-safari-chrome-bookmarks/">How to sync Safari and Chrome bookmarks on a Mac</a></p>
+          <p data-i18n="feat2.desc">Elige una carpeta de marcadores distinta en cada navegador. Sincroniza dos navegadores manualmente gratis; Pro ofrece sincronización automática en tiempo real.</p>
+
         </div>
 
 
         <div class="bento-card card-large">
           <h3 data-i18n="feat3.title">🔄 Sincronización de sesiones y cookies</h3>
-          <p data-i18n="feat3.desc">Sincroniza cookies, datos de sitios y cachés entre Safari, Chrome, Edge y Firefox para mantener abiertas tus sesiones.</p>
+          <p data-i18n="feat3.desc">Sincroniza cookies, datos y cachés de los sitios activados. El resultado depende de cómo cada sitio gestione sus sesiones.</p>
         </div>
 
 
@@ -1252,63 +1265,55 @@
           <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;">
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/safari/safari_128x128.png"
+              <img src="assets/safari.svg"
                 alt="Safari" width="20" height="20"> Safari
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/chrome/chrome_128x128.png"
+              <img src="assets/chrome.svg"
                 alt="Chrome" width="20" height="20"> Google Chrome
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://www.google.com/s2/favicons?domain=arc.net&sz=64" alt="Arc" width="20" height="20"
-                style="border-radius: 4px;"> Arc
+               Arc
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/edge/edge_128x128.png" alt="Edge"
+              <img src="ChromiumExtension/icons/edge.png" alt="Edge"
                 width="20" height="20"> Microsoft Edge
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/brave/brave_128x128.png" alt="Brave"
-                width="20" height="20"> Brave
+               Brave
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/firefox/firefox_128x128.png"
+              <img src="ChromiumExtension/icons/firefox.png"
                 alt="Firefox" width="20" height="20"> Firefox
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/vivaldi/vivaldi_128x128.png"
-                alt="Vivaldi" width="20" height="20"> Vivaldi
+               Vivaldi
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/opera/opera_128x128.png" alt="Opera"
-                width="20" height="20"> Opera
+               Opera
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/yandex/yandex_128x128.png"
-                alt="Yandex" width="20" height="20"> Yandex
+               Yandex
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://www.google.com/s2/favicons?domain=browser.kagi.com&sz=64" alt="Orion" width="20"
-                height="20"> Orion
+               Orion
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://www.google.com/s2/favicons?domain=helium.computer&sz=64" alt="Helium" width="20"
-                height="20" style="border-radius: 4px;"> Helium
+               Helium
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://www.google.com/s2/favicons?domain=browseros.app&sz=64" alt="BrowserOS" width="20"
-                height="20"> BrowserOS
+               BrowserOS
             </span>
           </div>
           <h4 data-i18n="browsers.customTitle" style="font-size: 1.2rem; margin-bottom: 8px;">Navegadores personalizados</h4>
@@ -1426,7 +1431,7 @@
     </section>
     <dialog id="lightbox" class="lightbox">
       <button class="lightbox-close" aria-label="Cerrar" onclick="this.closest('dialog').close()">&times;</button>
-      <img id="lightbox-img" src="" alt="Captura de pantalla">
+      <img id="lightbox-img" alt="Captura de pantalla">
     </dialog>
   </main>
 
@@ -1464,13 +1469,15 @@
     const nextBtn = document.querySelector('.carousel-btn.next');
 
     let currentSlide = 0;
-    let autoPlayInterval;
+
     let isTransitioning = false;
 
     // Create dots
-    slides.forEach((_, index) => {
+    slides.forEach((slide, index) => {
       const dot = document.createElement('button');
       dot.classList.add('carousel-dot');
+      dot.setAttribute('aria-label', slide.querySelector('img').alt);
+      dot.setAttribute('aria-current', String(index === 0));
       if (index === 0) dot.classList.add('active');
       dot.addEventListener('click', () => {
         if (!isTransitioning) goToSlide(index);
@@ -1483,6 +1490,7 @@
     function updateDots() {
       dots.forEach((dot, index) => {
         dot.classList.toggle('active', index === currentSlide);
+        dot.setAttribute('aria-current', String(index === currentSlide));
       });
     }
 
@@ -1491,10 +1499,9 @@
       isTransitioning = true;
       carousel.scrollTo({
         left: slides[0].offsetWidth * currentSlide,
-        behavior: 'smooth'
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
       });
       updateDots();
-      resetAutoPlay();
       setTimeout(() => isTransitioning = false, 500);
     }
 
@@ -1522,32 +1529,19 @@
       if (newIndex !== currentSlide) {
         currentSlide = newIndex;
         updateDots();
-        resetAutoPlay();
-      }
+        }
     }, { passive: true });
-
-    function startAutoPlay() {
-      autoPlayInterval = setInterval(nextSlide, 4000);
-    }
-
-    function resetAutoPlay() {
-      clearInterval(autoPlayInterval);
-      startAutoPlay();
-    }
-
-    // Pause on hover
-    document.querySelector('.promo-img').addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
-    document.querySelector('.promo-img').addEventListener('mouseleave', startAutoPlay);
-
-    startAutoPlay();
 
     // Lightbox Logic
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
 
-    document.querySelectorAll('.carousel-slide img').forEach(img => {
-      img.addEventListener('click', () => {
+    document.querySelectorAll('.carousel-slide a').forEach(link => {
+      const img = link.querySelector('img');
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
         lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
         lightbox.showModal();
       });
     });

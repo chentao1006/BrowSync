@@ -28,13 +28,13 @@
   <meta property="og:locale:alternate" content="it_IT">
   <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:locale:alternate" content="ko_KR">
-  <meta property="og:title" content="Mac 浏览器书签同步与链接分流 - BrowSync 同览" />
-  <meta property="og:description" content="在 Mac 上实时同步 Safari、Chrome、Edge 和 Firefox 书签，并按规则分流链接、同步登录状态和共享标签页。" />
+  <meta property="og:title" content="Mac 浏览器书签同步与链接分流 - BrowSync" />
+  <meta property="og:description" content="让 Mac 上的 Safari、Chrome、Edge 和 Firefox 协同工作。免费手动同步指定书签文件夹，Pro 支持实时自动同步。按规则在合适的浏览器打开链接。" />
   <meta property="og:url" content="https://browsync.ct106.com/" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Mac 浏览器书签同步与链接分流 - BrowSync 同览" />
-  <meta name="twitter:description" content="在 Mac 上实时同步 Safari、Chrome、Edge 和 Firefox 书签，并按规则分流链接、同步登录状态和共享标签页。" />
-  <title>Mac 浏览器书签同步与链接分流 - BrowSync 同览</title>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mac 浏览器书签同步与链接分流 - BrowSync" />
+  <meta name="twitter:description" content="让 Mac 上的 Safari、Chrome、Edge 和 Firefox 协同工作。免费手动同步指定书签文件夹，Pro 支持实时自动同步。按规则在合适的浏览器打开链接。" />
+  <title>Mac 浏览器书签同步与链接分流 - BrowSync</title>
   <base href="/">
   <script type="application/ld+json">
     {
@@ -1091,6 +1091,9 @@
       .controls .toggle-btn { padding: 6px 8px; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/website-layout.css">
+  <meta property="og:image" content="https://browsync.ct106.com/screenshots/zh/000002.jpg">
+  <meta name="twitter:image" content="https://browsync.ct106.com/screenshots/zh/000002.jpg">
   <script defer src="/assets/website-language.js"></script>
 </head>
 
@@ -1098,10 +1101,10 @@
   <header>
     <div class="nav-container">
       <a href="/zh/#" class="brand">
-        <img src="assets/BrowSync.png" alt="Logo">
+        <img src="assets/browsync-icon-96.png" width="32" height="32" alt="BrowSync">
         <span data-i18n="brand">同览 BrowSync</span>
       </a>
-      <div class="nav-links">
+      <div class="nav-links" role="navigation">
         <a href="/zh/#features" data-i18n="nav.features">功能体验</a>
         <a href="/zh/#browsers" data-i18n="nav.browsers">支持浏览器</a>
         <a href="/zh/#plans" data-i18n="nav.plans">版本对比</a>
@@ -1109,7 +1112,7 @@
       </div>
       <div class="controls">
         <a class="toggle-btn" href="/guides/zh/">使用指南</a>
-                    <a class="toggle-btn" href="/blog/zh/" hreflang="zh-Hans">文章</a>
+        <a class="toggle-btn" href="/blog/zh/" hreflang="zh-Hans">文章</a>
         <details class="website-languages">
           <summary class="toggle-btn" aria-label="语言">简体中文 ▾</summary>
           <div role="navigation" aria-label="语言">
@@ -1132,7 +1135,7 @@
       <div class="hero-content">
         <div class="eyebrow" data-i18n="hero.eyebrow">macOS 原生应用</div>
         <h1 data-i18n="hero.title">Mac 浏览器书签同步与链接分流</h1>
-        <p data-i18n="hero.lead">BrowSync 让 Safari、Chrome、Edge、Firefox 与更多 Chromium 浏览器在 Mac 上协同工作：实时同步书签，按规则分流链接，并同步登录状态和标签页；所有数据只在本机处理。</p>
+        <p data-i18n="hero.lead">让 Mac 上的 Safari、Chrome、Edge 和 Firefox 协同工作。免费手动同步指定书签文件夹，Pro 支持实时自动同步。按规则在合适的浏览器打开链接。</p>
         <div class="cta-container">
           <div class="cta-group">
             <div class="main-downloads" style="display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap;">
@@ -1207,22 +1210,32 @@
           <button class="carousel-btn prev" aria-label="Previous">‹</button>
           <button class="carousel-btn next" aria-label="Next">›</button>
           <div class="carousel-slides" id="carousel">
-            <div class="carousel-slide"><img src="screenshots/zh/000001.jpg" alt="BrowSync Mac 浏览器书签同步界面"></div>
-            <div class="carousel-slide"><img src="screenshots/zh/000002.jpg" alt="BrowSync Safari 与 Chrome 书签同步设置"></div>
-            <div class="carousel-slide"><img src="screenshots/zh/000003.jpg" alt="BrowSync macOS 浏览器链接分流规则"></div>
-            <div class="carousel-slide"><img src="screenshots/zh/000004.jpg" alt="BrowSync 浏览器登录状态同步设置"></div>
-            <div class="carousel-slide"><img src="screenshots/zh/000005.jpg" alt="BrowSync 跨浏览器标签页共享"></div>
-            <div class="carousel-slide"><img src="screenshots/zh/000006.jpg" alt="BrowSync 支持的 Mac 浏览器列表"></div>
-            <div class="carousel-slide"><img src="screenshots/zh/000007.jpg" alt="BrowSync 浏览器同步偏好设置"></div>
-            <div class="carousel-slide"><img src="screenshots/zh/000008.jpg" alt="BrowSync Mac 原生应用界面"></div>
+            <div class="carousel-slide"><a href="screenshots/zh/000002.jpg"><img src="screenshots/zh/000002.jpg" alt="BrowSync Safari 与 Chrome 书签同步设置" width="1500" height="1304" decoding="async" fetchpriority="high"></a></div>
+            <div class="carousel-slide"><a href="screenshots/zh/000001.jpg"><img src="screenshots/zh/000001.jpg" alt="BrowSync Mac 浏览器链接分流界面" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/zh/000003.jpg"><img src="screenshots/zh/000003.jpg" alt="BrowSync macOS 浏览器链接分流规则" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/zh/000004.jpg"><img src="screenshots/zh/000004.jpg" alt="BrowSync 浏览器登录状态同步设置" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/zh/000005.jpg"><img src="screenshots/zh/000005.jpg" alt="BrowSync 跨浏览器标签页共享" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/zh/000006.jpg"><img src="screenshots/zh/000006.jpg" alt="BrowSync 支持的 Mac 浏览器列表" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/zh/000007.jpg"><img src="screenshots/zh/000007.jpg" alt="BrowSync 浏览器同步偏好设置" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/zh/000008.jpg"><img src="screenshots/zh/000008.jpg" alt="BrowSync Mac 原生应用界面" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
           </div>
           <div class="carousel-dots" id="carousel-dots"></div>
         </div>
       </div>
     </section>
 
+
+    <section class="workflow-section" aria-labelledby="workflow-title">
+      <h2 id="workflow-title" data-i18n="workflow.title">从你的实际需求开始</h2>
+      <div class="workflow-grid">
+        <a href="/guides/zh/sync-safari-chrome-bookmarks/"><span data-i18n="workflow.bookmarks">设置书签同步</span><span aria-hidden="true">→</span></a>
+        <a href="/guides/zh/open-work-links-in-chrome/"><span data-i18n="workflow.routing">让工作链接在 Chrome 中打开</span><span aria-hidden="true">→</span></a>
+        <a href="/guides/zh/bookmark-sync-vs-import/"><span data-i18n="workflow.compare">了解同步与导入的区别</span><span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
     <section id="features" class="bento-section">
-      <h2 class="section-title" data-i18n="features.title">Mac 跨浏览器同步与链接分流功能</h2>
+      <h2 class="section-title" data-i18n="features.title">功能</h2>
 
       <div class="bento-grid">
         <!-- Feature 1 -->
@@ -1234,13 +1247,13 @@
         <!-- Feature 2 -->
         <div class="bento-card card-large">
           <h3 data-i18n="feat2.title">🔖 跨浏览器书签同步</h3>
-          <p data-i18n="feat2.desc">在 Mac 上实时同步 Safari、Chrome、Edge、Firefox 与其他 Chromium 浏览器的书签。可为每个浏览器单独选择书签同步文件夹，不影响其他书签。</p>
+          <p data-i18n="feat2.desc">每个浏览器可单独指定书签同步文件夹。免费版支持两个浏览器手动同步，Pro 支持实时自动同步。</p>
         </div>
 
         <!-- Feature 3 -->
         <div class="bento-card card-large">
           <h3 data-i18n="feat3.title">🔄 跨浏览器登录状态与 Cookie 同步</h3>
-          <p data-i18n="feat3.desc">在 Safari、Chrome、Edge 和 Firefox 之间实时同步 Cookie、网站数据与缓存，让同一网站的浏览器登录状态保持一致。</p>
+          <p data-i18n="feat3.desc">同步已启用网站的 Cookie、网站数据和缓存。登录状态能否同步取决于网站的会话机制。</p>
         </div>
 
         <!-- Feature 7 -->
@@ -1272,63 +1285,55 @@
           <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;">
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/safari/safari_128x128.png"
+              <img src="assets/safari.svg"
                 alt="Safari" width="20" height="20"> Safari
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/chrome/chrome_128x128.png"
+              <img src="assets/chrome.svg"
                 alt="Chrome" width="20" height="20"> Google Chrome
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://www.google.com/s2/favicons?domain=arc.net&sz=64" alt="Arc" width="20" height="20"
-                style="border-radius: 4px;"> Arc
+               Arc
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/edge/edge_128x128.png" alt="Edge"
+              <img src="ChromiumExtension/icons/edge.png" alt="Edge"
                 width="20" height="20"> Microsoft Edge
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/brave/brave_128x128.png" alt="Brave"
-                width="20" height="20"> Brave
+               Brave
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/firefox/firefox_128x128.png"
+              <img src="ChromiumExtension/icons/firefox.png"
                 alt="Firefox" width="20" height="20"> Firefox
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/vivaldi/vivaldi_128x128.png"
-                alt="Vivaldi" width="20" height="20"> Vivaldi
+               Vivaldi
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/opera/opera_128x128.png" alt="Opera"
-                width="20" height="20"> Opera
+               Opera
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/yandex/yandex_128x128.png"
-                alt="Yandex" width="20" height="20"> Yandex
+               Yandex
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://www.google.com/s2/favicons?domain=browser.kagi.com&sz=64" alt="Orion" width="20"
-                height="20"> Orion
+               Orion
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://www.google.com/s2/favicons?domain=helium.computer&sz=64" alt="Helium" width="20"
-                height="20" style="border-radius: 4px;"> Helium
+               Helium
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://www.google.com/s2/favicons?domain=browseros.app&sz=64" alt="BrowserOS" width="20"
-                height="20"> BrowserOS
+               BrowserOS
             </span>
           </div>
           <h4 data-i18n="browsers.customTitle" style="font-size: 1.2rem; margin-bottom: 8px;">自定义浏览器</h4>
@@ -1469,7 +1474,7 @@
     </section>
     <dialog id="lightbox" class="lightbox">
       <button class="lightbox-close" aria-label="Close" onclick="this.closest('dialog').close()">&times;</button>
-      <img id="lightbox-img" src="" alt="Large Screenshot">
+      <img id="lightbox-img" alt="Large Screenshot">
     </dialog>
   </main>
 
@@ -1488,7 +1493,7 @@
         <img src="https://builtbyindies.com/badge/135a8212-5946-49b4-b9e3-35378d17571b.svg?count=0" alt="BuiltByIndies" height="60" loading="lazy" referrerpolicy="no-referrer">
       </a>
       <a href="https://github.com/chentao1006/browsync" data-i18n="footer.github">GitHub 源码</a>
-      <a id="footer-readme-link" href="README_zh.md" data-i18n="footer.readme">文档说明</a>
+      <a id="footer-readme-link" href="/guides/zh/" data-i18n="footer.readme">文档说明</a>
       <a href="privacy.html" data-i18n="footer.privacy">隐私政策</a>
     </div>
   </footer>
@@ -1507,13 +1512,15 @@
     const nextBtn = document.querySelector('.carousel-btn.next');
 
     let currentSlide = 0;
-    let autoPlayInterval;
+
     let isTransitioning = false;
 
     // Create dots
-    slides.forEach((_, index) => {
+    slides.forEach((slide, index) => {
       const dot = document.createElement('button');
       dot.classList.add('carousel-dot');
+      dot.setAttribute('aria-label', slide.querySelector('img').alt);
+      dot.setAttribute('aria-current', String(index === 0));
       if (index === 0) dot.classList.add('active');
       dot.addEventListener('click', () => {
         if (!isTransitioning) goToSlide(index);
@@ -1526,6 +1533,7 @@
     function updateDots() {
       dots.forEach((dot, index) => {
         dot.classList.toggle('active', index === currentSlide);
+        dot.setAttribute('aria-current', String(index === currentSlide));
       });
     }
 
@@ -1534,10 +1542,9 @@
       isTransitioning = true;
       carousel.scrollTo({
         left: slides[0].offsetWidth * currentSlide,
-        behavior: 'smooth'
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
       });
       updateDots();
-      resetAutoPlay();
       setTimeout(() => isTransitioning = false, 500);
     }
 
@@ -1565,32 +1572,19 @@
       if (newIndex !== currentSlide) {
         currentSlide = newIndex;
         updateDots();
-        resetAutoPlay();
-      }
+        }
     }, { passive: true });
-
-    function startAutoPlay() {
-      autoPlayInterval = setInterval(nextSlide, 4000);
-    }
-
-    function resetAutoPlay() {
-      clearInterval(autoPlayInterval);
-      startAutoPlay();
-    }
-
-    // Pause on hover
-    document.querySelector('.promo-img').addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
-    document.querySelector('.promo-img').addEventListener('mouseleave', startAutoPlay);
-
-    startAutoPlay();
 
     // Lightbox Logic
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
 
-    document.querySelectorAll('.carousel-slide img').forEach(img => {
-      img.addEventListener('click', () => {
+    document.querySelectorAll('.carousel-slide a').forEach(link => {
+      const img = link.querySelector('img');
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
         lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
         lightbox.showModal();
       });
     });

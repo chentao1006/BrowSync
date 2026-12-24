@@ -1,8 +1,8 @@
 Funktionen|Browser|Vergleich|Download|Anleitungen|Sprache|Zurück|Weiter|Schließen|Bildschirmfoto
-Native macOS-App|Browserübergreifende Synchronisierung und Link-Weiterleitung für Mac|Nutze Safari, Chrome, Edge, Firefox und weitere Chromium-Browser zusammen. Öffne Links nach eigenen Regeln und synchronisiere Lesezeichen, Anmeldungen und Tabs in Echtzeit. Deine Daten bleiben auf dem Mac.
+Native macOS-App|Lesezeichen synchronisieren und Links auf dem Mac weiterleiten|Nutze Safari, Chrome, Edge und Firefox gemeinsam auf deinem Mac. Synchronisiere ausgewählte Lesezeichenordner kostenlos manuell oder mit Pro automatisch und öffne Links im gewünschten Browser.
 🔗 Standardbrowser und Link-Weiterleitung|Lege BrowSync als Standardbrowser fest. Die App öffnet Websites und URLs nach deinen Regeln automatisch in Safari, Chrome, Edge, Firefox oder einem anderen Browser.
-🔖 Browserübergreifende Lesezeichen-Synchronisierung|Synchronisiere Lesezeichen in Echtzeit und wähle für jeden Browser einen eigenen Ordner. Andere Lesezeichen bleiben unverändert.
-🔄 Anmeldungen und Cookies synchronisieren|Synchronisiere Cookies, Websitedaten und Caches zwischen Safari, Chrome, Edge und Firefox, damit Anmeldungen übereinstimmen.
+🔖 Browserübergreifende Lesezeichen-Synchronisierung|Wähle pro Browser einen eigenen Lesezeichenordner. Zwei Browser lassen sich kostenlos manuell synchronisieren; Pro bietet automatische Synchronisierung in Echtzeit.
+🔄 Anmeldungen und Cookies synchronisieren|Synchronisiere Cookies, Websitedaten und Caches für aktivierte Websites. Das Ergebnis hängt von der Sitzungsverwaltung jeder Website ab.
 🔒 Lokale Verarbeitung und Datenschutz|Lesezeichen, Anmeldungen und Link-Regeln werden auf deinem Mac verarbeitet. Browserdaten werden nicht an BrowSync-Server gesendet.
 ☁️ iCloud-Synchronisierung zwischen Macs|Übertrage Einstellungen, Browserregeln und Tabs per iCloud zwischen mehreren Macs.
 📑 Tabs zwischen Browsern teilen|Teile den aktuellen Tab oder alle geöffneten Tabs, ohne jeden Link einzeln zu kopieren.
@@ -17,3 +17,4 @@ iCloud zwischen Macs|Einstellungen, Regeln und Tabs auf mehreren Macs|Keine iClo
 Kostenlos|Für den Einstieg und gelegentliche Nutzung|Synchronisiere Lesezeichen und Browserstatus manuell innerhalb der kostenlosen Limits.
 Empfohlen|Pro|Für mehrere Browser und Geräte im Alltag|Unbegrenzte Konfiguration, automatische Synchronisierung in Echtzeit und iCloud für mehrere Macs.
 BrowSync installieren|Erweiterungen:|© 2026 BrowSync. Browser-Synchronisierung mit Fokus auf Datenschutz.|GitHub öffnen|Dokumentation|Datenschutz|BrowSync im Mac App Store laden
+Wähle deinen Anwendungsfall|Lesezeichen synchronisieren|Arbeitslinks in Chrome öffnen|Synchronisieren oder importieren?

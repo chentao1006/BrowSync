@@ -4,7 +4,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Safari, Chrome, Edge, Firefox와 다른 Chromium 브라우저를 함께 사용하세요. 규칙에 따라 링크를 열고 북마크, 로그인 상태, 탭을 실시간으로 동기화할 수 있습니다. 데이터는 Mac에 남습니다.">
+  <meta name="description" content="Mac에서 Safari, Chrome, Edge, Firefox를 함께 사용하세요. 선택한 북마크 폴더를 무료로 수동 동기화하거나 Pro로 자동 동기화하고, 원하는 브라우저에서 링크를 여세요.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://browsync.ct106.com/ko/">
   <link rel="alternate" hreflang="zh-CN" href="https://browsync.ct106.com/">
@@ -26,13 +26,13 @@
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:locale:alternate" content="it_IT">
   <meta property="og:locale:alternate" content="ja_JP">
-  <meta property="og:title" content="Mac 브라우저 간 동기화와 링크 열기 규칙 - BrowSync">
-  <meta property="og:description" content="Safari, Chrome, Edge, Firefox와 다른 Chromium 브라우저를 함께 사용하세요. 규칙에 따라 링크를 열고 북마크, 로그인 상태, 탭을 실시간으로 동기화할 수 있습니다. 데이터는 Mac에 남습니다.">
+  <meta property="og:title" content="Mac 북마크 동기화 및 링크 라우팅 - BrowSync">
+  <meta property="og:description" content="Mac에서 Safari, Chrome, Edge, Firefox를 함께 사용하세요. 선택한 북마크 폴더를 무료로 수동 동기화하거나 Pro로 자동 동기화하고, 원하는 브라우저에서 링크를 여세요.">
   <meta property="og:url" content="https://browsync.ct106.com/ko/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Mac 브라우저 간 동기화와 링크 열기 규칙 - BrowSync">
-  <meta name="twitter:description" content="Safari, Chrome, Edge, Firefox와 다른 Chromium 브라우저를 함께 사용하세요. 규칙에 따라 링크를 열고 북마크, 로그인 상태, 탭을 실시간으로 동기화할 수 있습니다. 데이터는 Mac에 남습니다.">
-  <title>Mac 브라우저 간 동기화와 링크 열기 규칙 - BrowSync</title>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mac 북마크 동기화 및 링크 라우팅 - BrowSync">
+  <meta name="twitter:description" content="Mac에서 Safari, Chrome, Edge, Firefox를 함께 사용하세요. 선택한 북마크 폴더를 무료로 수동 동기화하거나 Pro로 자동 동기화하고, 원하는 브라우저에서 링크를 여세요.">
+  <title>Mac 북마크 동기화 및 링크 라우팅 - BrowSync</title>
   <base href="/">
   <script type="application/ld+json">
 {
@@ -40,12 +40,12 @@
   "@type": "SoftwareApplication",
   "name": "BrowSync",
   "alternateName": [
-    "Mac 브라우저 간 동기화와 링크 열기 규칙"
+    "Mac 북마크 동기화 및 링크 라우팅"
   ],
   "inLanguage": "ko",
   "applicationCategory": "BrowserApplication",
   "operatingSystem": "macOS",
-  "description": "Safari, Chrome, Edge, Firefox와 다른 Chromium 브라우저를 함께 사용하세요. 규칙에 따라 링크를 열고 북마크, 로그인 상태, 탭을 실시간으로 동기화할 수 있습니다. 데이터는 Mac에 남습니다.",
+  "description": "Mac에서 Safari, Chrome, Edge, Firefox를 함께 사용하세요. 선택한 북마크 폴더를 무료로 수동 동기화하거나 Pro로 자동 동기화하고, 원하는 브라우저에서 링크를 여세요.",
   "featureList": "🔗 기본 브라우저 및 링크 열기 규칙; 🔖 브라우저 간 북마크 동기화; 🔄 로그인 상태 및 쿠키 동기화; 🔒 로컬 처리 및 개인정보 보호; ☁️ iCloud로 여러 Mac 동기화; 📑 브라우저 간 탭 공유",
   "url": "https://browsync.ct106.com/ko/",
   "downloadUrl": "https://apps.apple.com/app/id6784604835?mt=12",
@@ -1092,6 +1092,9 @@
       .controls .toggle-btn { padding: 6px 8px; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/website-layout.css">
+  <meta property="og:image" content="https://browsync.ct106.com/screenshots/en/000002.jpg">
+  <meta name="twitter:image" content="https://browsync.ct106.com/screenshots/en/000002.jpg">
   <script defer src="/assets/website-language.js"></script>
 </head>
 
@@ -1099,10 +1102,10 @@
   <header>
     <div class="nav-container">
       <a href="/ko/" class="brand">
-        <img src="assets/BrowSync.png" alt="BrowSync">
+        <img src="assets/browsync-icon-96.png" width="32" height="32" alt="BrowSync">
         <span data-i18n="brand">BrowSync</span>
       </a>
-      <div class="nav-links">
+      <div class="nav-links" role="navigation">
         <a href="/ko/#features" data-i18n="nav.features">기능</a>
         <a href="/ko/#browsers" data-i18n="nav.browsers">브라우저</a>
         <a href="/ko/#plans" data-i18n="nav.plans">요금제 비교</a>
@@ -1110,7 +1113,7 @@
       </div>
       <div class="controls">
         <a class="toggle-btn" href="/guides/ko/">가이드</a>
-                    <a class="toggle-btn" href="/blog/en/" hreflang="en">스토리</a>
+        <a class="toggle-btn" href="/blog/en/" hreflang="en">스토리</a>
         <details class="website-languages">
           <summary class="toggle-btn" aria-label="언어">한국어 ▾</summary>
           <div role="navigation" aria-label="언어">
@@ -1132,8 +1135,8 @@
     <section class="hero">
       <div class="hero-content">
         <div class="eyebrow" data-i18n="hero.eyebrow">macOS 네이티브 앱</div>
-        <h1 data-i18n="hero.title">Mac 브라우저 간 동기화와 링크 열기 규칙</h1>
-        <p data-i18n="hero.lead">Safari, Chrome, Edge, Firefox와 다른 Chromium 브라우저를 함께 사용하세요. 규칙에 따라 링크를 열고 북마크, 로그인 상태, 탭을 실시간으로 동기화할 수 있습니다. 데이터는 Mac에 남습니다.</p>
+        <h1 data-i18n="hero.title">Mac 북마크 동기화 및 링크 라우팅</h1>
+        <p data-i18n="hero.lead">Mac에서 Safari, Chrome, Edge, Firefox를 함께 사용하세요. 선택한 북마크 폴더를 무료로 수동 동기화하거나 Pro로 자동 동기화하고, 원하는 브라우저에서 링크를 여세요.</p>
         <div class="cta-container">
           <div class="cta-group">
             <div class="main-downloads" style="display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap;">
@@ -1187,22 +1190,32 @@
           <button class="carousel-btn prev" aria-label="이전">‹</button>
           <button class="carousel-btn next" aria-label="다음">›</button>
           <div class="carousel-slides" id="carousel">
-            <div class="carousel-slide"><img src="screenshots/en/000001.jpg" alt="BrowSync · 스크린샷 · 브라우저 간 북마크 동기화"></div>
-            <div class="carousel-slide"><img src="screenshots/en/000002.jpg" alt="BrowSync · 스크린샷 · 브라우저 간 북마크 동기화"></div>
-            <div class="carousel-slide"><img src="screenshots/en/000003.jpg" alt="BrowSync · 스크린샷 · 기본 브라우저 및 링크 열기 규칙"></div>
-            <div class="carousel-slide"><img src="screenshots/en/000004.jpg" alt="BrowSync · 스크린샷 · 로그인 상태 및 쿠키 동기화"></div>
-            <div class="carousel-slide"><img src="screenshots/en/000005.jpg" alt="BrowSync · 스크린샷 · 브라우저 간 탭 공유"></div>
-            <div class="carousel-slide"><img src="screenshots/en/000006.jpg" alt="BrowSync · 스크린샷 · 지원 브라우저"></div>
-            <div class="carousel-slide"><img src="screenshots/en/000007.jpg" alt="BrowSync · 스크린샷 · 로컬 처리 및 개인정보 보호"></div>
-            <div class="carousel-slide"><img src="screenshots/en/000008.jpg" alt="BrowSync · 스크린샷 · macOS 네이티브 앱"></div>
+            <div class="carousel-slide"><a href="screenshots/en/000002.jpg"><img src="screenshots/en/000002.jpg" alt="BrowSync · 스크린샷 · 브라우저 간 북마크 동기화" width="1500" height="1304" decoding="async" fetchpriority="high"></a></div>
+            <div class="carousel-slide"><a href="screenshots/en/000001.jpg"><img src="screenshots/en/000001.jpg" alt="BrowSync · 스크린샷 · 기본 브라우저 및 링크 열기 규칙" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/en/000003.jpg"><img src="screenshots/en/000003.jpg" alt="BrowSync · 스크린샷 · 기본 브라우저 및 링크 열기 규칙" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/en/000004.jpg"><img src="screenshots/en/000004.jpg" alt="BrowSync · 스크린샷 · 로그인 상태 및 쿠키 동기화" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/en/000005.jpg"><img src="screenshots/en/000005.jpg" alt="BrowSync · 스크린샷 · 브라우저 간 탭 공유" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/en/000006.jpg"><img src="screenshots/en/000006.jpg" alt="BrowSync · 스크린샷 · 지원 브라우저" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/en/000007.jpg"><img src="screenshots/en/000007.jpg" alt="BrowSync · 스크린샷 · 로컬 처리 및 개인정보 보호" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
+            <div class="carousel-slide"><a href="screenshots/en/000008.jpg"><img src="screenshots/en/000008.jpg" alt="BrowSync · 스크린샷 · macOS 네이티브 앱" width="1500" height="1304" decoding="async" loading="lazy"></a></div>
           </div>
           <div class="carousel-dots" id="carousel-dots"></div>
         </div>
       </div>
     </section>
 
+
+    <section class="workflow-section" aria-labelledby="workflow-title">
+      <h2 id="workflow-title" data-i18n="workflow.title">필요한 작업부터 시작하세요</h2>
+      <div class="workflow-grid">
+        <a href="/guides/ko/sync-safari-chrome-bookmarks/"><span data-i18n="workflow.bookmarks">북마크 동기화 설정</span><span aria-hidden="true">→</span></a>
+        <a href="/guides/ko/open-work-links-in-chrome/"><span data-i18n="workflow.routing">업무 링크를 Chrome에서 열기</span><span aria-hidden="true">→</span></a>
+        <a href="/guides/ko/bookmark-sync-vs-import/"><span data-i18n="workflow.compare">동기화와 가져오기의 차이</span><span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
     <section id="features" class="bento-section">
-      <h2 class="section-title" data-i18n="features.title">Mac 브라우저 간 동기화와 링크 열기 규칙</h2>
+      <h2 class="section-title" data-i18n="features.title">기능</h2>
 
       <div class="bento-grid">
 
@@ -1214,14 +1227,14 @@
 
         <div class="bento-card card-large">
           <h3 data-i18n="feat2.title">🔖 브라우저 간 북마크 동기화</h3>
-          <p data-i18n="feat2.desc">북마크를 실시간으로 동기화합니다. 다른 북마크를 수정하지 않고 브라우저마다 동기화할 폴더를 선택할 수 있습니다.</p>
-          <p><a href="/ko/sync-safari-chrome-bookmarks/">How to sync Safari and Chrome bookmarks on a Mac</a></p>
+          <p data-i18n="feat2.desc">브라우저마다 별도의 북마크 폴더를 선택할 수 있습니다. 무료로 두 브라우저를 수동 동기화하고 Pro로 실시간 자동 동기화할 수 있습니다.</p>
+
         </div>
 
 
         <div class="bento-card card-large">
           <h3 data-i18n="feat3.title">🔄 로그인 상태 및 쿠키 동기화</h3>
-          <p data-i18n="feat3.desc">Safari, Chrome, Edge, Firefox 간에 쿠키, 사이트 데이터와 캐시를 동기화해 로그인 상태를 유지합니다.</p>
+          <p data-i18n="feat3.desc">활성화한 사이트의 쿠키, 사이트 데이터, 캐시를 동기화합니다. 로그인 상태 동기화 결과는 각 사이트의 세션 관리 방식에 따라 달라집니다.</p>
         </div>
 
 
@@ -1252,63 +1265,55 @@
           <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;">
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/safari/safari_128x128.png"
+              <img src="assets/safari.svg"
                 alt="Safari" width="20" height="20"> Safari
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/chrome/chrome_128x128.png"
+              <img src="assets/chrome.svg"
                 alt="Chrome" width="20" height="20"> Google Chrome
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://www.google.com/s2/favicons?domain=arc.net&sz=64" alt="Arc" width="20" height="20"
-                style="border-radius: 4px;"> Arc
+               Arc
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/edge/edge_128x128.png" alt="Edge"
+              <img src="ChromiumExtension/icons/edge.png" alt="Edge"
                 width="20" height="20"> Microsoft Edge
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/brave/brave_128x128.png" alt="Brave"
-                width="20" height="20"> Brave
+               Brave
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/firefox/firefox_128x128.png"
+              <img src="ChromiumExtension/icons/firefox.png"
                 alt="Firefox" width="20" height="20"> Firefox
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/vivaldi/vivaldi_128x128.png"
-                alt="Vivaldi" width="20" height="20"> Vivaldi
+               Vivaldi
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/opera/opera_128x128.png" alt="Opera"
-                width="20" height="20"> Opera
+               Opera
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://cdnjs.cloudflare.com/ajax/libs/browser-logos/74.0.0/yandex/yandex_128x128.png"
-                alt="Yandex" width="20" height="20"> Yandex
+               Yandex
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://www.google.com/s2/favicons?domain=browser.kagi.com&sz=64" alt="Orion" width="20"
-                height="20"> Orion
+               Orion
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://www.google.com/s2/favicons?domain=helium.computer&sz=64" alt="Helium" width="20"
-                height="20" style="border-radius: 4px;"> Helium
+               Helium
             </span>
             <span
               style="display: flex; align-items: center; gap: 8px; background: var(--bg); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); font-weight: 500;">
-              <img src="https://www.google.com/s2/favicons?domain=browseros.app&sz=64" alt="BrowserOS" width="20"
-                height="20"> BrowserOS
+               BrowserOS
             </span>
           </div>
           <h4 data-i18n="browsers.customTitle" style="font-size: 1.2rem; margin-bottom: 8px;">사용자 지정 브라우저</h4>
@@ -1426,7 +1431,7 @@
     </section>
     <dialog id="lightbox" class="lightbox">
       <button class="lightbox-close" aria-label="닫기" onclick="this.closest('dialog').close()">&times;</button>
-      <img id="lightbox-img" src="" alt="스크린샷">
+      <img id="lightbox-img" alt="스크린샷">
     </dialog>
   </main>
 
@@ -1464,13 +1469,15 @@
     const nextBtn = document.querySelector('.carousel-btn.next');
 
     let currentSlide = 0;
-    let autoPlayInterval;
+
     let isTransitioning = false;
 
     // Create dots
-    slides.forEach((_, index) => {
+    slides.forEach((slide, index) => {
       const dot = document.createElement('button');
       dot.classList.add('carousel-dot');
+      dot.setAttribute('aria-label', slide.querySelector('img').alt);
+      dot.setAttribute('aria-current', String(index === 0));
       if (index === 0) dot.classList.add('active');
       dot.addEventListener('click', () => {
         if (!isTransitioning) goToSlide(index);
@@ -1483,6 +1490,7 @@
     function updateDots() {
       dots.forEach((dot, index) => {
         dot.classList.toggle('active', index === currentSlide);
+        dot.setAttribute('aria-current', String(index === currentSlide));
       });
     }
 
@@ -1491,10 +1499,9 @@
       isTransitioning = true;
       carousel.scrollTo({
         left: slides[0].offsetWidth * currentSlide,
-        behavior: 'smooth'
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
       });
       updateDots();
-      resetAutoPlay();
       setTimeout(() => isTransitioning = false, 500);
     }
 
@@ -1522,32 +1529,19 @@
       if (newIndex !== currentSlide) {
         currentSlide = newIndex;
         updateDots();
-        resetAutoPlay();
-      }
+        }
     }, { passive: true });
-
-    function startAutoPlay() {
-      autoPlayInterval = setInterval(nextSlide, 4000);
-    }
-
-    function resetAutoPlay() {
-      clearInterval(autoPlayInterval);
-      startAutoPlay();
-    }
-
-    // Pause on hover
-    document.querySelector('.promo-img').addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
-    document.querySelector('.promo-img').addEventListener('mouseleave', startAutoPlay);
-
-    startAutoPlay();
 
     // Lightbox Logic
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
 
-    document.querySelectorAll('.carousel-slide img').forEach(img => {
-      img.addEventListener('click', () => {
+    document.querySelectorAll('.carousel-slide a').forEach(link => {
+      const img = link.querySelector('img');
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
         lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
         lightbox.showModal();
       });
     });
