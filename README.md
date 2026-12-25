@@ -1,237 +1,210 @@
-# BrowSync
+<div align="center">
 
 [English] | [简体中文](README_zh.md)
 
-**BrowSync** is a cross-browser routing and sync hub for macOS. It unites Safari, all Chromium-based browsers, and Firefox, intelligently routing links and syncing bookmarks and sessions in real-time.
+<img width="860" src="assets/readme/header.jpg" alt="BrowSync, your browsers, better together">
+
+**BrowSync** is a cross-browser routing and sync hub for macOS. It opens links in the right browser and keeps bookmarks, logins and tabs in sync between Safari, Chromium-based browsers and Firefox.
 
 <a href="https://apps.apple.com/cn/app/id6784604835?mt=12"><img src="BrowSync/Resources/Marketing/download-on-app-store-en.svg" height="40" alt="Download on the App Store"></a> <a href="https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh"><img src="BrowSync/Resources/Marketing/chrome-web-store-badge.png" height="40" alt="Available in the Chrome Web Store"></a> <a href="https://addons.mozilla.org/en-US/firefox/addon/brow-sync/"><img src="https://img.shields.io/badge/Firefox_Add--on-FF7139?style=for-the-badge&logo=firefox&logoColor=white" height="40" alt="Get the Firefox Add-on"></a>
 
+[![Release](https://img.shields.io/github/v/release/chentao1006/BrowSync?style=flat&color=2f7df6&labelColor=17335f)](https://github.com/chentao1006/BrowSync/releases)
+[![macOS 14+](https://img.shields.io/badge/macOS-14+-2f7df6?style=flat&labelColor=17335f&logo=apple&logoColor=white)](#installation)
+[![Swift](https://img.shields.io/badge/Swift-5.10-2f7df6?style=flat&labelColor=17335f&logo=swift&logoColor=white)](#build-from-source)
+[![MIT](https://img.shields.io/github/license/chentao1006/BrowSync?style=flat&color=2f7df6&labelColor=17335f)](LICENSE)
 
+[Features](#features) | [Browsers](#supported-browsers) | [Installation](#installation) | [Privacy](#privacy) | [Architecture](#architecture)
+
+</div>
+
+## Features
+
+| Link router | Bookmark sync |
+|:---:|:---:|
+| <img src="screenshots/en/000001.jpg" alt="Link Router with rules per app and domain"> | <img src="screenshots/en/000002.jpg" alt="Bookmark Sync with a two-way merge and a trash bin"> |
+| Opens a link in the browser you chose, by domain, URL pattern, query string, source app or time of day | Real-time, with its own sync folder per browser, so your other bookmark folders stay untouched |
+| **State sync** | **Tab sharing** |
+| <img src="screenshots/en/000003.jpg" alt="State Sync with a strategy per website"> | <img src="screenshots/en/000004.jpg" alt="Tab Sharing with the participating browsers"> |
+| Cookies, localStorage and sessionStorage, to stay logged in across browsers | See the open tabs of your other browsers, without incognito tabs, local pages and duplicates |
+
+You decide which sites are synced with allow and block lists, and how conflicts are solved:
+
+| Strategy | What it does |
+|---|---|
+| Primary wins | One browser is the source, the others follow |
+| Latest activity wins | The browser you used last decides |
+| Two-way merge | Changes from all browsers are combined |
+
+The app itself is native SwiftUI with light and dark themes, a menu bar icon and launch at login. It is available in English, Chinese, German, Spanish, French, Italian, Japanese and Korean. Rules, settings and site preferences can be synced between your Macs through iCloud.
+
+<details>
+<summary>More screenshots</summary>
+
+| Installed browsers | Browser extension |
+|:---:|:---:|
+| <img src="screenshots/en/000007.jpg" alt="Installed browsers with their connection status"> | <img src="screenshots/en/000008.jpg" alt="Extension popup with shared tabs"> |
+| **General settings** | **About** |
+| <img src="screenshots/en/000005.jpg" alt="General settings"> | <img src="screenshots/en/000006.jpg" alt="About tab with updates and diagnostics"> |
+
+</details>
+
+## Supported browsers
+
+| Engine | Browsers |
+|---|---|
+| WebKit | Safari, Orion |
+| Chromium | Chrome, Arc, Edge, Brave, Vivaldi, Opera, Yandex Browser, Helium, BrowserOS |
+| Gecko | Firefox, LibreWolf |
+
+Any other Chromium-based browser can be added in the **Browsers** tab with **Add Custom Browser...**. Select its `.app` file from the Applications folder.
+
+## Installation
+
+1. Get the app from the [App Store](https://apps.apple.com/cn/app/id6784604835?mt=12), or with Homebrew:
+
+   ```bash
+   brew install --cask chentao1006/tap/browsync
+   ```
+
+2. Install the extension in each browser:
+
+   | Browser | Extension |
+   |---|---|
+   | Chrome, Edge, Arc and other Chromium browsers | [Chrome Web Store](https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh) |
+   | Firefox | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/brow-sync/) |
+   | Safari | Included in the app, turn it on in Safari under Settings, Extensions |
+
+3. Chrome and Firefox browsers ask for approval in the app the first time they connect.
 
 > [!IMPORTANT]
-> **Local Execution**
-> BrowSync's synchronization and URL routing happen locally on your device via a WebSocket daemon. Browsing data (bookmarks, cookies, local storage, active tabs) is stored on your machine without external server involvement.
+> Link routing only works when BrowSync is your default browser in the macOS settings.
 
-## 🚀 Features
+## Privacy
 
-- **URL Routing**: Register BrowSync as the default macOS browser to direct links to specific browsers based on domain, URL patterns, query strings, source application, or time of day.
-- **Bookmark Sync**: Sync bookmarks in real-time across Safari, all Chromium-based browsers, and Firefox. You can choose a dedicated sync folder for each browser without affecting that browser's other bookmark folders.
-- **State Sync**: Sync Cookies, LocalStorage, and sessionStorage across supported browsers to maintain login states.
-- **Tab Sharing**: View active tabs across browsers. It filters out incognito tabs and non-HTTP(S) local pages, and deduplicates URLs.
-- **Sync Strategies**: Supports unidirectional (master-slave), last-write-wins (based on access time), and bidirectional merging.
-- **Site Control**: Manage sync scope with whitelist/blacklist rules and per-site policies.
-- **Local Network**: Communication is handled locally via a WebSocket daemon (`ws://127.0.0.1:62333`). No external servers are used.
-- **Native macOS App**: Built with SwiftUI. Supports Dark/Light themes, Menu Bar integration, and Launch at Login.
-- **iCloud Sync**: Automatically sync your routing rules, settings, and site preferences across all your Mac devices via iCloud.
+Syncing and routing happen on your Mac. The extensions talk to the app through a local WebSocket at `127.0.0.1:62333` and `[::1]:62333`, which does not listen on your network. Bookmarks, cookies, local storage and tabs stay on your machine, no external server is involved.
 
-## Local listener and extension access
+On the first start the app asks whether it may send anonymous usage statistics. You can change that later in the **About** tab.
 
-The WebSocket server binds explicitly to IPv4 `127.0.0.1:62333` and IPv6 `[::1]:62333`. It does not listen on LAN or wildcard addresses. Extensions connect to `ws://127.0.0.1:62333`.
+<details>
+<summary>How browsers are approved</summary>
 
-The Safari extension ships with the app and connects automatically. Chrome and Firefox browsers ask for approval in the main app on their first connection. Approval is saved per browser on this Mac; browser/app restarts and reconnects do not ask again. Registration is rejected while approval is pending; the extension reconnects after approval. Approving Chrome does not approve Edge or another Chromium browser. If you accidentally choose Don't Allow, the installed browser list shows **Connection Denied** and a **Reauthorize** button to see the prompt again; other approvals are kept. **General Settings → Extension Access** also lists denied browsers and offers **Reset Extension Access** to revoke Chrome/Firefox approvals and disconnect all extensions. Safari reconnects automatically.
+The Safari extension ships with the app and connects automatically. Chrome and Firefox browsers need your approval on their first connection. It is saved per browser on this Mac, so restarts and reconnects do not ask again. Approving Chrome does not approve Edge or another Chromium browser, and no sync messages are accepted before approval. While it is pending the extension is turned away, it reconnects by itself once you approve it.
 
-Missing, null, duplicate, website, and malformed Origins are rejected before registration or data access. The server accepts the published BrowSync Chromium extension Origin; Firefox extension Origins require confirmation. Browser approval is checked before sync messages are accepted. A browser-managed Origin helps reject a different browser extension, but local native programs can forge an Origin, and the browser ID in registration is self-reported. Strong client identity requires a credential verified by the app, which the current extension protocol does not provide.
+If you chose **Don't Allow** by accident, the browser list shows **Connection Denied** and a **Reauthorize** button. **General Settings, Extension Access** lists denied browsers too and offers **Reset Extension Access**, which revokes all Chrome and Firefox approvals and disconnects all extensions. Safari reconnects automatically.
 
-## 🌐 Supported Browsers
+Missing, null, duplicate, website and malformed Origins are rejected before registration or data access. The server accepts the published BrowSync Chromium extension Origin, Firefox extension Origins require confirmation.
 
-BrowSync supports a wide range of browsers out of the box, and allows you to add virtually any Chromium-based browser manually.
+A browser-managed Origin helps reject a different browser extension, but local native programs can forge an Origin, and the browser ID in registration is self-reported. Strong client identity requires a credential verified by the app, which the current extension protocol does not provide.
 
-**Natively Supported:**
-- Safari
-- Google Chrome
-- Arc
-- Microsoft Edge
-- Brave
-- Firefox
-- Vivaldi
-- Opera
-- Yandex Browser
-- Orion
-- Helium
-- BrowserOS
+</details>
 
-**Custom Browsers:**
-If your favorite Chromium-based browser is not on the list, you can easily add it! Simply go to the "Browsers" tab in the app, click **"Add Custom Browser..."**, and select your browser's `.app` file from the Applications folder.
+## Architecture
 
-## 📸 Screenshots
-
-| | |
-|:---:|:---:|
-| ![Screenshot 1](screenshots/en/000001.jpg) | ![Screenshot 2](screenshots/en/000002.jpg) |
-| ![Screenshot 3](screenshots/en/000003.jpg) | ![Screenshot 4](screenshots/en/000004.jpg) |
-| ![Screenshot 5](screenshots/en/000005.jpg) | ![Screenshot 6](screenshots/en/000006.jpg) |
-| ![Screenshot 7](screenshots/en/000007.jpg) | ![Screenshot 8](screenshots/en/000008.jpg) |
-
-## 🛠 Installation & Setup
-
-### 1. Requirements
-
-| Tool | Version |
-|------|---------|
-| macOS | 14.0+ |
-| Xcode | 15.0+ |
-| Swift | 5.10+ |
-| Homebrew | Latest |
-| XcodeGen | 2.40+ |
-
-### 2. App Store
-
-You can download BrowSync from the Mac App Store:
-[Download on the App Store](https://apps.apple.com/cn/app/id6784604835?mt=12)
-
-
-
-### 3. Build from Source
-
-```bash
-# 1. Clone the repo
-git clone https://github.com/chentao1006/browsync.git
-cd browsync
-
-# 2. Generate Xcode project using XcodeGen
-xcodegen generate
-
-# 3. Open the generated project
-open BrowSync.xcodeproj
+```mermaid
+flowchart LR
+    S[Safari extension] <--> D
+    C[Chromium extension] <--> D
+    F[Firefox extension] <--> D
+    D{{BrowSync daemon<br>ws://127.0.0.1:62333}} <--> A[BrowSync app<br>SwiftUI]
+    A <--> I[(iCloud<br>rules and settings)]
+    L[Clicked link] --> A
+    A -- routing rules --> B[Chosen browser]
 ```
 
-Then in Xcode:
-1. Select the **BrowSync** target → **Signing & Capabilities**
-2. Set your **Development Team**
-3. Press **⌘R** to build and run
+| Folder | Content |
+|---|---|
+| `BrowSync/` | macOS app: views, daemon, browser scanner, rules engine and sync service |
+| `SafariExtension/` | Safari Web Extension |
+| `ChromiumExtension/` | Shared MV3 extension for Chromium browsers |
+| `FirefoxExtension/` | MV3 extension with Firefox-specific settings |
+| `BrowSync.xcodeproj` | Xcode project |
+| `BrowSync.entitlements` | App entitlements |
 
-### 4. Install Browser Extension
-
-**Chromium-based Browsers**:
-You can install the BrowSync extension directly from the Chrome Web Store:
-[Install from Chrome Web Store](https://chrome.google.com/webstore/detail/nahmlhblgjnkkcmaiicngaepeepofpkh)
-
-**Firefox**:
-You can install the BrowSync extension directly from Firefox Add-ons:
-[Install from Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/brow-sync/)
-
-**Safari**:
-The app includes a native Safari extension. After running the BrowSync app, you can enable it directly in Safari's Settings -> Extensions.
-
-## 🔍 Architecture & Protocol
-
-### System Architecture
+<details>
+<summary>Folders in detail</summary>
 
 ```text
-Safari Ext        Chromium Ext        Firefox Ext
-      │                  │                   │
-      └──────────────────┼───────────────────┘
-                         │
-                  BrowSync Daemon
-              ws://127.0.0.1:62333
-                         │
-                   BrowSync App
-              (macOS native, SwiftUI)
+BrowSync/                   # macOS app (Swift, SwiftUI)
+├── App/                    # Entry point, AppState
+├── Views/                  # Tabs for browsers, rules and sync
+├── Core/                   # DaemonServer, BrowserScanner
+├── Models/                 # Browser, RouterModels, SyncModels, WSMessage
+├── Services/               # SyncService, SettingsService and others
+└── Resources/              # Info.plist, app icon, marketing images
+
+ChromiumExtension/          # FirefoxExtension/ has the same structure
+├── manifest.json
+├── background/
+│   └── service-worker.js   # WebSocket client, bookmarks, cookies and tabs
+├── content/
+│   └── content-script.js   # localStorage and sessionStorage
+├── popup/
+└── _locales/
 ```
 
-### Directory Structure
+Your data is stored here:
 
 ```text
-BrowSync/
-├── BrowSync/                   # macOS App (Swift/SwiftUI)
-│   ├── App/                    # Entry point, AppState
-│   ├── Views/                  # Multi-tab UI (Browsers, Rules, Sync)
-│   ├── Core/                   # DaemonServer, BrowserScanner, BrowserLauncher
-│   ├── Models/                 # Data models (Browser, Rule, SyncModels, WSMessage)
-│   ├── Services/               # RulesEngine, SyncService, SettingsService
-│   └── Resources/              # Info.plist, Localizable.strings (en + zh-Hans)
-│
-├── SafariExtension/            # Safari Web Extension target
-│   ├── SafariWebExtensionHandler.swift
-│   └── Resources/
-│       ├── manifest.json
-│       ├── background.js       # WebSocket client, bookmark/cookie/tab sharing
-│       ├── content.js          # localStorage/sessionStorage proxy
-│       ├── popup.html
-│       └── popup.js
-│
-├── ChromiumExtension/          # Shared MV3 extension (Chromium-based)
-│   ├── manifest.json
-│   ├── background/
-│   │   └── service-worker.js   # Same logic as Safari background.js
-│   ├── content/
-│   │   └── content-script.js
-│   ├── popup/
-│   │   ├── popup.html
-│   │   └── popup.js
-│   └── _locales/
-│       ├── en/messages.json
-│       └── zh_CN/messages.json
-│
-├── FirefoxExtension/           # MV3 extension for Firefox
-│   ├── manifest.json           # Includes Firefox-specific CSP and settings
-│   └── (Same structure as ChromiumExtension)
-│
-├── project.yml                 # XcodeGen configuration
-├── BrowSync.entitlements       # App entitlements (Sandbox: NO)
-├── package.sh                  # Script to package the app
-├── release.sh                  # Script to automate releases
-├── test.sh                     # Script to run tests
-├── index.html                  # Landing page
-└── privacy.html                # Privacy policy
+~/Library/Application Support/BrowSync/
+├── sites/                  # Sync state per site
+├── bookmarks/              # Snapshots of synced bookmarks
+├── logs/                   # sync-YYYY-MM-DD.log
+└── settings.json           # All app settings
 ```
 
-### WebSocket Protocol
+</details>
 
-All browser extensions connect to the BrowSync daemon at `ws://127.0.0.1:62333`.
+<details>
+<summary>WebSocket protocol and bundle IDs</summary>
 
-- **Registration**: `{ "type": "register", "browser": "chrome", "instanceId": "chrome-main" }`
-- **Heartbeat (every 30s)**: `{ "type": "heartbeat" }`
-- **Sync**: 
+Registration:
+
+```json
+{ "type": "register", "browser": "chrome", "instanceId": "chrome-main" }
+```
+
+Heartbeat, every 30 seconds:
+
+```json
+{ "type": "heartbeat" }
+```
+
+Sync:
+
 ```json
 {
   "type": "sync",
   "browser": "safari",
   "site": "chatgpt.com",
   "category": "bookmarks",
-  "payload": { "kind": "bookmarks", "bookmarks": [...] },
+  "payload": { "kind": "bookmarks", "bookmarks": [] },
   "messageId": "uuid",
   "timestamp": 1234567890
 }
 ```
 
-## 📁 Data Directory & Identifiers
+| Part | ID |
+|---|---|
+| App | `com.ct106.browsync` |
+| Safari extension | `com.ct106.browsync.extension` |
+| App Group | `group.com.ct106.browsync` |
 
-BrowSync stores its data locally in your Application Support folder:
+</details>
 
-```text
-~/Library/Application Support/BrowSync/
-├── sites/          # Per-site sync state
-├── bookmarks/      # Synced bookmark snapshots
-├── logs/           # sync-YYYY-MM-DD.log
-└── settings.json   # All app settings
+## Build from source
+
+You need macOS 14 or later, Xcode 15 or later and Swift 5.10 or later.
+
+```bash
+git clone https://github.com/chentao1006/browsync.git
+cd browsync
+open BrowSync.xcodeproj
 ```
 
-**Bundle IDs:**
-- App: `com.ct106.browsync`
-- Safari Extension: `com.ct106.browsync.extension`
-- App Group: `group.com.ct106.browsync`
+In Xcode, select the **BrowSync** target, set your **Development Team** under **Signing & Capabilities** and press <kbd>⌘</kbd> <kbd>R</kbd>. The tests run with `./test.sh`.
 
-## 🎯 Feature Status (MVP)
+<div align="center"><sub>
 
-| Feature | Status |
-|---------|--------|
-| Browser detection & extension status | ✅ |
-| WebSocket Daemon | ✅ |
-| URL routing rules & Default browser handling | ✅ |
-| Bookmark real-time sync | ✅ |
-| localStorage & sessionStorage cross-browser sync | ✅ |
-| Cookie cross-browser sync | ✅ |
-| Real-time Tab Sharing (w/ deduplication & privacy filter) | ✅ |
-| Granular site sync control | ✅ |
-| Safari, Chromium & Firefox MV3 Extensions | ✅ |
-| Dark/Light/System theme & EN/zh-Hans localization | ✅ |
-| iCloud Sync for rules and settings | ✅ |
+[Releases](https://github.com/chentao1006/BrowSync/releases) | [MIT License](LICENSE)
 
-## ⚠️ Important Notes
-
-- **Default Browser**: To utilize the URL routing feature, BrowSync must be set as your default system browser in macOS Settings.
-
-## 🛡 License
-
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+</sub></div>
