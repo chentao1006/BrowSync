@@ -81,14 +81,14 @@ Any other Chromium-based browser can be added in the **Browsers** tab with **Add
 
 ## Privacy
 
-Syncing and routing happen on your Mac. The extensions talk to the app through a local WebSocket at `127.0.0.1:62333` and `[::1]:62333`, which does not listen on your network. Bookmarks, cookies, local storage and tabs stay on your machine.
+Syncing and routing happen on your Mac. The extensions talk to the app through a local WebSocket at `127.0.0.1:62333` and `[::1]:62333`, which does not listen on your network. Bookmarks, cookies, local storage and tabs stay on your machine, no external server is involved.
 
 On the first start the app asks whether it may send anonymous usage statistics. You can change that later in the **About** tab.
 
 <details>
 <summary>How browsers are approved</summary>
 
-The Safari extension ships with the app and connects automatically. Chrome and Firefox browsers need your approval on their first connection. It is saved per browser on this Mac, so restarts and reconnects do not ask again. Approving Chrome does not approve Edge or another Chromium browser, and no sync messages are accepted before approval.
+The Safari extension ships with the app and connects automatically. Chrome and Firefox browsers need your approval on their first connection. It is saved per browser on this Mac, so restarts and reconnects do not ask again. Approving Chrome does not approve Edge or another Chromium browser, and no sync messages are accepted before approval. While it is pending the extension is turned away, it reconnects by itself once you approve it.
 
 If you chose **Don't Allow** by accident, the browser list shows **Connection Denied** and a **Reauthorize** button. **General Settings, Extension Access** lists denied browsers too and offers **Reset Extension Access**, which revokes all Chrome and Firefox approvals and disconnects all extensions. Safari reconnects automatically.
 
@@ -117,7 +117,42 @@ flowchart LR
 | `SafariExtension/` | Safari Web Extension |
 | `ChromiumExtension/` | Shared MV3 extension for Chromium browsers |
 | `FirefoxExtension/` | MV3 extension with Firefox-specific settings |
-| `~/Library/Application Support/BrowSync/` | Your data: site state, bookmark snapshots, logs and `settings.json` |
+| `BrowSync.xcodeproj` | Xcode project |
+| `BrowSync.entitlements` | App entitlements |
+
+<details>
+<summary>Folders in detail</summary>
+
+```text
+BrowSync/                   # macOS app (Swift, SwiftUI)
+├── App/                    # Entry point, AppState
+├── Views/                  # Tabs for browsers, rules and sync
+├── Core/                   # DaemonServer, BrowserScanner
+├── Models/                 # Browser, RouterModels, SyncModels, WSMessage
+├── Services/               # SyncService, SettingsService and others
+└── Resources/              # Info.plist, app icon, marketing images
+
+ChromiumExtension/          # FirefoxExtension/ has the same structure
+├── manifest.json
+├── background/
+│   └── service-worker.js   # WebSocket client, bookmarks, cookies and tabs
+├── content/
+│   └── content-script.js   # localStorage and sessionStorage
+├── popup/
+└── _locales/
+```
+
+Your data is stored here:
+
+```text
+~/Library/Application Support/BrowSync/
+├── sites/                  # Sync state per site
+├── bookmarks/              # Snapshots of synced bookmarks
+├── logs/                   # sync-YYYY-MM-DD.log
+└── settings.json           # All app settings
+```
+
+</details>
 
 <details>
 <summary>WebSocket protocol and bundle IDs</summary>
@@ -158,7 +193,7 @@ Sync:
 
 ## Build from source
 
-You need macOS 14 or later and Xcode 15 or later.
+You need macOS 14 or later, Xcode 15 or later and Swift 5.10 or later.
 
 ```bash
 git clone https://github.com/chentao1006/browsync.git
