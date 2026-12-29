@@ -141,4 +141,100 @@
   <url><loc>https://browsync.ct106.com/blog/zh/one-mac-two-browsers/</loc></url>
   <url><loc>https://browsync.ct106.com/blog/en/bookmark-sync-with-a-safety-net/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://browsync.ct106.com/blog/zh/bookmark-sync-with-a-safety-net/</loc><lastmod>2026-12-28</lastmod></url>
+  <url>
+    <loc>https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/guides/zh/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://browsync.ct106.com/guides/de/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://browsync.ct106.com/guides/es/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://browsync.ct106.com/guides/fr/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://browsync.ct106.com/guides/it/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://browsync.ct106.com/guides/ja/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://browsync.ct106.com/guides/ko/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
+  </url>
+  <url>
+    <loc>https://browsync.ct106.com/guides/zh/sync-safari-firefox-bookmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/guides/zh/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://browsync.ct106.com/guides/de/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://browsync.ct106.com/guides/es/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://browsync.ct106.com/guides/fr/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://browsync.ct106.com/guides/it/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://browsync.ct106.com/guides/ja/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://browsync.ct106.com/guides/ko/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
+  </url>
+  <url>
+    <loc>https://browsync.ct106.com/guides/de/sync-safari-firefox-bookmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/guides/zh/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://browsync.ct106.com/guides/de/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://browsync.ct106.com/guides/es/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://browsync.ct106.com/guides/fr/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://browsync.ct106.com/guides/it/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://browsync.ct106.com/guides/ja/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://browsync.ct106.com/guides/ko/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
+  </url>
+  <url>
+    <loc>https://browsync.ct106.com/guides/es/sync-safari-firefox-bookmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/guides/zh/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://browsync.ct106.com/guides/de/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://browsync.ct106.com/guides/es/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://browsync.ct106.com/guides/fr/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://browsync.ct106.com/guides/it/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://browsync.ct106.com/guides/ja/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://browsync.ct106.com/guides/ko/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
+  </url>
+  <url>
+    <loc>https://browsync.ct106.com/guides/fr/sync-safari-firefox-bookmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/guides/zh/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://browsync.ct106.com/guides/de/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://browsync.ct106.com/guides/es/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://browsync.ct106.com/guides/fr/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://browsync.ct106.com/guides/it/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://browsync.ct106.com/guides/ja/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://browsync.ct106.com/guides/ko/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
+  </url>
+  <url>
+    <loc>https://browsync.ct106.com/guides/it/sync-safari-firefox-bookmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/guides/zh/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://browsync.ct106.com/guides/de/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://browsync.ct106.com/guides/es/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://browsync.ct106.com/guides/fr/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://browsync.ct106.com/guides/it/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://browsync.ct106.com/guides/ja/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://browsync.ct106.com/guides/ko/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
+  </url>
+  <url>
+    <loc>https://browsync.ct106.com/guides/ja/sync-safari-firefox-bookmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/guides/zh/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://browsync.ct106.com/guides/de/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://browsync.ct106.com/guides/es/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://browsync.ct106.com/guides/fr/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://browsync.ct106.com/guides/it/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://browsync.ct106.com/guides/ja/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://browsync.ct106.com/guides/ko/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
+  </url>
+  <url>
+    <loc>https://browsync.ct106.com/guides/ko/sync-safari-firefox-bookmarks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/guides/zh/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://browsync.ct106.com/guides/de/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://browsync.ct106.com/guides/es/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://browsync.ct106.com/guides/fr/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://browsync.ct106.com/guides/it/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://browsync.ct106.com/guides/ja/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://browsync.ct106.com/guides/ko/sync-safari-firefox-bookmarks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
+  </url>
 </urlset>

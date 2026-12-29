@@ -4,7 +4,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ブックマーク、ログイン状態、サイトデータの同期、タブ共有、ブラウザ間のリンク振り分け。">
+  <meta name="description" content="同じMacでブラウザ標準のブックマークを同期。2ブラウザの手動同期は無料、Proは自動同期。ログイン状態の同期、タブ共有、ルールによるリンク振り分けにも対応。">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://browsync.ct106.com/ja/">
   <link rel="alternate" hreflang="zh-CN" href="https://browsync.ct106.com/">
@@ -26,13 +26,13 @@
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:locale:alternate" content="it_IT">
   <meta property="og:locale:alternate" content="ko_KR">
-  <meta property="og:title" content="Mac のブラウザ間データ同期とリンク振り分け - BrowSync">
-  <meta property="og:description" content="ブックマーク、ログイン状態、サイトデータの同期、タブ共有、ブラウザ間のリンク振り分け。">
+  <meta property="og:title" content="MacでSafari・Chrome・Firefoxのブックマーク同期とリンク振り分け - BrowSync">
+  <meta property="og:description" content="同じMacでブラウザ標準のブックマークを同期。2ブラウザの手動同期は無料、Proは自動同期。ログイン状態の同期、タブ共有、ルールによるリンク振り分けにも対応。">
   <meta property="og:url" content="https://browsync.ct106.com/ja/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mac のブラウザ間データ同期とリンク振り分け - BrowSync">
-  <meta name="twitter:description" content="ブックマーク、ログイン状態、サイトデータの同期、タブ共有、ブラウザ間のリンク振り分け。">
-  <title>Mac のブラウザ間データ同期とリンク振り分け - BrowSync</title>
+  <meta name="twitter:title" content="MacでSafari・Chrome・Firefoxのブックマーク同期とリンク振り分け - BrowSync">
+  <meta name="twitter:description" content="同じMacでブラウザ標準のブックマークを同期。2ブラウザの手動同期は無料、Proは自動同期。ログイン状態の同期、タブ共有、ルールによるリンク振り分けにも対応。">
+  <title>MacでSafari・Chrome・Firefoxのブックマーク同期とリンク振り分け - BrowSync</title>
   <base href="/">
   <script type="application/ld+json">
 {
@@ -40,12 +40,12 @@
   "@type": "SoftwareApplication",
   "name": "BrowSync",
   "alternateName": [
-    "Mac のブラウザ間データ同期とリンク振り分け"
+    "MacでSafari・Chrome・Firefoxのブックマーク同期とリンク振り分け"
   ],
   "inLanguage": "ja",
   "applicationCategory": "BrowserApplication",
   "operatingSystem": "macOS",
-  "description": "ブックマーク、ログイン状態、サイトデータの同期、タブ共有、ブラウザ間のリンク振り分け。",
+  "description": "同じMacでブラウザ標準のブックマークを同期。2ブラウザの手動同期は無料、Proは自動同期。ログイン状態の同期、タブ共有、ルールによるリンク振り分けにも対応。",
   "featureList": "🔗 デフォルトブラウザとリンクの振り分け; 🔖 ブラウザ間のブックマーク同期; 🔄 ログイン状態と Cookie の同期; 🔒 Mac 内で処理してプライバシーを保護; ☁️ iCloud で複数の Mac を同期; 📑 ブラウザ間でタブを共有",
   "url": "https://browsync.ct106.com/ja/",
   "downloadUrl": "https://apps.apple.com/app/id6784604835?mt=12",
@@ -1135,8 +1135,8 @@
     <section class="hero">
       <div class="hero-content">
         <div class="eyebrow" data-i18n="hero.eyebrow">macOS ネイティブアプリ</div>
-        <h1 data-i18n="hero.title">Mac のブラウザ間データ同期とリンク振り分け</h1>
-        <p data-i18n="hero.lead">ブックマーク、ログイン状態、サイトデータの同期、タブ共有、ブラウザ間のリンク振り分け。</p>
+        <h1 data-i18n="hero.title">MacでSafari・Chrome・Firefoxのブックマーク同期とリンク振り分け</h1>
+        <p data-i18n="hero.lead">同じMacでブラウザ標準のブックマークを同期。2ブラウザの手動同期は無料、Proは自動同期。ログイン状態の同期、タブ共有、ルールによるリンク振り分けにも対応。</p>
         <div class="cta-container">
           <div class="cta-group">
             <div class="main-downloads" style="display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap;">
@@ -1200,9 +1200,9 @@
     <section class="workflow-section" aria-labelledby="workflow-title">
       <h2 id="workflow-title" data-i18n="workflow.title">用途に合わせて始める</h2>
       <div class="workflow-grid">
-        <a href="/guides/ja/sync-safari-chrome-bookmarks/"><span data-i18n="workflow.bookmarks">ブックマーク同期を設定する</span><span aria-hidden="true">→</span></a>
+        <a href="/guides/ja/sync-safari-chrome-bookmarks/"><span data-i18n="workflow.bookmarks">SafariとChromeのブックマークを同期</span><span aria-hidden="true">→</span></a>
+        <a href="/guides/ja/sync-safari-firefox-bookmarks/"><span data-i18n="workflow.firefox">SafariとFirefoxのブックマークを同期</span><span aria-hidden="true">→</span></a>
         <a href="/guides/ja/open-work-links-in-chrome/"><span data-i18n="workflow.routing">仕事用リンクを Chrome で開く</span><span aria-hidden="true">→</span></a>
-        <a href="/guides/ja/bookmark-sync-vs-import/"><span data-i18n="workflow.compare">同期とインポートの違い</span><span aria-hidden="true">→</span></a>
       </div>
     </section>
 

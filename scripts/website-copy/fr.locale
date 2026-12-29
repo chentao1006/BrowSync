@@ -1,5 +1,5 @@
 Fonctionnalités|Navigateurs|Comparatif|Télécharger|Guides|Langue|Précédent|Suivant|Fermer|Capture d’écran
-App native pour macOS|Synchronisation des données et routage des liens entre navigateurs sur Mac|Synchronisez favoris, sessions et données de sites, partagez vos onglets et redirigez les liens entre navigateurs.
+App native pour macOS|Synchronisation des favoris et routage des liens sur Mac : Safari, Chrome, Firefox|Retrouvez vos favoris natifs sur le même Mac. Synchronisation manuelle gratuite entre deux navigateurs, automatique avec Pro. Synchronisez les sessions, partagez les onglets et dirigez les liens par règle.
 🔗 Navigateur par défaut et ouverture des liens|Définissez BrowSync comme navigateur par défaut pour ouvrir les sites et les URL dans Safari, Chrome, Edge, Firefox ou un autre navigateur selon vos règles.
 🔖 Synchronisation des favoris entre navigateurs|Choisissez un dossier de favoris propre à chaque navigateur. Synchronisez gratuitement deux navigateurs manuellement ; Pro offre la synchronisation automatique en temps réel.
 🔄 Synchronisation des sessions et des cookies|Synchronisez les cookies, données et caches des sites activés. Le résultat dépend de la gestion des sessions par chaque site.
@@ -17,4 +17,4 @@ iCloud entre appareils|Réglages, règles et onglets sur plusieurs Mac|Pas de sy
 Gratuit|Pour découvrir l’app ou l’utiliser ponctuellement|Synchronisez manuellement les favoris et l’état du navigateur dans les limites de l’offre gratuite.
 Recommandé|Pro|Pour utiliser plusieurs navigateurs et appareils au quotidien|Configuration sans limites, synchronisation automatique en temps réel et iCloud sur plusieurs Mac.
 Installer BrowSync|© 2026 BrowSync. Synchronisation respectueuse de la vie privée.|Voir sur GitHub|Documentation|Confidentialité|Télécharger BrowSync sur le Mac App Store
-Commencez par votre besoin|Configurer la synchronisation des favoris|Ouvrir les liens professionnels dans Chrome|Synchroniser ou importer les favoris
+Commencez par votre besoin|Synchroniser les favoris Safari et Chrome|Ouvrir les liens professionnels dans Chrome|Synchroniser les favoris Safari et Firefox

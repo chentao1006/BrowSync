@@ -23,7 +23,7 @@ GROUPS = [
     'plans.free.kicker plans.free.title plans.free.summary',
     'plans.pro.badge plans.pro.kicker plans.pro.title plans.pro.summary',
     'install.title footer.copy footer.github footer.readme footer.privacy appStore.alt',
-    'workflow.title workflow.bookmarks workflow.routing workflow.compare',
+    'workflow.title workflow.bookmarks workflow.routing workflow.firefox',
 ]
 GROUPS = [g.split() for g in GROUPS]
 CSS = '''
