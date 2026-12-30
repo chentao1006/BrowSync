@@ -7,6 +7,7 @@ network accesses or publication. The public screenshots were already in the repo
 from pathlib import Path
 from html import escape, unescape
 import json, re, runpy, xml.etree.ElementTree as ET
+from share_metadata import normalize
 
 ROOT=Path(__file__).resolve().parents[1]
 HOST='https://browsync.ct106.com'
@@ -77,9 +78,9 @@ def guide(lang):
  for attr,value in [('name="description"',desc),('property="og:title"',title),('property="og:description"',desc)]:
   template=first_replace(template,r'<meta\s+'+attr+r'\s+content="[^"]*"\s*/?>', f'<meta {attr} content="{escape(value,quote=True)}">')
  # The localized Chrome guide already has reciprocal hreflang; add the
- # x-default to the new cluster and an actual screenshot for sharing.
+ # x-default to the new cluster; share metadata uses the official app icon.
  template=re.sub(r'<link rel="alternate" hreflang="x-default"[^>]*>','',template)
- template=template.replace('</head>',f'<link rel="alternate" hreflang="x-default" href="{HOST}{firefox("en")}">\n<meta property="og:image" content="{HOST}/screenshots/en/as1.jpg">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="{escape(title,quote=True)}">\n<meta name="twitter:description" content="{escape(desc,quote=True)}">\n<meta name="twitter:image" content="{HOST}/screenshots/en/as1.jpg">\n</head>',1)
+ template=template.replace('</head>',f'<link rel="alternate" hreflang="x-default" href="{HOST}{firefox("en")}">\n</head>')
  fig=f'<figure class="guide-figure"><div class="screen"><img src="/screenshots/en/as1.jpg" width="2880" height="1800" alt="{escape(g["caption"],quote=True)}" loading="lazy" decoding="async"></div><figcaption>{escape(g["caption"])}</figcaption></figure>'
  sections=''.join(f'<section class="source-checked"><h2>{escape(h)}</h2><p>{inline(p,lang)}</p></section>' for h,p in g['steps'])
  related='<nav class="related"><h2>'+escape(g['guides'])+'</h2><ul>'+''.join('<li>'+anchor(route,heading(route))+'</li>' for route in (chrome(lang),compare(lang),index(lang)))+'</ul></nav>'
@@ -125,4 +126,7 @@ if __name__=='__main__':
  for lang in LANG: guide(lang);update_chrome(lang);update_comparison(lang);update_index(lang)
  sitemap()
  BADGES['normalize_all']()
+ for lang in LANG:
+  for route in (firefox(lang),chrome(lang),compare(lang),index(lang)):
+   p=file(route); p.write_text(normalize(p.read_text(), p.relative_to(ROOT)))
  print('8 new localized Safari/Firefox guides, improved 8 existing Safari/Chrome guides, comparison guides and guide indexes.')

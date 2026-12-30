@@ -69,7 +69,9 @@ for route in pages:
   assert '/screenshots/en/as1.jpg' in s and G[l]['caption'] in unescape(s)
   assert 'https://floccus.org/faq/' in s and 'https://support.mozilla.org/en-US/kb/importing-safari-data-firefox' in s
   assert '{{' not in s
-  assert a.meta['og:image']==HOST+'/screenshots/en/as1.jpg'
+  assert a.meta['og:image']==HOST+'/assets/browsync-share-icon.jpg'
+  assert a.meta['twitter:card']=='summary'
+  assert a.meta['og:image:width']=='512' and a.meta['og:image:height']=='512'
   assert a.meta['description']==G[l]['description']
  else:
   l=next((x for x in LANG if chrome(x)==route),None)

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
+from share_metadata import normalize
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = 'https://browsync.ct106.com'
@@ -165,6 +166,7 @@ def main():
             page = shared(translate(sources['en'], lang, copy), lang, copy)
         out = ROOT / (URLS[lang].lstrip('/')+'index.html')
         out.parent.mkdir(exist_ok=True)
+        page = normalize(page, out.relative_to(ROOT))
         out.write_text(page)
         if lang == 'zh':
             # The fixed Chinese URL bypasses browser negotiation; root stays canonical.
