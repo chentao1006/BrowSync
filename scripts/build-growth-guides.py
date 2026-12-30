@@ -11,6 +11,8 @@ import json, re, runpy, xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 HOST='https://browsync.ct106.com'
 G=runpy.run_path(str(ROOT/'scripts/website-copy/growth-guides.py'))['GROWTH']
+BADGES=runpy.run_path(str(ROOT/'scripts/website-copy/store-badges.py'))
+
 LANG={'en':'en','zh':'zh-Hans','de':'de','es':'es','fr':'fr','it':'it','ja':'ja','ko':'ko'}
 KEYS={'bookmark':'Bookmark Sync Title','participating':'Participating Browsers','grant':'Grant Access',
  'browsers':'Browsers','reauthorize':'Reauthorize','strategy':'Sync Strategy','folders':'Manage Folders',
@@ -63,7 +65,7 @@ def inline(text,lang):
 
 def actions(lang,extension):
  g=G[lang]
- return '<div class="actions">'+anchor(MAC,g['mac_button'],'btn-primary')+' '+anchor(FIREFOX,g['addon'],'btn-secondary')+'</div>' if extension=='firefox' else '<div class="actions">'+anchor(MAC,g['mac_button'],'btn-primary')+' '+anchor(CHROME,g['chrome_button'],'btn-secondary')+'</div>'
+ return '<div class="actions">'+BADGES['badge'](MAC,g['mac_button'],lang)+' '+BADGES['badge'](FIREFOX if extension=='firefox' else CHROME,g['addon'] if extension=='firefox' else g['chrome_button'],lang)+'</div>'
 
 def guide(lang):
  g=G[lang]; template=file(chrome(lang)).read_text()
@@ -122,4 +124,5 @@ def sitemap():
 if __name__=='__main__':
  for lang in LANG: guide(lang);update_chrome(lang);update_comparison(lang);update_index(lang)
  sitemap()
+ BADGES['normalize_all']()
  print('8 new localized Safari/Firefox guides, improved 8 existing Safari/Chrome guides, comparison guides and guide indexes.')

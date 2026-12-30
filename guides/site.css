@@ -1,3 +1,4 @@
+@import url("/assets/store-badges.css");
 /* Shared design tokens and header treatments from the BrowSync homepage. */
 
     :root {
@@ -213,8 +214,8 @@ main.guide {width:min(100% - 3rem,52rem);margin:0 auto;padding:3.6rem 0 4.5rem}
 .guide article strong {color:var(--text)}
 .guide ol {padding-left:1.55rem}
 .guide ol li {padding-left:.25rem;margin-bottom:.8rem}
-.guide .actions {margin:1rem 0 2.2rem;display:flex;flex-wrap:wrap;gap:.65rem}
-.guide .actions a {padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.guide .actions {margin:1rem 0 2.2rem;display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.guide .actions a:not(.store-badge):not(.extension-badge) {padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .guide figure {margin:1.5rem 0 2rem}
 .guide .screen {background:var(--card-bg);border:1px solid var(--border);border-radius:16px;overflow:hidden}
 .guide .screen img {display:block;width:100%;height:auto}
