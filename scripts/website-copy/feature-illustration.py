@@ -34,12 +34,11 @@ DOC='<svg viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.
 def illustrate(locale):
     notes,workspace,signed,route,shared,bookmarks,state,planning,review,release=map(escape,COPY[locale])
     aria=f'{LABELS[locale][0]} {shared}; {bookmarks}; {state}; {route}.'
-    def chrome_window(name,icon,kind,full=True):
+    def chrome_window(name,icon,kind):
         bookmarks_bar=''.join(f'<span>{BOOKMARK}{title}</span>' for title in ('Apple','GitHub','MDN'))
         if kind=='chrome':bookmarks_bar+=f'<span class="demo-bookmark-hint">{bookmarks}</span>'
         rows=''.join(f'<div class="demo-doc">{DOC}<span>{title}</span></div>' for title in (planning,review,release))
         titlebar=f'<div class="demo-titlebar"><span class="demo-traffic" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo-browser-brand"><img src="/assets/browser-icons/{icon}" alt="" width="18" height="18">{name}</span><span class="demo-tab">{DOC}<span>{notes}</span>{CHAIN}</span></div>'
-        if not full:return f'<div class="demo-browser demo-{kind}">{titlebar}</div>'
         return f'''<div class="demo-browser demo-{kind}">
                   {titlebar}
                   <div class="demo-toolbar"><span class="demo-nav-icons" aria-hidden="true">‹ ›</span><span class="demo-address">{LOCK}<span>work.example.com</span></span><span class="demo-more" aria-hidden="true">•••</span></div>
@@ -51,7 +50,7 @@ def illustrate(locale):
                 </div>'''
     return f'''<figure class="sync-illustration browser-scene" role="img" aria-label="{escape(aria,quote=True)}">
           <div class="browser-scene-stack">
-            {chrome_window('Firefox','firefox.png','firefox',False)}
+            {chrome_window('Firefox','firefox.png','firefox')}
             {chrome_window('Safari','safari.svg','safari')}
             <span class="demo-shared-label">{CHAIN}{shared}</span>
             {chrome_window('Chrome','chrome.svg','chrome')}
