@@ -90,7 +90,8 @@ header {position:sticky;top:0;}
 .macbook-frame .carousel-slides {aspect-ratio:16/10;border-radius:1.2%;background:radial-gradient(ellipse at 20% 15%,#e9f3ff 0%,transparent 60%),radial-gradient(ellipse at 90% 85%,#c4d0ed 0%,transparent 57%),linear-gradient(135deg,#c4dced,#eaf0f8 54%,#bccbe8);}
 .macbook-frame .carousel-slide {min-width:0;overflow:hidden;background:transparent;}
 .macbook-frame .carousel-slide a {width:100%;height:100%;overflow:hidden;}
-/* The close-up includes a fixed 1500x1304 native window centered inside a
-   1800x1540 canvas. Clip the backdrop so the device wallpaper stays stationary. */
-.macbook-frame .carousel-slide img {width:auto;max-width:none;height:111%;flex:none;object-fit:contain;clip-path:inset(7.66% 8.33% round 1.5%);filter:none;}
+/* Native transparent previews sit against the stationary device wallpaper. */
+.macbook-frame .carousel-slides {overflow:hidden;touch-action:pan-y;}
+.macbook-frame .carousel-slide img {width:auto;max-width:none;height:94%;flex:none;object-fit:contain;clip-path:none;filter:none;}
+.macbook-frame .carousel-slide img:not([src]) {visibility:hidden;}
 @media(max-width:600px){.macbook-frame{width:92%;}.promo-img{padding-bottom:42px;}}

@@ -40,39 +40,54 @@ ROUTER_CAPTION={
 def shot_path(locale,file):
  return f'/screenshots/{locale}/{file}?v={VERSION}'
 
+PREVIEW_VERSION='20261231-webp-v1'
+HOME_WIDTHS=(480,840,1200)
+GUIDE_WIDTHS=(640,1280,1600)
+
+def preview_path(locale,stem,width):
+ return f'/screenshots/{locale}/{stem}-{width}.webp?v={PREVIEW_VERSION}'
+
+def preview_srcset(locale,stem,widths):
+ return ', '.join(f'{preview_path(locale,stem,width)} {width}w' for width in widths)
+
 def localize_home(page,locale):
- # One fixed HTML/CSS device shell; all slides use the same native close-up canvas.
- pattern=re.compile(r'(<div class="carousel-slide"><a href=")[^"]*?/((?:00000[1-8])\.jpg)(?:\?[^"]*)?("><img src=")[^"]+(" alt=")[^"]*(" width=")\d+(" height=")\d+(")')
+ # One fixed HTML/CSS device shell. The first preview is discoverable by the
+ # browser; the other seven have no src/srcset until user navigation.
+ pattern=re.compile(r'(<div class="carousel-slide"><a href=")[^"]*?/((?:00000[1-8])\.jpg)(?:\?[^"]*)?(">)<img\b[^>]*>(</a></div>)')
+ seen=0
  def replace(m):
+  nonlocal seen
   i=int(m[2][5])
-  img=m[2]
-  w,h=(1800,1540)
+  stem=m[2][:-4]
+  prefix='' if seen==0 else 'data-'
+  priority=' fetchpriority="high"' if seen==0 else ''
   title=escape(f'BrowSync · {LABELS[locale][i-1]}',quote=True)
-  return f'{m[1]}{shot_path(locale,m[2])}{m[3]}{shot_path(locale,img)}{m[4]}{title}{m[5]}{w}{m[6]}{h}{m[7]}'
+  seen+=1
+  img=f'<img {prefix}src="{preview_path(locale,stem,840)}" {prefix}srcset="{preview_srcset(locale,stem,HOME_WIDTHS)}" sizes="(max-width: 600px) 55vw, 340px" alt="{title}" width="1500" height="1304" decoding="async"{priority}>'
+  return f'{m[1]}{shot_path(locale,m[2])}{m[3]}{img}{m[4]}'
  page,n=pattern.subn(replace,page)
  assert n==8,(locale,n)
  if 'class="macbook-frame"' not in page:
   page=page.replace('<div class="carousel-slides" id="carousel">','<div class="macbook-frame">\n          <div class="carousel-slides" id="carousel">',1)
   page=re.sub(r'(\n          </div>)(\s*<div class="carousel-dots")',r'\1\n          </div>\2',page,count=1)
- page=page.replace('website-layout.css?v=20261231-native-v139','website-layout.css?v=20261231-fixed-macbook')
+ page=re.sub(r'website-layout\.css\?v=[^"]+','website-layout.css?v=20261231-webp-v1',page)
  page=page.replace('lightboxImg.src = img.src;', 'lightboxImg.src = link.href;')
+ controls=(ROOT/'scripts/website-copy/carousel-on-demand.js').read_text().rstrip()
+ page,n=re.subn(r'    (?:// On-demand screenshots\.|function goToSlide\().*?(?=    // Lightbox Logic)',lambda _: '    '+controls+'\n\n',page,count=1,flags=re.S)
+ assert n==1,locale
  return page
 
 def localize_guides(page,locale):
  def replace(m):
   figure=m[0]
   figure=re.sub(r'<a class="guide-screenshot-link"[^>]*>(.*?)</a>',r'\1',figure,flags=re.S)
-  kind='router' if re.search(r'(?:000001|laptop-router)\.jpg',figure) else 'browsers'
+  kind='router' if re.search(r'(?:000001\.jpg|laptop-router[-.])',figure) else 'browsers'
   caption=ROUTER_CAPTION[locale] if kind=='router' else BROWSER_CAPTION[locale]
-  file=f'laptop-{kind}.jpg'
-  figure=re.sub(r'(<img src=")[^"]*?/screenshots/[^"]+(")', lambda x:x[1]+shot_path(locale,file)+x[2],figure,count=1)
-  # Existing absolute paths begin with "/screenshots", so handle them directly.
-  figure=re.sub(r'(<img src=")/screenshots/[^"]+(")', lambda x:x[1]+shot_path(locale,file)+x[2],figure,count=1)
-  figure=re.sub(r' width="\d+" height="\d+"',' width="2600" height="1800"',figure,count=1)
-  figure=re.sub(r' alt="[^"]*"',f' alt="{escape(caption,quote=True)}"',figure,count=1)
-  figure=re.sub(r'<figcaption>.*?</figcaption>',f'<figcaption>{escape(caption)}</figcaption>',figure,count=1,flags=re.S)
+  stem=f'laptop-{kind}'
   closeup=shot_path(locale,'000001.jpg' if kind=='router' else '000006.jpg')
-  figure=re.sub(r'(<img\b[^>]*src="/screenshots/[^"]+"[^>]*>)',lambda x:f'<a class="guide-screenshot-link" href="{closeup}" target="_blank" rel="noopener">{x[1]}</a>',figure,count=1)
+  img=f'<img src="{preview_path(locale,stem,1280)}" srcset="{preview_srcset(locale,stem,GUIDE_WIDTHS)}" sizes="(max-width: 800px) calc(100vw - 48px), 736px" width="2600" height="1800" alt="{escape(caption,quote=True)}" loading="lazy" decoding="async">'
+  figure=re.sub(r'<img\b[^>]*src="/screenshots/[^"]+"[^>]*>',lambda _:f'<a class="guide-screenshot-link" href="{closeup}" target="_blank" rel="noopener">{img}</a>',figure,count=1)
+  figure=re.sub(r'<figcaption>.*?</figcaption>',f'<figcaption>{escape(caption)}</figcaption>',figure,count=1,flags=re.S)
   return figure
  return re.sub(r'<figure\b[^>]*>[^<]*<div[^>]*>\s*(?:<a class="guide-screenshot-link"[^>]*>)?<img\b[^>]*src="/screenshots/[^"]+"[^>]*>.*?</figure>',replace,page,flags=re.S)
 

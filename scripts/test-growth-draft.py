@@ -68,7 +68,7 @@ for route in pages:
   assert G[l]['title'] in unescape(s) and G[l]['intro'] in unescape(s)
   assert len(re.findall('<section class="source-checked">',s))==6
   assert ('https://addons.mozilla.org/'+('zh-CN' if l=='zh' else 'en-US')+'/firefox/addon/brow-sync/') in s
-  assert f'/screenshots/{l}/laptop-browsers.jpg' in s and SHOTS['BROWSER_CAPTION'][l] in unescape(s)
+  assert f'/screenshots/{l}/laptop-browsers-1280.webp' in s and SHOTS['BROWSER_CAPTION'][l] in unescape(s)
   assert 'https://floccus.org/faq/' in s and 'https://support.mozilla.org/en-US/kb/importing-safari-data-firefox' in s
   assert '{{' not in s
   assert a.meta['og:image']==HOST+'/assets/browsync-share-icon.jpg'
