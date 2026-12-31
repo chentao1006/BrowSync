@@ -31,29 +31,70 @@ CHAIN='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="
 LOCK='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="6" width="8" height="6" rx="1.5"/><path d="M5 6V4a2 2 0 0 1 4 0v2"/></svg>'
 DOC='<svg viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2" y="1" width="10" height="14" rx="2"/><path d="M4.5 5h5M4.5 8h5M4.5 11h3"/></svg>'
 
+def toolbar_icon(path,box='0 0 16 16'):
+    return f'<svg viewBox="{box}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{path}</svg>'
+
+TRAFFIC='<span class="demo-traffic" aria-hidden="true"><i></i><i></i><i></i></span>'
+BACK=toolbar_icon('<path d="m9.5 4-4 4 4 4"/>')
+FORWARD=toolbar_icon('<path d="m6.5 4 4 4-4 4"/>')
+RELOAD=toolbar_icon('<path d="M12.5 6.5A4.8 4.8 0 1 0 12 11M12.5 3.5v3.6H9"/>')
+SIDEBAR=toolbar_icon('<rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 3v10M3.6 5h1M3.6 7h1"/>')
+SHARE=toolbar_icon('<path d="M5 6H3.5v7h9V6H11M8 10V2M5.5 4.5 8 2l2.5 2.5"/>')
+PLUS=toolbar_icon('<path d="M8 3v10M3 8h10"/>')
+TABS=toolbar_icon('<rect x="3" y="5" width="9" height="9" rx="2"/><path d="M6 5V2h7a1 1 0 0 1 1 1v7h-2"/>')
+MORE=toolbar_icon('<circle cx="8" cy="3.8" r=".7" fill="currentColor"/><circle cx="8" cy="8" r=".7" fill="currentColor"/><circle cx="8" cy="12.2" r=".7" fill="currentColor"/>')
+MENU=toolbar_icon('<path d="M3 4h10M3 8h10M3 12h10"/>')
+SHIELD=toolbar_icon('<path d="M8 2 13 4v4c0 3-2.5 5.5-5 6-2.5-.5-5-3-5-6V4l5-2Z"/>')
+SLIDERS=toolbar_icon('<path d="M2 5h12M2 11h12"/><circle cx="6" cy="5" r="2" fill="var(--demo-field)"/><circle cx="10" cy="11" r="2" fill="var(--demo-field)"/>')
+STAR=toolbar_icon('<path d="m8 2 1.8 3.9 4.2.5-3.1 3 .9 4.2L8 11.5l-3.8 2.1.9-4.2-3.1-3 4.2-.5L8 2Z"/>')
+EXT=toolbar_icon('<path d="M3 3h4a2 2 0 0 1 4 0h2v4a2 2 0 0 0 0 4v2H3V9a2 2 0 0 0 0-4V3Z"/>')
+
 def illustrate(locale):
     notes,workspace,signed,route,shared,bookmarks,state,planning,review,release=map(escape,COPY[locale])
     aria=f'{LABELS[locale][0]} {shared}; {bookmarks}; {state}; {route}.'
-    def chrome_window(name,icon,kind):
+    def browser_window(name,icon,kind):
         bookmarks_bar=''.join(f'<span>{BOOKMARK}{title}</span>' for title in ('Apple','GitHub','MDN'))
         if kind=='chrome':bookmarks_bar+=f'<span class="demo-bookmark-hint">{bookmarks}</span>'
+        bar=f'<div class="demo-bookmarks" title="{bookmarks}">{bookmarks_bar}</div>'
         rows=''.join(f'<div class="demo-doc">{DOC}<span>{title}</span></div>' for title in (planning,review,release))
-        titlebar=f'<div class="demo-titlebar"><span class="demo-traffic" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo-browser-brand"><img src="/assets/browser-icons/{icon}" alt="" width="18" height="18">{name}</span><span class="demo-tab">{DOC}<span>{notes}</span>{CHAIN}</span></div>'
+        if kind=='safari':
+            # Safari's separate tab layout: traffic lights, sidebar/navigation,
+            # Smart Search field and window actions in ONE native toolbar.
+            # Favorites bar precedes the independent rounded tab strip.
+            toolbar=f'''<div class="demo-safari-toolbar">
+                        {TRAFFIC}<span class="demo-native-controls">{SIDEBAR}{BACK}{FORWARD}</span>
+                        <span class="demo-address safari-address"><span>{LOCK}work.example.com</span>{RELOAD}</span>
+                        <span class="demo-native-controls safari-actions">{SHARE}{PLUS}{TABS}</span></div>'''
+            tabs=f'''<div class="demo-safari-tabs"><span class="demo-safari-tab active">{DOC}<span>{notes}</span></span><span class="demo-safari-tab">{DOC}<span>{workspace}</span></span></div>'''
+            native=toolbar+bar+tabs
+        else:
+            # Chrome and Firefox have independent tab/title bars above their
+            # navigation toolbars. Their address fields and menus differ.
+            tab=f'<span class="demo-tab">{DOC}<span>{notes}</span><i aria-hidden="true">×</i></span>'
+            secondary=f'<span class="demo-secondary-tab">{DOC}<span>{workspace}</span><i aria-hidden="true">×</i></span>'
+            titlebar=f'<div class="demo-titlebar">{TRAFFIC}{tab}{secondary}<span class="demo-native-controls">{PLUS}</span></div>'
+            if kind=='chrome':
+                address=f'<span class="demo-address chrome-address">{SLIDERS}<span>work.example.com</span>{STAR}</span>'
+                actions=f'<span class="demo-native-controls">{EXT}{MORE}</span>'
+            else:
+                address=f'<span class="demo-address firefox-address">{SHIELD}{LOCK}<span>work.example.com</span>{STAR}</span>'
+                actions=f'<span class="demo-native-controls">{EXT}{MENU}</span>'
+            toolbar=f'<div class="demo-toolbar"><span class="demo-native-controls">{BACK}{FORWARD}{RELOAD}</span>{address}{actions}</div>'
+            native=titlebar+toolbar+bar
         return f'''<div class="demo-browser demo-{kind}">
-                  {titlebar}
-                  <div class="demo-toolbar"><span class="demo-nav-icons" aria-hidden="true">‹ ›</span><span class="demo-address">{LOCK}<span>work.example.com</span></span><span class="demo-more" aria-hidden="true">•••</span></div>
-                  <div class="demo-bookmarks" title="{bookmarks}">{bookmarks_bar}</div>
+                  <img class="demo-browser-emblem" src="/assets/browser-icons/{icon}" alt="{name}" title="{name}" width="34" height="34">
+                  <div class="demo-browser-frame">{native}
                   <div class="demo-site">
                     <div class="demo-site-head"><span class="demo-site-brand"><span class="demo-site-logo">W</span><span>{workspace}</span></span><span class="demo-profile" title="{state}"><span class="demo-avatar">A</span><span><b>Alex</b><small>{signed}</small></span></span></div>
                     <div class="demo-site-body"><strong>{notes}</strong><div class="demo-docs">{rows}</div></div>
-                  </div>
+                  </div></div>
                 </div>'''
     return f'''<figure class="sync-illustration browser-scene" role="img" aria-label="{escape(aria,quote=True)}">
           <div class="browser-scene-stack">
-            {chrome_window('Firefox','firefox.png','firefox')}
-            {chrome_window('Safari','safari.svg','safari')}
+            {browser_window('Firefox','firefox.png','firefox')}
+            {browser_window('Safari','safari.svg','safari')}
             <span class="demo-shared-label">{CHAIN}{shared}</span>
-            {chrome_window('Chrome','chrome.svg','chrome')}
+            {browser_window('Chrome','chrome.svg','chrome')}
           </div>
           <div class="demo-route"><img src="/assets/browsync-icon-96.png" width="32" height="32" alt=""><span class="demo-route-label">{route}</span><code>work.example.com</code><span class="demo-route-arrow" aria-hidden="true">→</span><span class="demo-route-browser"><img src="/assets/browser-icons/chrome.svg" width="20" height="20" alt="">Chrome</span></div>
         </figure>'''
