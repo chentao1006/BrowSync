@@ -81,7 +81,8 @@ def localize_badges(page, lang):
         body = re.sub(r'\s*<span class="store-local-label"[^>]*>.*?</span>', '', body, flags=re.S)
         body = re.sub(r'(<img\b[^>]*?\balt=")[^"]*(")', lambda x:x[1]+label+x[2], body, count=1)
         return f'<a{attrs}>{body}</a>'
-    return ANCHOR.sub(replace,page)
+    page=ANCHOR.sub(replace,page)
+    return re.sub(r"guides/site\.css\?v=[^\"\s]+", "guides/site.css?v=20261231-white-chrome",page)
 
 def normalize_page(path):
     lang = path.relative_to(ROOT).parts[1 if path.relative_to(ROOT).parts[0] in ('guides', 'blog') else 0]

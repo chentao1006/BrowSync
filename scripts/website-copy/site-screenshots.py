@@ -72,7 +72,7 @@ def localize_home(page,locale):
  if 'class="macbook-frame"' not in page:
   page=page.replace('<div class="carousel-slides" id="carousel">','<div class="macbook-frame">\n          <div class="carousel-slides" id="carousel">',1)
   page=re.sub(r'(\n          </div>)(\s*<div class="carousel-dots")',r'\1\n          </div>\2',page,count=1)
- page=re.sub(r'website-layout\.css\?v=[^"]+','website-layout.css?v=20261231-native-chrome',page)
+ page=re.sub(r'website-layout\.css\?v=[^"]+','website-layout.css?v=20261231-white-chrome',page)
  page=page.replace('lightboxImg.src = img.src;', 'lightboxImg.src = link.href;')
  controls=(ROOT/'scripts/website-copy/carousel-on-demand.js').read_text().rstrip()
  page,n=re.subn(r'    (?:// On-demand screenshots\.|function goToSlide\().*?(?=    // Lightbox Logic)',lambda _: '    '+controls+'\n\n',page,count=1,flags=re.S)
