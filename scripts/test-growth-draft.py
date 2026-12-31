@@ -65,7 +65,7 @@ for route in pages:
   assert {x.get('hreflang'):x.get('href') for x in a.links if x.get('rel')=='alternate'}==expected,route
   assert G[l]['title'] in unescape(s) and G[l]['intro'] in unescape(s)
   assert len(re.findall('<section class="source-checked">',s))==6
-  assert 'https://addons.mozilla.org/en-US/firefox/addon/brow-sync/' in s
+  assert ('https://addons.mozilla.org/'+('zh-CN' if l=='zh' else 'en-US')+'/firefox/addon/brow-sync/') in s
   assert '/screenshots/en/as1.jpg' in s and G[l]['caption'] in unescape(s)
   assert 'https://floccus.org/faq/' in s and 'https://support.mozilla.org/en-US/kb/importing-safari-data-firefox' in s
   assert '{{' not in s
@@ -108,4 +108,7 @@ for page in language_pages:
     assert '/assets/website-language.js' in text, page
 js = (ROOT/'assets/website-language.js').read_text()
 assert 'pointerdown' in js and 'dismissLanguageMenu' in js and 'Escape' in js
+assert 'browsync-language-manual-v2' in js and 'browsync-lang"' not in js
+assert all('github.com/chentao1006/browsync/releases/' not in p.read_text().lower() for p in language_pages)
+assert '安装 Chrome 扩展</span>' in (ROOT/'index.html').read_text()
 print(f'PASS: {len(pages)} static pages; all internal links/assets resolve, eight reciprocal new guide alternates, prior sitemap URLs preserved, authentic screenshots, store links, source comparisons and localized native UI instructions.')

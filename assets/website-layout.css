@@ -1,4 +1,4 @@
-@import url("/assets/store-badges.css");
+@import url("/assets/store-badges.css?v=20261231-cn");
 /* Preserve the native Mac product identity while improving navigation and readability. */
 .hero {opacity:1;transform:none;animation:none; margin-top:104px;margin-bottom:48px;}
 .hero-content {min-width:0;}

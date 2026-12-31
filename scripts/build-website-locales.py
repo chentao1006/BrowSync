@@ -87,7 +87,7 @@ def shared(page, lang, copy):
     page = re.sub(r'(<meta property="og:locale"[^>]+>)', lambda m: m[1] + ''.join(
         f'\n  <meta property="og:locale:alternate" content="{value[1]}">' for code, value in LANGS.items() if code != lang), page, count=1)
     page = re.sub(r'^  <script defer src="/assets/website-language\.js(?:\?v=[^"]*)?"></script>\n', '', page, flags=re.M)
-    page = page.replace('</head>', '  <script defer src="/assets/website-language.js?v=20261231"></script>\n</head>')
+    page = page.replace('</head>', '  <script defer src="/assets/website-language.js?v=20261231-manual-v2"></script>\n</head>')
     page = re.sub(r'\n    /\* Localized homepage switcher \*/.*?(?=  </style>)', '', page, flags=re.S)
     page = page.replace('  </style>', CSS + '  </style>', 1)
     links = ''.join(f'\n            <a href="{"/zh/" if code == "zh" else URLS[code]}" data-website-language="{code}"'

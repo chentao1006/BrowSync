@@ -37,7 +37,9 @@ def badge(url, label, lang):
         art = MARKETING + 'download-on-app-store-' + ('zh' if lang == 'zh' else 'en') + '.svg'
         return f'<a href="{url}" class="store-badge app-store-badge" aria-label="{label}"><img src="{art}" alt="{label}"></a>'
     if which == 'chrome':
-        return f'<a href="{url}" class="extension-badge chrome-store" aria-label="{label}"><img src="{MARKETING}chrome-web-store-badge.png" alt="{label}" width="206" height="58"></a>'
+        localized = ' chrome-store-localized' if lang == 'zh' else ''
+        caption = '<span class="store-local-label" aria-hidden="true">安装 Chrome 扩展</span>' if lang == 'zh' else ''
+        return f'<a href="{url}" class="extension-badge chrome-store{localized}" aria-label="{label}"><img src="{MARKETING}chrome-web-store-badge.png" alt="{label}" width="206" height="58">{caption}</a>'
     if which == 'firefox':
         return f'<a href="{url}" class="extension-badge firefox-store" aria-label="{label}"><img src="{FIREFOX_ICON}" alt="" width="28" height="28"><span><span class="badge-label">{FIREFOX_LABEL[lang]}</span><span class="badge-name">Firefox</span></span></a>'
     raise ValueError(url)

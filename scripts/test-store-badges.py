@@ -55,6 +55,6 @@ for path in files:
 assert pages==55,(pages,count)
 assert count==152,(pages,count)
 for css in ['assets/website-layout.css','guides/site.css']:
-    assert (ROOT/css).read_text().startswith('@import url("/assets/store-badges.css");'),css
+    assert (ROOT/css).read_text().startswith('@import url("/assets/store-badges.css?v=20261231-cn");'),css
 assert BADGES['normalize_all']()==0,'conversion should be idempotent'
 print(f'PASS: {count} store badges on {pages} public pages; actual homepage assets, localized Mac art, accessible labels, inline links preserved and no text-only download CTAs.')

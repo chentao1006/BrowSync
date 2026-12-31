@@ -32,6 +32,7 @@ IMPORT_NAMES={'en':'Firefox’s built-in Safari import','zh':'Firefox 内置 Saf
  'es':'la importación nativa de Safari en Firefox','fr':'l’import Safari intégré à Firefox',
  'it':'l’importazione Safari integrata in Firefox','ja':'FirefoxのSafariインポート機能','ko':'Firefox의 Safari 가져오기 기능'}
 
+def firefox_store(lang):return FIREFOX.replace('/en-US/','/zh-CN/') if lang=='zh' else FIREFOX
 def chrome(lang):return '/en/sync-safari-chrome-bookmarks/' if lang=='en' else f'/guides/{lang}/sync-safari-chrome-bookmarks/'
 def firefox(lang):return f'/guides/{lang}/sync-safari-firefox-bookmarks/'
 def compare(lang):return f'/guides/{lang}/bookmark-sync-vs-import/'
@@ -55,7 +56,7 @@ def localized_names(lang):
 
 def inline(text,lang):
  g=G[lang]; names=localized_names(lang)
- links=dict(LINKS,addon=(g['addon'],FIREFOX),mozilla_import=(IMPORT_NAMES[lang],IMPORT))
+ links=dict(LINKS,addon=(g['addon'],firefox_store(lang)),mozilla_import=(IMPORT_NAMES[lang],IMPORT))
  def token(m):
   key=m.group(1)
   if key in names:return '<strong>'+escape(names[key])+'</strong>'
@@ -66,7 +67,7 @@ def inline(text,lang):
 
 def actions(lang,extension):
  g=G[lang]
- return '<div class="actions">'+BADGES['badge'](MAC,g['mac_button'],lang)+' '+BADGES['badge'](FIREFOX if extension=='firefox' else CHROME,g['addon'] if extension=='firefox' else g['chrome_button'],lang)+'</div>'
+ return '<div class="actions">'+BADGES['badge'](MAC,g['mac_button'],lang)+' '+BADGES['badge'](firefox_store(lang) if extension=='firefox' else CHROME,g['addon'] if extension=='firefox' else g['chrome_button'],lang)+'</div>'
 
 def guide(lang):
  g=G[lang]; template=file(chrome(lang)).read_text()
