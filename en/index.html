@@ -1102,7 +1102,7 @@
       .controls .toggle-btn { padding: 6px 8px; }
     }
   </style>
-  <link rel="stylesheet" href="/assets/website-layout.css?v=20261231-webp-v1">
+  <link rel="stylesheet" href="/assets/website-layout.css?v=20261231-feature-hero">
   <script defer src="/assets/website-language.js?v=20261231-manual-v2"></script>
 </head>
 
@@ -1178,42 +1178,18 @@
       </div>
 
       <div class="hero-visuals">
-        <div class="browser-correlation">
-          <img src="/assets/browser-icons/safari.svg" alt="Safari" title="Safari">
-          <svg class="sync-arrows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 1l4 4-4 4"></path>
-            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-            <path d="M7 23l-4-4 4-4"></path>
-            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+        <figure class="sync-illustration" role="img" aria-label="The same bookmarks in Safari, Chrome, and Firefox, synchronized with BrowSync on one Mac. Illustration.">
+          <div class="sync-hub"><img src="/assets/browsync-icon-96.png" alt="" width="70" height="70"></div>
+          <svg class="sync-connections" viewBox="0 0 480 104" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="sync-link-gradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#68a1fc"/><stop offset="1" stop-color="#9a85e9"/></linearGradient><marker id="sync-link-tip" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0.5 0.5 4 2.5 0.5 4.5" fill="none" stroke="#7e9de8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+            <g fill="none" stroke="url(#sync-link-gradient)" stroke-width="2.4" stroke-linecap="round" marker-start="url(#sync-link-tip)" marker-end="url(#sync-link-tip)">
+              <path d="M207 11 C201 54 81 37 81 92"/>
+              <path d="M240 17 V92" stroke="#849df0"/>
+              <path d="M273 11 C279 54 399 37 399 92"/>
+            </g>
           </svg>
-          <img src="/assets/browser-icons/chrome.svg" alt="Chrome" title="Chromium / Chrome / Edge">
-          <svg class="sync-arrows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 1l4 4-4 4"></path>
-            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-            <path d="M7 23l-4-4 4-4"></path>
-            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
-          </svg>
-          <img src="/assets/browser-icons/firefox.png" alt="Firefox" title="Firefox">
-        </div>
-        <div class="promo-img">
-          <button class="carousel-btn prev" aria-label="Previous">‹</button>
-          <button class="carousel-btn next" aria-label="Next">›</button>
-          <div class="macbook-frame">
-          <div class="carousel-slides" id="carousel">
-            <div class="carousel-slide"><a href="/screenshots/en/000002.jpg?v=20261231-native-v139"><img src="/screenshots/en/000002-840.webp?v=20261231-webp-v1" srcset="/screenshots/en/000002-480.webp?v=20261231-webp-v1 480w, /screenshots/en/000002-840.webp?v=20261231-webp-v1 840w, /screenshots/en/000002-1200.webp?v=20261231-webp-v1 1200w" sizes="(max-width: 600px) 55vw, 340px" alt="BrowSync · Bookmark sync settings" width="1500" height="1304" decoding="async" fetchpriority="high"></a></div>
-            <div class="carousel-slide"><a href="/screenshots/en/000001.jpg?v=20261231-native-v139"><img data-src="/screenshots/en/000001-840.webp?v=20261231-webp-v1" data-srcset="/screenshots/en/000001-480.webp?v=20261231-webp-v1 480w, /screenshots/en/000001-840.webp?v=20261231-webp-v1 840w, /screenshots/en/000001-1200.webp?v=20261231-webp-v1 1200w" sizes="(max-width: 600px) 55vw, 340px" alt="BrowSync · Link Router" width="1500" height="1304" decoding="async"></a></div>
-            <div class="carousel-slide"><a href="/screenshots/en/000003.jpg?v=20261231-native-v139"><img data-src="/screenshots/en/000003-840.webp?v=20261231-webp-v1" data-srcset="/screenshots/en/000003-480.webp?v=20261231-webp-v1 480w, /screenshots/en/000003-840.webp?v=20261231-webp-v1 840w, /screenshots/en/000003-1200.webp?v=20261231-webp-v1 1200w" sizes="(max-width: 600px) 55vw, 340px" alt="BrowSync · Routing rule editor" width="1500" height="1304" decoding="async"></a></div>
-            <div class="carousel-slide"><a href="/screenshots/en/000004.jpg?v=20261231-native-v139"><img data-src="/screenshots/en/000004-840.webp?v=20261231-webp-v1" data-srcset="/screenshots/en/000004-480.webp?v=20261231-webp-v1 480w, /screenshots/en/000004-840.webp?v=20261231-webp-v1 840w, /screenshots/en/000004-1200.webp?v=20261231-webp-v1 1200w" sizes="(max-width: 600px) 55vw, 340px" alt="BrowSync · Session and state sync" width="1500" height="1304" decoding="async"></a></div>
-            <div class="carousel-slide"><a href="/screenshots/en/000005.jpg?v=20261231-native-v139"><img data-src="/screenshots/en/000005-840.webp?v=20261231-webp-v1" data-srcset="/screenshots/en/000005-480.webp?v=20261231-webp-v1 480w, /screenshots/en/000005-840.webp?v=20261231-webp-v1 840w, /screenshots/en/000005-1200.webp?v=20261231-webp-v1 1200w" sizes="(max-width: 600px) 55vw, 340px" alt="BrowSync · Cross-browser tab sharing" width="1500" height="1304" decoding="async"></a></div>
-            <div class="carousel-slide"><a href="/screenshots/en/000006.jpg?v=20261231-native-v139"><img data-src="/screenshots/en/000006-840.webp?v=20261231-webp-v1" data-srcset="/screenshots/en/000006-480.webp?v=20261231-webp-v1 480w, /screenshots/en/000006-840.webp?v=20261231-webp-v1 840w, /screenshots/en/000006-1200.webp?v=20261231-webp-v1 1200w" sizes="(max-width: 600px) 55vw, 340px" alt="BrowSync · Installed browsers" width="1500" height="1304" decoding="async"></a></div>
-            <div class="carousel-slide"><a href="/screenshots/en/000007.jpg?v=20261231-native-v139"><img data-src="/screenshots/en/000007-840.webp?v=20261231-webp-v1" data-srcset="/screenshots/en/000007-480.webp?v=20261231-webp-v1 480w, /screenshots/en/000007-840.webp?v=20261231-webp-v1 840w, /screenshots/en/000007-1200.webp?v=20261231-webp-v1 1200w" sizes="(max-width: 600px) 55vw, 340px" alt="BrowSync · General settings" width="1500" height="1304" decoding="async"></a></div>
-            <div class="carousel-slide"><a href="/screenshots/en/000008.jpg?v=20261231-native-v139"><img data-src="/screenshots/en/000008-840.webp?v=20261231-webp-v1" data-srcset="/screenshots/en/000008-480.webp?v=20261231-webp-v1 480w, /screenshots/en/000008-840.webp?v=20261231-webp-v1 840w, /screenshots/en/000008-1200.webp?v=20261231-webp-v1 1200w" sizes="(max-width: 600px) 55vw, 340px" alt="BrowSync · About BrowSync" width="1500" height="1304" decoding="async"></a></div>
-          </div>
-          </div>
-          <div class="carousel-dots" id="carousel-dots"></div>
-        </div>
+          <div class="sync-browser-grid"><div class="sync-browser"><div class="sync-browser-label"><img src="/assets/browser-icons/safari.svg" width="44" height="44" alt="">Safari</div><div class="sync-bookmarks"><span class="sync-bookmark"><svg viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M2 1h8v11L6 9l-4 3V1Z" fill="currentColor"/></svg>Apple</span><span class="sync-bookmark"><svg viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M2 1h8v11L6 9l-4 3V1Z" fill="currentColor"/></svg>GitHub</span><span class="sync-bookmark"><svg viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M2 1h8v11L6 9l-4 3V1Z" fill="currentColor"/></svg>MDN</span></div></div><div class="sync-browser"><div class="sync-browser-label"><img src="/assets/browser-icons/chrome.svg" width="44" height="44" alt="">Chrome</div><div class="sync-bookmarks"><span class="sync-bookmark"><svg viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M2 1h8v11L6 9l-4 3V1Z" fill="currentColor"/></svg>Apple</span><span class="sync-bookmark"><svg viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M2 1h8v11L6 9l-4 3V1Z" fill="currentColor"/></svg>GitHub</span><span class="sync-bookmark"><svg viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M2 1h8v11L6 9l-4 3V1Z" fill="currentColor"/></svg>MDN</span></div></div><div class="sync-browser"><div class="sync-browser-label"><img src="/assets/browser-icons/firefox.png" width="44" height="44" alt="">Firefox</div><div class="sync-bookmarks"><span class="sync-bookmark"><svg viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M2 1h8v11L6 9l-4 3V1Z" fill="currentColor"/></svg>Apple</span><span class="sync-bookmark"><svg viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M2 1h8v11L6 9l-4 3V1Z" fill="currentColor"/></svg>GitHub</span><span class="sync-bookmark"><svg viewBox="0 0 12 14" fill="none" aria-hidden="true"><path d="M2 1h8v11L6 9l-4 3V1Z" fill="currentColor"/></svg>MDN</span></div></div></div>
+        </figure>
       </div>
     </section>
 
@@ -1293,6 +1269,26 @@
           <p data-i18n="browsers.customDesc">If your favorite Chromium browser is not listed, simply go to the 'Browsers' tab in the app, click the 'Add Custom Browser...' button at the bottom, and select your browser's .app file to easily add it!</p>
         </div>
 
+        <section id="app-preview" class="screenshot-showcase" aria-labelledby="app-preview-title">
+          <h2 id="app-preview-title">See BrowSync in action</h2>
+          <div class="promo-img">
+          <button class="carousel-btn prev" aria-label="Previous">‹</button>
+          <button class="carousel-btn next" aria-label="Next">›</button>
+          <div class="macbook-frame">
+          <div class="carousel-slides" id="carousel">
+            <div class="carousel-slide"><a href="/screenshots/en/000002.jpg?v=20261231-native-v139"><img data-src="/screenshots/en/000002-840.webp?v=20261231-webp-v1" data-srcset="/screenshots/en/000002-480.webp?v=20261231-webp-v1 480w, /screenshots/en/000002-840.webp?v=20261231-webp-v1 840w, /screenshots/en/000002-1200.webp?v=20261231-webp-v1 1200w" sizes="(max-width: 800px) 55vw, 490px" alt="BrowSync · Bookmark sync settings" width="1500" height="1304" decoding="async"></a></div>
+            <div class="carousel-slide"><a href="/screenshots/en/000001.jpg?v=20261231-native-v139"><img data-src="/screenshots/en/000001-840.webp?v=20261231-webp-v1" data-srcset="/screenshots/en/000001-480.webp?v=20261231-webp-v1 480w, /screenshots/en/000001-840.webp?v=20261231-webp-v1 840w, /screenshots/en/000001-1200.webp?v=20261231-webp-v1 1200w" sizes="(max-width: 800px) 55vw, 490px" alt="BrowSync · Link Router" width="1500" height="1304" decoding="async"></a></div>
+            <div class="carousel-slide"><a href="/screenshots/en/000003.jpg?v=20261231-native-v139"><img data-src="/screenshots/en/000003-840.webp?v=20261231-webp-v1" data-srcset="/screenshots/en/000003-480.webp?v=20261231-webp-v1 480w, /screenshots/en/000003-840.webp?v=20261231-webp-v1 840w, /screenshots/en/000003-1200.webp?v=20261231-webp-v1 1200w" sizes="(max-width: 800px) 55vw, 490px" alt="BrowSync · Routing rule editor" width="1500" height="1304" decoding="async"></a></div>
+            <div class="carousel-slide"><a href="/screenshots/en/000004.jpg?v=20261231-native-v139"><img data-src="/screenshots/en/000004-840.webp?v=20261231-webp-v1" data-srcset="/screenshots/en/000004-480.webp?v=20261231-webp-v1 480w, /screenshots/en/000004-840.webp?v=20261231-webp-v1 840w, /screenshots/en/000004-1200.webp?v=20261231-webp-v1 1200w" sizes="(max-width: 800px) 55vw, 490px" alt="BrowSync · Session and state sync" width="1500" height="1304" decoding="async"></a></div>
+            <div class="carousel-slide"><a href="/screenshots/en/000005.jpg?v=20261231-native-v139"><img data-src="/screenshots/en/000005-840.webp?v=20261231-webp-v1" data-srcset="/screenshots/en/000005-480.webp?v=20261231-webp-v1 480w, /screenshots/en/000005-840.webp?v=20261231-webp-v1 840w, /screenshots/en/000005-1200.webp?v=20261231-webp-v1 1200w" sizes="(max-width: 800px) 55vw, 490px" alt="BrowSync · Cross-browser tab sharing" width="1500" height="1304" decoding="async"></a></div>
+            <div class="carousel-slide"><a href="/screenshots/en/000006.jpg?v=20261231-native-v139"><img data-src="/screenshots/en/000006-840.webp?v=20261231-webp-v1" data-srcset="/screenshots/en/000006-480.webp?v=20261231-webp-v1 480w, /screenshots/en/000006-840.webp?v=20261231-webp-v1 840w, /screenshots/en/000006-1200.webp?v=20261231-webp-v1 1200w" sizes="(max-width: 800px) 55vw, 490px" alt="BrowSync · Installed browsers" width="1500" height="1304" decoding="async"></a></div>
+            <div class="carousel-slide"><a href="/screenshots/en/000007.jpg?v=20261231-native-v139"><img data-src="/screenshots/en/000007-840.webp?v=20261231-webp-v1" data-srcset="/screenshots/en/000007-480.webp?v=20261231-webp-v1 480w, /screenshots/en/000007-840.webp?v=20261231-webp-v1 840w, /screenshots/en/000007-1200.webp?v=20261231-webp-v1 1200w" sizes="(max-width: 800px) 55vw, 490px" alt="BrowSync · General settings" width="1500" height="1304" decoding="async"></a></div>
+            <div class="carousel-slide"><a href="/screenshots/en/000008.jpg?v=20261231-native-v139"><img data-src="/screenshots/en/000008-840.webp?v=20261231-webp-v1" data-srcset="/screenshots/en/000008-480.webp?v=20261231-webp-v1 480w, /screenshots/en/000008-840.webp?v=20261231-webp-v1 840w, /screenshots/en/000008-1200.webp?v=20261231-webp-v1 1200w" sizes="(max-width: 800px) 55vw, 490px" alt="BrowSync · About BrowSync" width="1500" height="1304" decoding="async"></a></div>
+          </div>
+          </div>
+          <div class="carousel-dots" id="carousel-dots"></div>
+        </div>
+        </section>
         <div id="plans" class="bento-card card-full" style="flex-direction: column; align-items: stretch; text-align: left;">
           <div class="plan-compare">
             <div class="plan-compare-head">
@@ -1485,7 +1481,7 @@
         if (image.complete && image.naturalWidth) return;
         // Retain the current screenshot on network failure; allow a retry.
         slideLoads.delete(index);
-        if (index !== 0) {
+        if (image.dataset.src) {
           image.removeAttribute('srcset');
           image.removeAttribute('src');
         }
@@ -1493,6 +1489,18 @@
       });
       slideLoads.set(index, ready);
       return ready;
+    }
+
+    // The screenshot showcase is intentionally below the features. Defer even
+    // the first image until the actual fixed device screen enters the viewport.
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        loadSlide(currentSlide).then(() => observer.disconnect()).catch(() => {});
+      }, {threshold:0,rootMargin:'0px'});
+      observer.observe(carousel);
+    } else {
+      loadSlide(0).catch(() => {});
     }
 
     async function goToSlide(index) {

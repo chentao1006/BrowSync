@@ -13,7 +13,7 @@
         if (image.complete && image.naturalWidth) return;
         // Retain the current screenshot on network failure; allow a retry.
         slideLoads.delete(index);
-        if (index !== 0) {
+        if (image.dataset.src) {
           image.removeAttribute('srcset');
           image.removeAttribute('src');
         }
@@ -21,6 +21,18 @@
       });
       slideLoads.set(index, ready);
       return ready;
+    }
+
+    // The screenshot showcase is intentionally below the features. Defer even
+    // the first image until the actual fixed device screen enters the viewport.
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        loadSlide(currentSlide).then(() => observer.disconnect()).catch(() => {});
+      }, {threshold:0,rootMargin:'0px'});
+      observer.observe(carousel);
+    } else {
+      loadSlide(0).catch(() => {});
     }
 
     async function goToSlide(index) {

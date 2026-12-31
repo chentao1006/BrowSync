@@ -61,20 +61,25 @@ for path in [ROOT/'index.html',*(ROOT/l/'index.html' for l in locales)]:
     p=Page(path.read_text())
     shots=[a for tag,a in p.tags if tag=='img' and '/screenshots/' in a.get('src',a.get('data-src',''))]
     assert len(shots)==8,path
-    assert sum('src' in a for a in shots)==1,path
-    assert sum('srcset' in a for a in shots)==1,path
-    assert sum('data-src' in a for a in shots)==7,path
-    assert sum('data-srcset' in a for a in shots)==7,path
+    assert sum('src' in a for a in shots)==0,path
+    assert sum('srcset' in a for a in shots)==0,path
+    assert sum('data-src' in a for a in shots)==8,path
+    assert sum('data-srcset' in a for a in shots)==8,path
     hrefs=[a['href'] for tag,a in p.tags if tag=='a' and re.search(r'/screenshots/.*/00000[1-8]\.jpg\?',a.get('href',''))]
     assert len(hrefs)==8,path
     for i,a in enumerate(shots):
-        prefix='' if i==0 else 'data-'
+        prefix='data-'
         url=a[prefix+'src']
         stem=Path(urlsplit(hrefs[i]).path).stem
         assert url==SHOTS['preview_path'](lang,stem,840),url
         assert a['width']=='1500' and a['height']=='1304',a
         previews+=check_srcset(a,prefix+'srcset',lang,SHOTS['HOME_WIDTHS'],stem)
     assert 'await loadSlide(index)' in path.read_text(),path
+    assert 'observer.observe(carousel)' in path.read_text(),path
+    hero=path.read_text().split('<section class="hero">',1)[1].split('</section>',1)[0]
+    assert 'class="sync-illustration"' in hero and 'id="carousel"' not in hero and '/screenshots/' not in hero,path
+    assert all(hero.count(f'>{name}</span>')==3 for name in ('Apple','GitHub','MDN')),path
+    assert path.read_text().index('id="browsers"')<path.read_text().index('id="app-preview"')<path.read_text().index('id="plans"'),path
     assert path.read_text().count('class="macbook-frame"')==1,path
     assert path.read_text().split('class="macbook-frame"',1)[1].index('id="carousel"') < path.read_text().split('class="macbook-frame"',1)[1].index('id="carousel-dots"'),path
     assert 'lightboxImg.src = link.href' in path.read_text()
@@ -97,4 +102,4 @@ for path in [*(ROOT/'guides').rglob('index.html'), ROOT/'en/sync-safari-chrome-b
         assert a['loading']=='lazy',path
         assert a['alt'] in (SHOTS['BROWSER_CAPTION'][lang],SHOTS['ROUTER_CAPTION'][lang]),path
     pages+=bool(imgs)
-print(f'PASS: {len(images)} localized JPEGs; {pages} image pages; 12 brand marks per homepage; {previews} responsive preview references; one eager home preview; full-resolution zoom.')
+print(f'PASS: {len(images)} localized JPEGs; {pages} image pages; 12 brand marks per homepage; {previews} responsive preview references; zero eager home previews; full-resolution zoom.')
