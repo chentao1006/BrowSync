@@ -42,7 +42,9 @@ for path in [ROOT/'index.html',*(ROOT/l/'index.html' for l in locales)]:
     shots=[a for tag,a in p.tags if tag=='img' and '/screenshots/' in a.get('src','')]
     assert len(shots)==8,path
     assert all(a['src'].startswith(f'/screenshots/{lang}/') for a in shots),path
-    assert any('/laptop-home.jpg?' in a['src'] for a in shots),path
+    assert all(re.search(r'/00000[1-8]\.jpg\?',a['src']) for a in shots),path
+    assert path.read_text().count('class="macbook-frame"')==1,path
+    assert path.read_text().split('class="macbook-frame"',1)[1].index('id="carousel"') < path.read_text().split('class="macbook-frame"',1)[1].index('id="carousel-dots"'),path
     assert 'lightboxImg.src = link.href' in path.read_text()
     chips=[a for tag,a in p.tags if tag=='span' and 'data-browser' in a]
     assert {a['data-browser'] for a in chips}=={row[0] for row in ICONS['BROWSERS']} and len(chips)==12,path

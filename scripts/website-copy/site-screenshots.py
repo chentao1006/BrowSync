@@ -41,17 +41,20 @@ def shot_path(locale,file):
  return f'/screenshots/{locale}/{file}?v={VERSION}'
 
 def localize_home(page,locale):
- # Use the close-up window for detailed UI and the MacBook-style device artwork
- # for the browser-list slide, with one click revealing the full-resolution window.
+ # One fixed HTML/CSS device shell; all slides use the same native close-up canvas.
  pattern=re.compile(r'(<div class="carousel-slide"><a href=")[^"]*?/((?:00000[1-8])\.jpg)(?:\?[^"]*)?("><img src=")[^"]+(" alt=")[^"]*(" width=")\d+(" height=")\d+(")')
  def replace(m):
   i=int(m[2][5])
-  img='laptop-home.jpg' if i==6 else m[2]
+  img=m[2]
   w,h=(1800,1540)
   title=escape(f'BrowSync · {LABELS[locale][i-1]}',quote=True)
   return f'{m[1]}{shot_path(locale,m[2])}{m[3]}{shot_path(locale,img)}{m[4]}{title}{m[5]}{w}{m[6]}{h}{m[7]}'
  page,n=pattern.subn(replace,page)
  assert n==8,(locale,n)
+ if 'class="macbook-frame"' not in page:
+  page=page.replace('<div class="carousel-slides" id="carousel">','<div class="macbook-frame">\n          <div class="carousel-slides" id="carousel">',1)
+  page=re.sub(r'(\n          </div>)(\s*<div class="carousel-dots")',r'\1\n          </div>\2',page,count=1)
+ page=page.replace('website-layout.css?v=20261231-native-v139','website-layout.css?v=20261231-fixed-macbook')
  page=page.replace('lightboxImg.src = img.src;', 'lightboxImg.src = link.href;')
  return page
 
