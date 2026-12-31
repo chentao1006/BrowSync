@@ -1082,8 +1082,10 @@
 
     /* Localized homepage switcher */
     .controls .website-languages { position: relative; }
-    .website-languages summary { list-style: none; white-space: nowrap; }
+    .website-languages summary { display: flex; align-items: center; gap: .35em; list-style: none; white-space: nowrap; cursor: pointer; }
     .website-languages summary::-webkit-details-marker { display: none; }
+    .website-languages summary::marker { content: ""; }
+    .website-languages summary .language-globe { flex: none; }
     .website-languages [role="navigation"] {
       position: absolute; right: 0; top: calc(100% + 8px); z-index: 10;
       display: grid; min-width: 130px; padding: 4px;
@@ -1101,7 +1103,7 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/website-layout.css?v=20261230-badges">
-  <script defer src="/assets/website-language.js"></script>
+  <script defer src="/assets/website-language.js?v=20261231"></script>
 </head>
 
 <body>
@@ -1121,7 +1123,7 @@
         <a class="toggle-btn" href="/guides/en/">Guides</a>
         <a class="toggle-btn" href="/blog/en/" hreflang="en">Stories</a>
         <details class="website-languages">
-          <summary class="toggle-btn" aria-label="Language">English ▾</summary>
+          <summary class="toggle-btn" aria-label="Language"><svg class="language-globe" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>English</summary>
           <div role="navigation" aria-label="Language">
             <a href="/zh/" data-website-language="zh" lang="zh-CN" hreflang="zh-CN">简体中文</a>
             <a href="/en/" data-website-language="en" lang="en" hreflang="en" aria-current="page">English</a>

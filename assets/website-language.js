@@ -13,6 +13,21 @@
     if (link && !event.defaultPrevented) remember(link.dataset.websiteLanguage);
   });
 
+  const dismissLanguageMenu = event => {
+      document.querySelectorAll('details.website-languages[open],details.locale-menu[open]').forEach(menu => {
+          if (!menu.contains(event.target)) menu.open = false;
+      });
+  };
+  document.addEventListener("pointerdown", dismissLanguageMenu, true);
+  document.addEventListener("click", dismissLanguageMenu, true);
+  document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      document.querySelectorAll('details.website-languages[open],details.locale-menu[open]').forEach(menu => {
+          menu.open = false;
+          menu.querySelector("summary")?.focus();
+      });
+  });
+
   // Localized URLs are fixed documents; only the neutral entry negotiates.
   if (location.pathname !== "/" && location.pathname !== "/index.html") return;
   const query = new URLSearchParams(location.search);

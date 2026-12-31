@@ -94,4 +94,18 @@ for route in pages:
  if len(sys.argv)>1:
   with urlopen(sys.argv[1].rstrip('/')+route,timeout=8) as response:
    assert response.status==200 and response.read()==p.read_bytes(),route
+# Every existing homepage and guide language disclosure preserves native names and
+# direct localized links; dismiss via pointer/click without breaking link navigation.
+language_pages = [ROOT/'index.html', *(ROOT/l/'index.html' for l in LANG),
+                  *(ROOT/'guides').rglob('index.html'), ROOT/'en/sync-safari-chrome-bookmarks/index.html']
+for page in language_pages:
+    text = page.read_text()
+    menu = re.search(r'<details class="(?:website-languages|locale-menu)">(.*?)</details>', text, re.S)
+    assert menu, page
+    summary = re.search(r'<summary[^>]*>(.*?)</summary>', menu[1], re.S)[1]
+    assert 'class="language-globe"' in summary and '▾' not in summary and '▼' not in summary, page
+    assert len(re.findall(r'<a\s', menu[1])) == 8, page
+    assert '/assets/website-language.js' in text, page
+js = (ROOT/'assets/website-language.js').read_text()
+assert 'pointerdown' in js and 'dismissLanguageMenu' in js and 'Escape' in js
 print(f'PASS: {len(pages)} static pages; all internal links/assets resolve, eight reciprocal new guide alternates, prior sitemap URLs preserved, authentic screenshots, store links, source comparisons and localized native UI instructions.')

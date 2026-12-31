@@ -30,8 +30,10 @@ GROUPS = [g.split() for g in GROUPS]
 CSS = '''
     /* Localized homepage switcher */
     .controls .website-languages { position: relative; }
-    .website-languages summary { list-style: none; white-space: nowrap; }
+    .website-languages summary { display: flex; align-items: center; gap: .35em; list-style: none; white-space: nowrap; cursor: pointer; }
     .website-languages summary::-webkit-details-marker { display: none; }
+    .website-languages summary::marker { content: ""; }
+    .website-languages summary .language-globe { flex: none; }
     .website-languages [role="navigation"] {
       position: absolute; right: 0; top: calc(100% + 8px); z-index: 10;
       display: grid; min-width: 130px; padding: 4px;
@@ -84,8 +86,8 @@ def shared(page, lang, copy):
     page = re.sub(r'^  <meta property="og:locale:alternate".*\n', '', page, flags=re.M)
     page = re.sub(r'(<meta property="og:locale"[^>]+>)', lambda m: m[1] + ''.join(
         f'\n  <meta property="og:locale:alternate" content="{value[1]}">' for code, value in LANGS.items() if code != lang), page, count=1)
-    page = re.sub(r'^  <script defer src="/assets/website-language.js"></script>\n', '', page, flags=re.M)
-    page = page.replace('</head>', '  <script defer src="/assets/website-language.js"></script>\n</head>')
+    page = re.sub(r'^  <script defer src="/assets/website-language\.js(?:\?v=[^"]*)?"></script>\n', '', page, flags=re.M)
+    page = page.replace('</head>', '  <script defer src="/assets/website-language.js?v=20261231"></script>\n</head>')
     page = re.sub(r'\n    /\* Localized homepage switcher \*/.*?(?=  </style>)', '', page, flags=re.S)
     page = page.replace('  </style>', CSS + '  </style>', 1)
     links = ''.join(f'\n            <a href="{"/zh/" if code == "zh" else URLS[code]}" data-website-language="{code}"'
@@ -99,7 +101,7 @@ def shared(page, lang, copy):
         <a class="toggle-btn" href="/guides/{lang}/">{copy['guide']}</a>
         <a class="toggle-btn" href="/blog/{story_lang}/" hreflang="{story_tag}">{story_label}</a>
         <details class="website-languages">
-          <summary class="toggle-btn" aria-label="{copy['lang']}">{LANGS[lang][2]} ▾</summary>
+          <summary class="toggle-btn" aria-label="{copy['lang']}"><svg class="language-globe" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>{LANGS[lang][2]}</summary>
           <div role="navigation" aria-label="{copy['lang']}">{links}
           </div>
         </details>

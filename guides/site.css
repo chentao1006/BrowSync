@@ -249,9 +249,10 @@ main.guide {width:min(100% - 3rem,52rem);margin:0 auto;padding:3.6rem 0 4.5rem}
 .guide .guide-note p {color:var(--muted);max-width:70ch}
 .guide-figure .screen {max-width:46rem}
 .locale-menu {position:relative}
-.locale-menu summary {list-style:none;user-select:none}
+.locale-menu summary {display:flex;align-items:center;gap:.35em;list-style:none;user-select:none;cursor:pointer}
 .locale-menu summary::-webkit-details-marker {display:none}
-.locale-menu summary::after {content:" ▾"}
+.locale-menu summary::marker {content:""}
+.locale-menu summary .language-globe {flex:none}
 .locale-panel {z-index:52;position:absolute;right:0;top:calc(100% + 8px);display:grid;min-width:10rem;max-height:66vh;overflow:auto;padding:.4rem;border-radius:10px;background:var(--bg);border:1px solid var(--border);box-shadow:0 12px 40px #0003}
 .locale-panel a {padding:.46rem .65rem;border-radius:6px;color:var(--muted)}
 .locale-panel a:hover,.locale-panel [aria-current] {background:var(--card-bg-hover);color:var(--text)}
