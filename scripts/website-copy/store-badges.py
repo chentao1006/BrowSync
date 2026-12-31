@@ -17,7 +17,7 @@ FIREFOX_LABEL = {
     'ja': 'アドオンを入手', 'ko': '부가 기능 받기',
 }
 # Use the exact official Apple artwork for the page locale. Chrome's official
-# graphic is only available in English, so its localized name is outside the art.
+# graphic is only available in English, so localize only its accessible name.
 MAC_LABEL = {
     'en': 'Download on the App Store', 'zh': '从 App Store 下载',
     'de': 'Im App Store laden', 'es': 'Descargar en el App Store',
@@ -51,9 +51,7 @@ def badge(url, label, lang):
         art = MARKETING + 'download-on-app-store-' + lang + '.svg'
         return f'<a href="{url}" class="store-badge app-store-badge" aria-label="{label}"><img src="{art}" alt="{label}"></a>'
     if which == 'chrome':
-        localized = ' chrome-store-localized' if lang != 'en' else ''
-        caption = f'<span class="store-local-label" aria-hidden="true">{escape(CHROME_LABEL[lang])}</span>' if lang != 'en' else ''
-        return f'<a href="{url}" class="extension-badge chrome-store{localized}" aria-label="{label}"><img src="{MARKETING}chrome-web-store-badge.png" alt="{label}" width="206" height="58">{caption}</a>'
+        return f'<a href="{url}" class="extension-badge chrome-store" aria-label="{label}"><img src="{MARKETING}chrome-web-store-badge.png" alt="{label}" width="206" height="58"></a>'
     if which == 'firefox':
         return f'<a href="{url}" class="extension-badge firefox-store" aria-label="{label}"><img src="{FIREFOX_ICON}" alt="" width="28" height="28"><span><span class="badge-label">{FIREFOX_LABEL[lang]}</span><span class="badge-name">Firefox</span></span></a>'
     raise ValueError(url)
@@ -74,7 +72,6 @@ def localize_badges(page, lang):
         attrs = m['attrs']
         body = m['body']
         classes = [x for x in classes if x != 'chrome-store-localized']
-        if lang != 'en': classes.append('chrome-store-localized')
         attrs = CLASS.sub('class="' + ' '.join(classes) + '"', attrs, count=1)
         label = escape(CHROME_LABEL[lang], quote=True)
         if 'aria-label=' in attrs:
@@ -83,8 +80,6 @@ def localize_badges(page, lang):
             attrs += f' aria-label="{label}"'
         body = re.sub(r'\s*<span class="store-local-label"[^>]*>.*?</span>', '', body, flags=re.S)
         body = re.sub(r'(<img\b[^>]*?\balt=")[^"]*(")', lambda x:x[1]+label+x[2], body, count=1)
-        if lang != 'en':
-            body += f'<span class="store-local-label" aria-hidden="true">{label}</span>'
         return f'<a{attrs}>{body}</a>'
     return ANCHOR.sub(replace,page)
 

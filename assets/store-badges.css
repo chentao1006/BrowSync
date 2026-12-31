@@ -38,8 +38,3 @@
 .firefox-store .badge-label {font-size:10px;font-weight:400;opacity:.85;}
 .firefox-store .badge-name {font-size:14px;font-weight:700;}
 @media(max-width:600px){.chrome-store img,.firefox-store{height:40px;}}
-
-/* Localized caption outside the unmodified official Chrome badge artwork. */
-.chrome-store-localized{flex-direction:column;gap:3px}
-.store-local-label{font-size:.75rem;line-height:1.25;color:var(--muted,var(--text));text-align:center}
-.extension-badges:has(.chrome-store-localized),.actions:has(.chrome-store-localized){align-items:flex-start}

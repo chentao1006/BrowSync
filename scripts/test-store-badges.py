@@ -46,7 +46,7 @@ for path in files:
         elif kind=='chrome':
             assert asset.endswith('chrome-web-store-badge.png') and img.get('alt'),(rel,asset)
             lang='zh' if rel=='index.html' else rel.split('/')[1 if rel.startswith(('guides/','blog/')) else 0]
-            assert ('store-local-label' in m['body'])==(lang!='en'),rel
+            assert 'store-local-label' not in m['body'] and 'chrome-store-localized' not in cl,rel
             assert img['alt']==BADGES['CHROME_LABEL'][lang],rel
         else:
             assert asset=='/ChromiumExtension/icons/firefox.png' and 'badge-label' in m['body'] and 'badge-name' in m['body'],rel

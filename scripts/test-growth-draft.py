@@ -111,5 +111,6 @@ js = (ROOT/'assets/website-language.js').read_text()
 assert 'pointerdown' in js and 'dismissLanguageMenu' in js and 'Escape' in js
 assert 'browsync-language-manual-v2' in js and 'browsync-lang"' not in js
 assert all('github.com/chentao1006/browsync/releases/' not in p.read_text().lower() for p in language_pages)
-assert '安装 Chrome 扩展</span>' in (ROOT/'index.html').read_text()
+assert 'alt="安装 Chrome 扩展"' in (ROOT/'index.html').read_text()
+assert all('store-local-label' not in p.read_text() for p in language_pages)
 print(f'PASS: {len(pages)} static pages; all internal links/assets resolve, eight reciprocal new guide alternates, prior sitemap URLs preserved, authentic screenshots, store links, source comparisons and localized native UI instructions.')
