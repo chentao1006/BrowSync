@@ -39,7 +39,7 @@ Safari 扩展随主 App 提供，会自动连接。Chrome 和 Firefox 浏览器�
 **原生支持的浏览器：**
 - Safari
 - Google Chrome
-- Arc ([2026-12-22 已停止服务](https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect))
+- Arc
 - Microsoft Edge
 - Brave
 - Firefox

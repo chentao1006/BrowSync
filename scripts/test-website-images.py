@@ -49,7 +49,7 @@ for path in [ROOT/'index.html',*(ROOT/l/'index.html' for l in locales)]:
     part=path.read_text().split('<div class="supported-browser-grid">',1)[1].split('</div>',1)[0]
     marks=[a for tag,a in Page(part).tags if tag=='img']
     assert len(marks)==12 and all(a['src'].startswith('/assets/browser-icons/') and (ROOT/urlsplit(a['src']).path.lstrip('/')).is_file() for a in marks),path
-    assert ICONS['ARC_STATUS'][lang] in part and ICONS['NOTICE'] in part,path
+    assert re.search(r'data-browser="arc"[^<]*<img[^>]*> Arc</span>',part),path
     pages+=1
 for path in [*(ROOT/'guides').rglob('index.html'), ROOT/'en/sync-safari-chrome-bookmarks/index.html']:
     # Determine the guide page language directly from its path.

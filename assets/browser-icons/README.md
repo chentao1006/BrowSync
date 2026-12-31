@@ -2,7 +2,7 @@
 
 These self-hosted brand marks identify the browser products. Existing official Safari / Chrome / Edge / Firefox artwork retained from this repository; other images retrieved from linked icon assets of the following official sites on 2026-12-31:
 
-* Arc: https://arc.net/favicon.png — Arc for desktop was discontinued on 2026-12-22. See [the official sunset notice](https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect).
+* Arc: https://arc.net/favicon.png
 * Brave: https://brave.com/static-assets/images/cropped-brave_appicon_release-192x192.png
 * Vivaldi: https://vivaldi.com/wp-content/uploads/cropped-favicon-192x192.png
 * Opera: https://cdn-production-opera-website.operacdn.com/staticfiles/assets/images/favicon/opera/apple-touch-icon-180x180.91bbceaeaa8a.png

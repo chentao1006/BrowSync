@@ -75,7 +75,6 @@ header {position:sticky;top:0;}
 .supported-browser-grid {display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;}
 .browser-chip {display:inline-flex;align-items:center;gap:8px;background:var(--bg);padding:6px 12px;border-radius:6px;border:1px solid var(--border);font-weight:500;}
 .browser-chip img {width:20px;height:20px;object-fit:contain;flex:none;}
-.browser-status {font-size:.72rem;color:var(--muted);text-decoration:underline;text-underline-offset:2px;}
 
 @media(max-width:600px) {
   #browsers {padding:24px!important;}

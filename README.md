@@ -39,7 +39,7 @@ BrowSync supports a wide range of browsers out of the box, and allows you to add
 **Natively Supported:**
 - Safari
 - Google Chrome
-- Arc ([discontinued on 2026-12-22](https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect))
+- Arc
 - Microsoft Edge
 - Brave
 - Firefox
