@@ -13,6 +13,7 @@ HOST='https://browsync.ct106.com'
 LANG={'en':'en','zh':'zh-Hans','de':'de','es':'es','fr':'fr','it':'it','ja':'ja','ko':'ko'}
 G=runpy.run_path(str(ROOT/'scripts/website-copy/growth-guides.py'))['GROWTH']
 CHROME_LABEL=runpy.run_path(str(ROOT/'scripts/website-copy/store-badges.py'))['CHROME_LABEL']
+SHOTS=runpy.run_path(str(ROOT/'scripts/website-copy/site-screenshots.py'))
 def chrome(l):return '/en/sync-safari-chrome-bookmarks/' if l=='en' else f'/guides/{l}/sync-safari-chrome-bookmarks/'
 def fx(l):return f'/guides/{l}/sync-safari-firefox-bookmarks/'
 def file(route):
@@ -67,7 +68,7 @@ for route in pages:
   assert G[l]['title'] in unescape(s) and G[l]['intro'] in unescape(s)
   assert len(re.findall('<section class="source-checked">',s))==6
   assert ('https://addons.mozilla.org/'+('zh-CN' if l=='zh' else 'en-US')+'/firefox/addon/brow-sync/') in s
-  assert '/screenshots/en/as1.jpg' in s and G[l]['caption'] in unescape(s)
+  assert f'/screenshots/{l}/laptop-browsers.jpg' in s and SHOTS['BROWSER_CAPTION'][l] in unescape(s)
   assert 'https://floccus.org/faq/' in s and 'https://support.mozilla.org/en-US/kb/importing-safari-data-firefox' in s
   assert '{{' not in s
   assert a.meta['og:image']==HOST+'/assets/browsync-share-icon.jpg'

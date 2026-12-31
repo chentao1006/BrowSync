@@ -11,6 +11,8 @@ from share_metadata import normalize
 ROOT = Path(__file__).resolve().parents[1]
 HOST = 'https://browsync.ct106.com'
 BADGES = runpy.run_path(str(ROOT/'scripts/website-copy/store-badges.py'))
+SHOTS = runpy.run_path(str(ROOT/'scripts/website-copy/site-screenshots.py'))
+BROWSER_ICONS = runpy.run_path(str(ROOT/'scripts/website-copy/browser-icons.py'))
 LANGS = {'zh': ('zh-CN', 'zh_CN', '简体中文'), 'en': ('en', 'en_US', 'English'),
          'de': ('de', 'de_DE', 'Deutsch'), 'es': ('es', 'es_ES', 'Español'),
          'fr': ('fr', 'fr_FR', 'Français'), 'it': ('it', 'it_IT', 'Italiano'),
@@ -149,9 +151,6 @@ def translate(page, lang, copy):
         page = page.replace(f'aria-label="{english}"', f'aria-label="{copy[token]}"')
     page = re.sub(r'(<img[^>]+data-app-store-badge[^>]+alt=")[^"]*(")',
                   lambda m: m[1] + html.escape(copy['appStore.alt']) + m[2], page)
-    shot_labels = ['feat1.title','feat2.title','feat1.title','feat3.title','feat7.title','browsers.title','feat4.title','hero.eyebrow']
-    page = re.sub(r'(src="screenshots/en/00000([1-8]).jpg" alt=")[^"]+(")',
-                  lambda m: m[1] + html.escape(f"BrowSync · {copy['screenshot']} · {copy[shot_labels[int(m[2])-1]][2:].strip() if int(m[2]) < 8 else copy['hero.eyebrow']}") + m[3], page)
     page = page.replace('alt="Large Screenshot"', f'alt="{copy["screenshot"]}"').replace('alt="Logo"', 'alt="BrowSync"')
     page = page.replace('BrowSync - Cross-Browser Routing &amp; Sync Hub | Product Hunt', 'BrowSync | Product Hunt').replace('Featured on HiCyou', 'BrowSync | HiCyou').replace('title="Firefox Add-on"', 'title="Firefox Add-ons"')
     page = re.sub(r'(<a id="footer-readme-link" href=")README.md(")', rf'\g<1>/guides/{lang}/\2', page)
@@ -171,6 +170,8 @@ def main():
         out = ROOT / (URLS[lang].lstrip('/')+'index.html')
         out.parent.mkdir(exist_ok=True)
         page = BADGES['localize_badges'](page, lang)
+        page = SHOTS['localize_home'](page, lang)
+        page = BROWSER_ICONS['localize'](page, lang)
         page = normalize(page, out.relative_to(ROOT))
         out.write_text(page)
         if lang == 'zh':

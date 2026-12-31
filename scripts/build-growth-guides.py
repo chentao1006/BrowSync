@@ -2,7 +2,7 @@
 """Draft/refresh the high-intent browser-bookmark guides from existing static templates.
 
 All UI control names come from the app's committed localized strings. No external
-network accesses or publication. The public screenshots were already in the repo.
+network accesses or publication. Public screenshots are the captured, localized UI assets.
 """
 from pathlib import Path
 from html import escape, unescape
@@ -13,6 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 HOST='https://browsync.ct106.com'
 G=runpy.run_path(str(ROOT/'scripts/website-copy/growth-guides.py'))['GROWTH']
 BADGES=runpy.run_path(str(ROOT/'scripts/website-copy/store-badges.py'))
+SHOTS=runpy.run_path(str(ROOT/'scripts/website-copy/site-screenshots.py'))
 
 LANG={'en':'en','zh':'zh-Hans','de':'de','es':'es','fr':'fr','it':'it','ja':'ja','ko':'ko'}
 KEYS={'bookmark':'Bookmark Sync Title','participating':'Participating Browsers','grant':'Grant Access',
@@ -82,7 +83,7 @@ def guide(lang):
  # x-default to the new cluster; share metadata uses the official app icon.
  template=re.sub(r'<link rel="alternate" hreflang="x-default"[^>]*>','',template)
  template=template.replace('</head>',f'<link rel="alternate" hreflang="x-default" href="{HOST}{firefox("en")}">\n</head>')
- fig=f'<figure class="guide-figure"><div class="screen"><img src="/screenshots/en/as1.jpg" width="2880" height="1800" alt="{escape(g["caption"],quote=True)}" loading="lazy" decoding="async"></div><figcaption>{escape(g["caption"])}</figcaption></figure>'
+ fig=f'<figure class="guide-figure"><div class="screen"><img src="{SHOTS["shot_path"](lang,"laptop-browsers.jpg")}" width="2600" height="1800" alt="{escape(SHOTS["BROWSER_CAPTION"][lang],quote=True)}" loading="lazy" decoding="async"></div><figcaption>{escape(SHOTS["BROWSER_CAPTION"][lang])}</figcaption></figure>'
  sections=''.join(f'<section class="source-checked"><h2>{escape(h)}</h2><p>{inline(p,lang)}</p></section>' for h,p in g['steps'])
  related='<nav class="related"><h2>'+escape(g['guides'])+'</h2><ul>'+''.join('<li>'+anchor(route,heading(route))+'</li>' for route in (chrome(lang),compare(lang),index(lang)))+'</ul></nav>'
  article='<article><h1>'+escape(g['title'])+'</h1><p class="lead">'+escape(g['intro'])+'</p>'+actions(lang,'firefox')+fig+sections+actions(lang,'firefox')+related+'</article>'
@@ -127,6 +128,7 @@ if __name__=='__main__':
  for lang in LANG: guide(lang);update_chrome(lang);update_comparison(lang);update_index(lang)
  sitemap()
  BADGES['normalize_all']()
+ SHOTS['localize_all_guides']()
  for lang in LANG:
   for route in (firefox(lang),chrome(lang),compare(lang),index(lang)):
    p=file(route); p.write_text(normalize(p.read_text(), p.relative_to(ROOT)))

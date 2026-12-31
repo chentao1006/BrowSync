@@ -39,7 +39,7 @@ Safari 扩展随主 App 提供，会自动连接。Chrome 和 Firefox 浏览器�
 **原生支持的浏览器：**
 - Safari
 - Google Chrome
-- Arc
+- Arc ([2026-12-22 已停止服务](https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect))
 - Microsoft Edge
 - Brave
 - Firefox
@@ -57,10 +57,10 @@ Safari 扩展随主 App 提供，会自动连接。Chrome 和 Firefox 浏览器�
 
 | | |
 |:---:|:---:|
-| ![截图 1](screenshots/zh/000001.jpg) | ![截图 2](screenshots/zh/000002.jpg) |
-| ![截图 3](screenshots/zh/000003.jpg) | ![截图 4](screenshots/zh/000004.jpg) |
-| ![截图 5](screenshots/zh/000005.jpg) | ![截图 6](screenshots/zh/000006.jpg) |
-| ![截图 7](screenshots/zh/000007.jpg) | ![截图 8](screenshots/zh/000008.jpg) |
+| ![链接分流](screenshots/zh/000001.jpg) | ![书签同步设置](screenshots/zh/000002.jpg) |
+| ![分流规则编辑](screenshots/zh/000003.jpg) | ![登录状态同步](screenshots/zh/000004.jpg) |
+| ![跨浏览器标签页共享](screenshots/zh/000005.jpg) | ![已安装的浏览器](screenshots/zh/000006.jpg) |
+| ![通用设置](screenshots/zh/000007.jpg) | ![关于同览](screenshots/zh/000008.jpg) |
 
 ## 🛠 安装与设置
 

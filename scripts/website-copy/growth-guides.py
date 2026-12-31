@@ -4,7 +4,7 @@ GROWTH = {
  'title':'How to sync Safari and Firefox bookmarks on the same Mac',
  'description':'Keep Safari and Firefox’s native bookmark folders in sync on one Mac, without a cloud bookmark account. Follow the setup, test a free manual sync and learn when Pro is needed.',
  'intro':'Use Safari for personal browsing and Firefox for other websites? BrowSync can keep selected native bookmark folders aligned on the same Mac, so you can find a saved page in the browser you already use. You do not need a separate bookmark library or a sync server.',
- 'caption':'BrowSync’s real browser-management interface (Safari, Chrome and Edge shown). Your installed and connected Firefox will appear in this list.',
+ 'caption':'BrowSync’s native browser list, showing Safari, Chrome, Firefox and Edge connected in an example configuration.',
  'steps':[
  ('1. Install the Mac app and connect Firefox','Install BrowSync for macOS 13 or later first. In the Firefox profile you intend to use, install the {{addon}}. Open BrowSync and Firefox, then allow Firefox to connect in the Mac app. If you previously denied it, go to {{browsers}} and choose {{reauthorize}}. The extension alone does not synchronize Safari bookmarks.'),
  ('2. Grant access to Safari and choose folders','Open {{bookmark}} → {{participating}}. If shown, use {{grant}} next to Safari to confirm the preselected ~/Library/Safari folder. Select Safari and Firefox. Create a small test folder in each browser, then choose them in {{strategy}} → {{folders}}. Bookmarks outside those folders are not part of this sync.'),
@@ -29,7 +29,7 @@ GROWTH = {
  'title':'如何在同一台 Mac 上同步 Safari 和 Firefox 原生书签',
  'description':'在 Mac 上同步 Safari 和 Firefox 自身的书签文件夹，无需云端书签账户。逐步配置、免费手动测试并了解何时需要 Pro。',
  'intro':'平时用 Safari，另一些网站用 Firefox？同览可以让同一台 Mac 上选定的原生书签文件夹保持一致，在浏览器里直接找到保存的网页，无需另外维护一套书签库或架设同步服务器。',
- 'caption':'同览真实的浏览器管理界面（示例显示 Safari、Chrome、Edge）。安装并连接 Firefox 后，它也会出现在此列表中。',
+ 'caption':'同览的真实浏览器管理界面（示例配置）：Safari、Chrome、Firefox 和 Edge 均已连接。',
  'steps':[
  ('1. 安装 Mac 应用并连接 Firefox','先安装 macOS 版同览（macOS 13 或更新版本），在准备使用的 Firefox 配置中安装 {{addon}}。打开同览和 Firefox，在 Mac 应用中批准 Firefox 连接。若曾拒绝连接，进入 {{browsers}} 选择 {{reauthorize}}。仅安装扩展不能同步 Safari 书签。'),
  ('2. 授权 Safari 并选择文件夹','进入 {{bookmark}} → {{participating}}，若 Safari 旁显示 {{grant}}，点击并确认预选的 ~/Library/Safari 文件夹。选中 Safari 和 Firefox，在两个浏览器中各建一个小测试文件夹，然后在 {{strategy}} → {{folders}} 中选择它们。所选文件夹之外的书签不在此次同步范围内。'),
@@ -53,7 +53,7 @@ GROWTH = {
  'title':'Safari- und Firefox-Lesezeichen auf demselben Mac synchronisieren',
  'description':'Native Lesezeichenordner von Safari und Firefox auf einem Mac abgleichen. Ohne Cloud-Lesezeichenkonto, mit kostenlosem manuellem Test und automatischer Synchronisierung mit Pro.',
  'intro':'Safari für den Alltag und Firefox für andere Websites? BrowSync gleicht ausgewählte native Lesezeichenordner auf demselben Mac ab. Deine Links bleiben in den Browsern, ohne separate Lesezeichenbibliothek oder Sync-Server.',
- 'caption':'Echte Browserübersicht von BrowSync (Safari, Chrome und Edge). Installiere und verbinde Firefox, damit er ebenfalls angezeigt wird.',
+ 'caption':'Die native Browserübersicht von BrowSync mit Safari, Chrome, Firefox und Edge in einer Beispielkonfiguration.',
  'steps':[
  ('1. Mac-App installieren und Firefox verbinden','Installiere BrowSync für macOS 13 oder neuer und das {{addon}} im gewünschten Firefox-Profil. Öffne beide und erlaube Firefox die Verbindung in der Mac-App. Wurde sie abgelehnt, wähle unter {{browsers}} die Option {{reauthorize}}. Die Erweiterung allein synchronisiert keine Safari-Lesezeichen.'),
  ('2. Safari-Zugriff und Ordner wählen','Öffne {{bookmark}} → {{participating}}, falls angezeigt, wähle bei Safari {{grant}} und bestätige ~/Library/Safari. Wähle Safari und Firefox. Lege in beiden Browsern einen kleinen Testordner an und wähle diese unter {{strategy}} → {{folders}}. Andere Ordner zählen nicht zu dieser Synchronisierung.'),
@@ -76,7 +76,7 @@ GROWTH = {
  'title':'Cómo sincronizar marcadores de Safari y Firefox en el mismo Mac',
  'description':'Sincroniza carpetas de marcadores nativas de Safari y Firefox en un Mac, sin una cuenta de marcadores en la nube. Prueba la sincronización manual gratuita y conoce Pro.',
  'intro':'¿Usas Safari a diario y Firefox para otros sitios? BrowSync mantiene alineadas las carpetas de marcadores nativas que elijas en el mismo Mac, sin una biblioteca web aparte ni un servidor de sincronización.',
- 'caption':'Interfaz real de BrowSync, con Safari, Chrome y Edge. Firefox aparecerá cuando esté instalado y conectado.',
+ 'caption':'Vista nativa de navegadores de BrowSync con Safari, Chrome, Firefox y Edge conectados en una configuración de ejemplo.',
  'steps':[
  ('1. Instala la app para Mac y conecta Firefox','Instala BrowSync para macOS 13 o posterior y {{addon}} en el perfil de Firefox que usarás. Abre ambas aplicaciones y autoriza la conexión de Firefox en la app para Mac. Si la denegaste, usa {{browsers}} → {{reauthorize}}. La extensión por sí sola no sincroniza Safari.'),
  ('2. Autoriza Safari y elige carpetas','Abre {{bookmark}} → {{participating}}, si aparece, usa {{grant}} junto a Safari y confirma ~/Library/Safari. Selecciona Safari y Firefox. Crea una pequeña carpeta de prueba en cada navegador y elígelas en {{strategy}} → {{folders}}. Las demás carpetas quedan fuera de la sincronización.'),
@@ -99,7 +99,7 @@ GROWTH = {
  'title':'Synchroniser les favoris Safari et Firefox sur le même Mac',
  'description':'Synchronisez les dossiers de favoris natifs de Safari et Firefox sur un seul Mac, sans compte de favoris cloud. Test manuel gratuit et synchronisation automatique avec Pro.',
  'intro':'Safari au quotidien et Firefox pour certains sites ? BrowSync aligne les dossiers de favoris natifs sélectionnés sur le même Mac, sans bibliothèque web séparée ni serveur de synchronisation.',
- 'caption':'Interface réelle de BrowSync présentant Safari, Chrome et Edge. Firefox apparaîtra une fois installé et connecté.',
+ 'caption':'Écran natif de BrowSync présentant Safari, Chrome, Firefox et Edge connectés dans une configuration d’exemple.',
  'steps':[
  ('1. Installer l’app Mac et connecter Firefox','Installez BrowSync pour macOS 13 ou supérieur et {{addon}} dans le profil Firefox souhaité. Ouvrez les deux applications et autorisez Firefox dans l’app Mac. Après un refus, utilisez {{browsers}} → {{reauthorize}}. L’extension seule ne synchronise pas Safari.'),
  ('2. Autoriser Safari et choisir les dossiers','Ouvrez {{bookmark}} → {{participating}}, si l’option apparaît, utilisez {{grant}} pour Safari et confirmez ~/Library/Safari. Sélectionnez Safari et Firefox. Créez un petit dossier test par navigateur et choisissez-les dans {{strategy}} → {{folders}}. Les autres dossiers restent hors du périmètre.'),
@@ -122,7 +122,7 @@ GROWTH = {
  'title':'Come sincronizzare i segnalibri di Safari e Firefox sullo stesso Mac',
  'description':'Sincronizza le cartelle native di Safari e Firefox sullo stesso Mac, senza un account cloud. Prova la sincronizzazione manuale gratuita e quella automatica con Pro.',
  'intro':'Safari per tutti i giorni e Firefox per altri siti? BrowSync allinea le cartelle di segnalibri native selezionate sullo stesso Mac, senza una libreria web separata o un server di sincronizzazione.',
- 'caption':'Interfaccia reale di BrowSync con Safari, Chrome ed Edge. Firefox comparirà dopo installazione e connessione.',
+ 'caption':'Schermata nativa dei browser in BrowSync, con Safari, Chrome, Firefox ed Edge collegati in una configurazione di esempio.',
  'steps':[
  ('1. Installa l’app Mac e collega Firefox','Installa BrowSync per macOS 13 o successivo e {{addon}} nel profilo Firefox scelto. Apri entrambi e autorizza la connessione nella app Mac. Se l’hai negata, usa {{browsers}} → {{reauthorize}}. La sola estensione non sincronizza Safari.'),
  ('2. Autorizza Safari e scegli le cartelle','Apri {{bookmark}} → {{participating}}, se disponibile, usa {{grant}} accanto a Safari e conferma ~/Library/Safari. Seleziona Safari e Firefox. Crea una piccola cartella di prova in ciascun browser e selezionale in {{strategy}} → {{folders}}. Le altre cartelle sono escluse.'),
@@ -145,7 +145,7 @@ GROWTH = {
  'title':'同じMacでSafariとFirefoxのブックマークを同期する方法',
  'description':'SafariとFirefoxの標準ブックマークフォルダを同じMacで同期。クラウドのブックマークアカウントなしで無料の手動同期を試し、Proの自動同期も確認できます。',
  'intro':'普段はSafari、別のサイトはFirefox？BrowSyncは同じMacで選択した標準ブックマークフォルダを同期するため、専用のウェブブックマーク庫や同期サーバーは不要です。',
- 'caption':'BrowSyncの実際のブラウザ管理画面（Safari、Chrome、Edgeを表示）。Firefoxをインストールして接続すると一覧に表示されます。',
+ 'caption':'BrowSync の実際のブラウザ管理画面。例として Safari、Chrome、Firefox、Edge が接続されています。',
  'steps':[
  ('1. Macアプリを入れてFirefoxを接続','macOS 13以降のBrowSyncをインストールし、使うFirefoxプロファイルに{{addon}}を追加します。両方を起動し、MacアプリでFirefoxの接続を許可します。拒否していた場合は{{browsers}} → {{reauthorize}}。拡張機能だけではSafariを同期できません。'),
  ('2. Safariへのアクセスを許可しフォルダを選択','{{bookmark}} → {{participating}}でSafariの{{grant}}が表示されたら選び、~/Library/Safariを確認します。SafariとFirefoxを選択し、双方に小さなテストフォルダを作って{{strategy}} → {{folders}}で指定します。それ以外のフォルダは同期対象外です。'),
@@ -168,7 +168,7 @@ GROWTH = {
  'title':'같은 Mac에서 Safari와 Firefox 북마크를 동기화하는 방법',
  'description':'Safari와 Firefox 기본 북마크 폴더를 같은 Mac에서 동기화하세요. 클라우드 북마크 계정 없이 무료 수동 동기화를 테스트하고 Pro 자동 동기화를 알아보세요.',
  'intro':'일상에서는 Safari를, 다른 사이트에서는 Firefox를 쓰시나요? BrowSync는 같은 Mac에서 선택한 기본 북마크 폴더를 맞춰 주므로 별도의 웹 북마크 보관함이나 동기화 서버가 필요하지 않습니다.',
- 'caption':'BrowSync의 실제 브라우저 관리 화면(Safari, Chrome, Edge 표시). Firefox를 설치하고 연결하면 목록에 나타납니다.',
+ 'caption':'BrowSync의 실제 브라우저 관리 화면입니다. 예시 구성에서 Safari, Chrome, Firefox와 Edge가 연결되어 있습니다.',
  'steps':[
  ('1. Mac 앱 설치 후 Firefox 연결','macOS 13 이상용 BrowSync를 설치하고 사용할 Firefox 프로필에 {{addon}}을 추가하세요. 두 앱을 열고 Mac 앱에서 Firefox 연결을 허용합니다. 전에 거부했다면 {{browsers}} → {{reauthorize}}를 선택하세요. 확장 기능만으로는 Safari 북마크를 동기화할 수 없습니다.'),
  ('2. Safari 접근 및 폴더 선택','{{bookmark}} → {{participating}}에서 Safari 옆 {{grant}}가 표시되면 선택하고 ~/Library/Safari를 확인합니다. Safari와 Firefox를 선택하고 각 브라우저에 작은 테스트 폴더를 생성한 뒤 {{strategy}} → {{folders}}에서 지정하세요. 다른 폴더는 동기화 대상이 아닙니다.'),

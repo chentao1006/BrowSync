@@ -42,7 +42,8 @@ section[id] {scroll-margin-top:140px;}
 
 /* Let the header occupy its own height (including wrapped language controls). */
 header {position:sticky;top:0;}
-.hero {margin-top:36px;}
+.hero {margin-top:24px;margin-bottom:42px;}
+.hero-visuals {max-width:540px;gap:16px;}
 .promo-img {padding-bottom:40px;}
 .carousel-btn {top:auto;bottom:4px;transform:none;width:32px;height:32px;font-size:1.2rem;}
 .carousel-dots {bottom:14px;pointer-events:none;}
@@ -50,7 +51,7 @@ header {position:sticky;top:0;}
 .carousel-btn.prev {left:8px;}
 .carousel-btn.next {right:8px;}
 @media(max-width:600px) {
-  .hero {margin-top:28px;}
+  .hero {margin-top:18px;}
   .hero h1 {font-size:clamp(2rem,8vw,2.7rem);word-break:normal;overflow-wrap:anywhere;line-height:1.15;}
   .nav-container,.controls {min-width:0;}
   .controls {flex-wrap:wrap;justify-content:flex-end;}
@@ -65,3 +66,19 @@ header {position:sticky;top:0;}
 .extension-badges {display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-width:0;}
 @media(max-width:1000px){.extension-badges{justify-content:center;}}
 @media(max-width:600px){.extension-badges{max-width:100%;}.cta-group{gap:12px;}}
+
+/* Keep the carousel stable with both close-up and laptop-framed screenshots. */
+.carousel-slides {aspect-ratio:1800/1540;background:#eaf0f8;}
+.carousel-slide,.carousel-slide a {height:100%;}
+.carousel-slide a {display:flex;align-items:center;justify-content:center;}
+.carousel-slide img {width:100%;height:100%;object-fit:contain;}
+.supported-browser-grid {display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;}
+.browser-chip {display:inline-flex;align-items:center;gap:8px;background:var(--bg);padding:6px 12px;border-radius:6px;border:1px solid var(--border);font-weight:500;}
+.browser-chip img {width:20px;height:20px;object-fit:contain;flex:none;}
+.browser-status {font-size:.72rem;color:var(--muted);text-decoration:underline;text-underline-offset:2px;}
+
+@media(max-width:600px) {
+  #browsers {padding:24px!important;}
+  .supported-browser-grid {gap:8px;}
+  .browser-chip {gap:6px;padding:6px 9px;font-size:.875rem;}
+}

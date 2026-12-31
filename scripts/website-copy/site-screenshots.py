@@ -1,0 +1,84 @@
+"""Pair the actual localized native macOS screenshots with each website locale."""
+import re
+from pathlib import Path
+from html import escape
+
+ROOT = Path(__file__).resolve().parents[2]
+VERSION='20261231-native-v139'
+SLUGS=('en','zh','de','es','fr','it','ja','ko')
+LABELS={
+ 'en':['Link Router','Bookmark sync settings','Routing rule editor','Session and state sync','Cross-browser tab sharing','Installed browsers','General settings','About BrowSync'],
+ 'zh':['链接分流','书签同步设置','分流规则编辑','登录状态同步','跨浏览器标签页共享','已安装的浏览器','通用设置','关于同览'],
+ 'de':['Browser-Router','Lesezeichen-Synchronisierung','Routing-Regel bearbeiten','Status-Synchronisierung','Browserübergreifende Tab-Freigabe','Installierte Browser','Allgemeine Einstellungen','Über BrowSync'],
+ 'es':['Enrutador de enlaces','Sincronización de marcadores','Editor de reglas','Sincronización de sesiones','Compartir pestañas entre navegadores','Navegadores instalados','Ajustes generales','Acerca de BrowSync'],
+ 'fr':['Routeur de liens','Synchronisation des favoris','Éditeur de règles','Synchronisation des sessions','Partage d’onglets entre navigateurs','Navigateurs installés','Réglages généraux','À propos de BrowSync'],
+ 'it':['Instradamento dei link','Sincronizzazione dei segnalibri','Editor delle regole','Sincronizzazione delle sessioni','Condivisione delle schede','Browser installati','Impostazioni generali','Informazioni su BrowSync'],
+ 'ja':['ブラウザルーター','ブックマーク同期設定','振り分けルールの編集','ログイン状態の同期','ブラウザ間のタブ共有','インストール済みブラウザ','一般設定','BrowSync について'],
+ 'ko':['링크 라우터','북마크 동기화 설정','라우팅 규칙 편집','로그인 상태 동기화','브라우저 간 탭 공유','설치된 브라우저','일반 설정','BrowSync 정보'],
+}
+BROWSER_CAPTION={
+ 'en':'BrowSync’s native browser list, showing Safari, Chrome, Firefox and Edge connected in an example configuration.',
+ 'zh':'同览的真实浏览器管理界面（示例配置）：Safari、Chrome、Firefox 和 Edge 均已连接。',
+ 'de':'Die native Browserübersicht von BrowSync mit Safari, Chrome, Firefox und Edge in einer Beispielkonfiguration.',
+ 'es':'Vista nativa de navegadores de BrowSync con Safari, Chrome, Firefox y Edge conectados en una configuración de ejemplo.',
+ 'fr':'Écran natif de BrowSync présentant Safari, Chrome, Firefox et Edge connectés dans une configuration d’exemple.',
+ 'it':'Schermata nativa dei browser in BrowSync, con Safari, Chrome, Firefox ed Edge collegati in una configurazione di esempio.',
+ 'ja':'BrowSync の実際のブラウザ管理画面。例として Safari、Chrome、Firefox、Edge が接続されています。',
+ 'ko':'BrowSync의 실제 브라우저 관리 화면입니다. 예시 구성에서 Safari, Chrome, Firefox와 Edge가 연결되어 있습니다.',
+}
+ROUTER_CAPTION={
+ 'en':'BrowSync’s real Link Router. The fallback browser is at the top, followed by example rules and their target browsers.',
+ 'zh':'同览的真实链接分流界面：上方为兜底浏览器，下方是示例规则及其目标浏览器。',
+ 'de':'Der echte Browser-Router von BrowSync: oben der Standardbrowser, darunter Beispielregeln und Zielbrowser.',
+ 'es':'Enrutador real de BrowSync: arriba aparece el navegador predeterminado, debajo las reglas de ejemplo y sus destinos.',
+ 'fr':'Écran réel du routeur BrowSync : navigateur par défaut en haut, puis des exemples de règles et leurs destinations.',
+ 'it':'Schermata reale del router BrowSync: in alto il browser predefinito, sotto le regole di esempio e le destinazioni.',
+ 'ja':'BrowSync の実際のブラウザルーター画面。上に既定のブラウザ、その下に振り分けルールの例があります。',
+ 'ko':'실제 BrowSync 링크 라우팅 화면입니다. 위쪽은 기본 브라우저, 아래쪽은 예시 규칙과 대상 브라우저입니다.',
+}
+
+def shot_path(locale,file):
+ return f'/screenshots/{locale}/{file}?v={VERSION}'
+
+def localize_home(page,locale):
+ # Use the close-up window for detailed UI and the MacBook-style device artwork
+ # for the browser-list slide, with one click revealing the full-resolution window.
+ pattern=re.compile(r'(<div class="carousel-slide"><a href=")[^"]*?/((?:00000[1-8])\.jpg)(?:\?[^"]*)?("><img src=")[^"]+(" alt=")[^"]*(" width=")\d+(" height=")\d+(")')
+ def replace(m):
+  i=int(m[2][5])
+  img='laptop-home.jpg' if i==6 else m[2]
+  w,h=(1800,1540)
+  title=escape(f'BrowSync · {LABELS[locale][i-1]}',quote=True)
+  return f'{m[1]}{shot_path(locale,m[2])}{m[3]}{shot_path(locale,img)}{m[4]}{title}{m[5]}{w}{m[6]}{h}{m[7]}'
+ page,n=pattern.subn(replace,page)
+ assert n==8,(locale,n)
+ page=page.replace('lightboxImg.src = img.src;', 'lightboxImg.src = link.href;')
+ return page
+
+def localize_guides(page,locale):
+ def replace(m):
+  figure=m[0]
+  figure=re.sub(r'<a class="guide-screenshot-link"[^>]*>(.*?)</a>',r'\1',figure,flags=re.S)
+  kind='router' if re.search(r'(?:000001|laptop-router)\.jpg',figure) else 'browsers'
+  caption=ROUTER_CAPTION[locale] if kind=='router' else BROWSER_CAPTION[locale]
+  file=f'laptop-{kind}.jpg'
+  figure=re.sub(r'(<img src=")[^"]*?/screenshots/[^"]+(")', lambda x:x[1]+shot_path(locale,file)+x[2],figure,count=1)
+  # Existing absolute paths begin with "/screenshots", so handle them directly.
+  figure=re.sub(r'(<img src=")/screenshots/[^"]+(")', lambda x:x[1]+shot_path(locale,file)+x[2],figure,count=1)
+  figure=re.sub(r' width="\d+" height="\d+"',' width="2600" height="1800"',figure,count=1)
+  figure=re.sub(r' alt="[^"]*"',f' alt="{escape(caption,quote=True)}"',figure,count=1)
+  figure=re.sub(r'<figcaption>.*?</figcaption>',f'<figcaption>{escape(caption)}</figcaption>',figure,count=1,flags=re.S)
+  closeup=shot_path(locale,'000001.jpg' if kind=='router' else '000006.jpg')
+  figure=re.sub(r'(<img\b[^>]*src="/screenshots/[^"]+"[^>]*>)',lambda x:f'<a class="guide-screenshot-link" href="{closeup}" target="_blank" rel="noopener">{x[1]}</a>',figure,count=1)
+  return figure
+ return re.sub(r'<figure\b[^>]*>[^<]*<div[^>]*>\s*(?:<a class="guide-screenshot-link"[^>]*>)?<img\b[^>]*src="/screenshots/[^"]+"[^>]*>.*?</figure>',replace,page,flags=re.S)
+
+def localize_all_guides():
+ for p in [*(ROOT/'guides').rglob('index.html'), ROOT/'en/sync-safari-chrome-bookmarks/index.html']:
+  rel=p.relative_to(ROOT).parts
+  locale=rel[1] if rel[0]=='guides' else rel[0]
+  if locale not in SLUGS: continue
+  old=p.read_text();new=localize_guides(old,locale)
+  if new!=old:p.write_text(new)
+
+if __name__=='__main__':localize_all_guides()

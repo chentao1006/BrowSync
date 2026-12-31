@@ -39,7 +39,7 @@ BrowSync supports a wide range of browsers out of the box, and allows you to add
 **Natively Supported:**
 - Safari
 - Google Chrome
-- Arc
+- Arc ([discontinued on 2026-12-22](https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect))
 - Microsoft Edge
 - Brave
 - Firefox
@@ -57,10 +57,10 @@ If your favorite Chromium-based browser is not on the list, you can easily add i
 
 | | |
 |:---:|:---:|
-| ![Screenshot 1](screenshots/en/000001.jpg) | ![Screenshot 2](screenshots/en/000002.jpg) |
-| ![Screenshot 3](screenshots/en/000003.jpg) | ![Screenshot 4](screenshots/en/000004.jpg) |
-| ![Screenshot 5](screenshots/en/000005.jpg) | ![Screenshot 6](screenshots/en/000006.jpg) |
-| ![Screenshot 7](screenshots/en/000007.jpg) | ![Screenshot 8](screenshots/en/000008.jpg) |
+| ![Link Router](screenshots/en/000001.jpg) | ![Bookmark sync settings](screenshots/en/000002.jpg) |
+| ![Routing rule editor](screenshots/en/000003.jpg) | ![Session and state sync](screenshots/en/000004.jpg) |
+| ![Cross-browser tab sharing](screenshots/en/000005.jpg) | ![Installed browsers](screenshots/en/000006.jpg) |
+| ![General settings](screenshots/en/000007.jpg) | ![About BrowSync](screenshots/en/000008.jpg) |
 
 ## 🛠 Installation & Setup
 
