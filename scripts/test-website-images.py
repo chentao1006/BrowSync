@@ -77,8 +77,10 @@ for path in [ROOT/'index.html',*(ROOT/l/'index.html' for l in locales)]:
     assert 'await loadSlide(index)' in path.read_text(),path
     assert 'observer.observe(carousel)' in path.read_text(),path
     hero=path.read_text().split('<section class="hero">',1)[1].split('</section>',1)[0]
-    assert 'class="sync-illustration"' in hero and 'id="carousel"' not in hero and '/screenshots/' not in hero,path
-    assert all(hero.count(f'>{name}</span>')==3 for name in ('Apple','GitHub','MDN')),path
+    assert 'class="sync-illustration browser-scene"' in hero and 'id="carousel"' not in hero and '/screenshots/' not in hero,path
+    assert all(hero.count(f'>{name}</span>')==2 for name in ('Apple','GitHub','MDN')),path
+    assert all(f'demo-{name}' in hero for name in ('safari','chrome','firefox','route','shared-label')),path
+    assert hero.count('<b>Alex</b>')==2 and hero.count('work.example.com')==3,path
     assert path.read_text().index('id="browsers"')<path.read_text().index('id="app-preview"')<path.read_text().index('id="plans"'),path
     assert path.read_text().count('class="macbook-frame"')==1,path
     assert path.read_text().split('class="macbook-frame"',1)[1].index('id="carousel"') < path.read_text().split('class="macbook-frame"',1)[1].index('id="carousel-dots"'),path
