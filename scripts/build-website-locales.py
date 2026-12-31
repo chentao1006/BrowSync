@@ -5,10 +5,12 @@ import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
+import runpy
 from share_metadata import normalize
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = 'https://browsync.ct106.com'
+BADGES = runpy.run_path(str(ROOT/'scripts/website-copy/store-badges.py'))
 LANGS = {'zh': ('zh-CN', 'zh_CN', '简体中文'), 'en': ('en', 'en_US', 'English'),
          'de': ('de', 'de_DE', 'Deutsch'), 'es': ('es', 'es_ES', 'Español'),
          'fr': ('fr', 'fr_FR', 'Français'), 'it': ('it', 'it_IT', 'Italiano'),
@@ -168,6 +170,7 @@ def main():
             page = shared(translate(sources['en'], lang, copy), lang, copy)
         out = ROOT / (URLS[lang].lstrip('/')+'index.html')
         out.parent.mkdir(exist_ok=True)
+        page = BADGES['localize_badges'](page, lang)
         page = normalize(page, out.relative_to(ROOT))
         out.write_text(page)
         if lang == 'zh':

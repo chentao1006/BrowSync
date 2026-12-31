@@ -40,11 +40,14 @@ for path in files:
         asset=urlsplit(urljoin(base,img['src'])).path
         assert (ROOT/asset.lstrip('/')).is_file(),(rel,asset)
         if kind=='mac':
-            zh=rel=='index.html' or rel.startswith(('zh/','guides/zh/','blog/zh/'))
-            assert asset.endswith('download-on-app-store-'+('zh' if zh else 'en')+'.svg'),(rel,asset)
+            lang='zh' if rel=='index.html' else rel.split('/')[1 if rel.startswith(('guides/','blog/')) else 0]
+            assert asset.endswith('download-on-app-store-'+lang+'.svg'),(rel,asset)
             assert img.get('alt'),rel
         elif kind=='chrome':
             assert asset.endswith('chrome-web-store-badge.png') and img.get('alt'),(rel,asset)
+            lang='zh' if rel=='index.html' else rel.split('/')[1 if rel.startswith(('guides/','blog/')) else 0]
+            assert ('store-local-label' in m['body'])==(lang!='en'),rel
+            assert img['alt']==BADGES['CHROME_LABEL'][lang],rel
         else:
             assert asset=='/ChromiumExtension/icons/firefox.png' and 'badge-label' in m['body'] and 'badge-name' in m['body'],rel
             assert 'aria-label=' in m['attrs'],rel

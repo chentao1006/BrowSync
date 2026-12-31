@@ -12,6 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 HOST='https://browsync.ct106.com'
 LANG={'en':'en','zh':'zh-Hans','de':'de','es':'es','fr':'fr','it':'it','ja':'ja','ko':'ko'}
 G=runpy.run_path(str(ROOT/'scripts/website-copy/growth-guides.py'))['GROWTH']
+CHROME_LABEL=runpy.run_path(str(ROOT/'scripts/website-copy/store-badges.py'))['CHROME_LABEL']
 def chrome(l):return '/en/sync-safari-chrome-bookmarks/' if l=='en' else f'/guides/{l}/sync-safari-chrome-bookmarks/'
 def fx(l):return f'/guides/{l}/sync-safari-firefox-bookmarks/'
 def file(route):
@@ -78,7 +79,7 @@ for route in pages:
   if l:
    assert G[l]['chrome_boost'] in unescape(s),route
    assert s.count('<!-- growth:chrome-intro:start -->')==1
-   assert G[l]['mac_button'] in unescape(s) and G[l]['chrome_button'] in unescape(s)
+   assert G[l]['mac_button'] in unescape(s) and CHROME_LABEL[l] in unescape(s)
    assert fx(l) in s
   elif 'bookmark-sync-vs-import' in route:
    l=route.split('/')[2]

@@ -16,6 +16,20 @@ FIREFOX_LABEL = {
     'es': 'Complemento para', 'fr': 'Extension pour', 'it': 'Componente per',
     'ja': 'アドオンを入手', 'ko': '부가 기능 받기',
 }
+# Use the exact official Apple artwork for the page locale. Chrome's official
+# graphic is only available in English, so its localized name is outside the art.
+MAC_LABEL = {
+    'en': 'Download on the App Store', 'zh': '从 App Store 下载',
+    'de': 'Im App Store laden', 'es': 'Descargar en el App Store',
+    'fr': 'Télécharger dans l’App Store', 'it': 'Scarica su App Store',
+    'ja': 'App Store からダウンロード', 'ko': 'App Store에서 다운로드',
+}
+CHROME_LABEL = {
+    'en': 'Available in the Chrome Web Store', 'zh': '安装 Chrome 扩展',
+    'de': 'Chrome-Erweiterung installieren', 'es': 'Instalar extensión de Chrome',
+    'fr': 'Installer l’extension Chrome', 'it': 'Installa l’estensione Chrome',
+    'ja': 'Chrome 拡張機能をインストール', 'ko': 'Chrome 확장 프로그램 설치',
+}
 ANCHOR = re.compile(r'<a\b(?P<attrs>[^>]*)>(?P<body>.*?)</a>', re.S | re.I)
 HREF = re.compile(r'\bhref="([^"]+)"')
 CLASS = re.compile(r'\bclass="([^"]+)"')
@@ -34,15 +48,45 @@ def badge(url, label, lang):
     url = escape(unescape(url), quote=True)
     which = store(url)
     if which == 'mac':
-        art = MARKETING + 'download-on-app-store-' + ('zh' if lang == 'zh' else 'en') + '.svg'
+        art = MARKETING + 'download-on-app-store-' + lang + '.svg'
         return f'<a href="{url}" class="store-badge app-store-badge" aria-label="{label}"><img src="{art}" alt="{label}"></a>'
     if which == 'chrome':
-        localized = ' chrome-store-localized' if lang == 'zh' else ''
-        caption = '<span class="store-local-label" aria-hidden="true">安装 Chrome 扩展</span>' if lang == 'zh' else ''
+        localized = ' chrome-store-localized' if lang != 'en' else ''
+        caption = f'<span class="store-local-label" aria-hidden="true">{escape(CHROME_LABEL[lang])}</span>' if lang != 'en' else ''
         return f'<a href="{url}" class="extension-badge chrome-store{localized}" aria-label="{label}"><img src="{MARKETING}chrome-web-store-badge.png" alt="{label}" width="206" height="58">{caption}</a>'
     if which == 'firefox':
         return f'<a href="{url}" class="extension-badge firefox-store" aria-label="{label}"><img src="{FIREFOX_ICON}" alt="" width="28" height="28"><span><span class="badge-label">{FIREFOX_LABEL[lang]}</span><span class="badge-name">Firefox</span></span></a>'
     raise ValueError(url)
+
+def localize_badges(page, lang):
+    """Localize existing badges as well as generated CTA anchors; keep link attributes."""
+    def replace(m):
+        h = HREF.search(m['attrs'])
+        c = CLASS.search(m['attrs'])
+        if not h or not c: return m[0]
+        kind = store(h[1])
+        if not kind: return m[0]
+        classes = c[1].split()
+        if kind == 'mac' and 'app-store-badge' in classes:
+            return re.sub(r'download-on-app-store-[a-z]+\.svg',
+                          f'download-on-app-store-{lang}.svg', m[0])
+        if kind != 'chrome' or 'chrome-store' not in classes: return m[0]
+        attrs = m['attrs']
+        body = m['body']
+        classes = [x for x in classes if x != 'chrome-store-localized']
+        if lang != 'en': classes.append('chrome-store-localized')
+        attrs = CLASS.sub('class="' + ' '.join(classes) + '"', attrs, count=1)
+        label = escape(CHROME_LABEL[lang], quote=True)
+        if 'aria-label=' in attrs:
+            attrs = re.sub(r'aria-label="[^"]*"', lambda _: f'aria-label="{label}"', attrs, count=1)
+        else:
+            attrs += f' aria-label="{label}"'
+        body = re.sub(r'\s*<span class="store-local-label"[^>]*>.*?</span>', '', body, flags=re.S)
+        body = re.sub(r'(<img\b[^>]*?\balt=")[^"]*(")', lambda x:x[1]+label+x[2], body, count=1)
+        if lang != 'en':
+            body += f'<span class="store-local-label" aria-hidden="true">{label}</span>'
+        return f'<a{attrs}>{body}</a>'
+    return ANCHOR.sub(replace,page)
 
 def normalize_page(path):
     lang = path.relative_to(ROOT).parts[1 if path.relative_to(ROOT).parts[0] in ('guides', 'blog') else 0]
@@ -62,7 +106,7 @@ def normalize_page(path):
         if not label: return m[0]
         count += 1
         return badge(href[1], label, lang)
-    out = ANCHOR.sub(replace, s)
+    out = localize_badges(ANCHOR.sub(replace, s), lang)
     if out != s: path.write_text(out)
     return count
 
