@@ -95,7 +95,7 @@ for path in [ROOT/'index.html',*(ROOT/l/'index.html' for l in locales)]:
     assert path.read_text().split('class="macbook-frame"',1)[1].index('id="carousel"') < path.read_text().split('class="macbook-frame"',1)[1].index('id="carousel-dots"'),path
     assert 'lightboxImg.src = link.href' in path.read_text()
     chips=[a for tag,a in p.tags if tag=='span' and 'data-browser' in a]
-    assert {a['data-browser'] for a in chips}=={row[0] for row in ICONS['BROWSERS']} and len(chips)==12,path
+    assert [a['data-browser'] for a in chips]==[row[0] for row in ICONS['BROWSERS']] and len(chips)==12 and chips[-1]['data-browser']=='arc',path
     part=path.read_text().split('<div class="supported-browser-grid">',1)[1].split('</div>',1)[0]
     marks=[a for tag,a in Page(part).tags if tag=='img']
     assert len(marks)==12 and all(a['src'].startswith('/assets/browser-icons/') and (ROOT/urlsplit(a['src']).path.lstrip('/')).is_file() for a in marks),path

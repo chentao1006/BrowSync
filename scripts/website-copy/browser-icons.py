@@ -3,10 +3,10 @@ from pathlib import Path
 import re
 ROOT=Path(__file__).resolve().parents[2]
 BROWSERS=[
- ('safari','Safari','svg'),('chrome','Google Chrome','svg'),('arc','Arc','png'),
+ ('safari','Safari','svg'),('chrome','Google Chrome','svg'),
  ('edge','Microsoft Edge','png'),('brave','Brave','png'),('firefox','Firefox','png'),
  ('vivaldi','Vivaldi','png'),('opera','Opera','png'),('yandex','Yandex','svg'),
- ('orion','Orion','png'),('helium','Helium','png'),('browseros','BrowserOS','png'),
+ ('orion','Orion','png'),('helium','Helium','png'),('browseros','BrowserOS','png'),('arc','Arc','png'),
 ]
 def localize(page,locale):
     chips=[]
