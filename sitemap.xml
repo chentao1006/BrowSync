@@ -135,12 +135,6 @@
   <url><loc>https://browsync.ct106.com/guides/ko/bookmark-sync-vs-import/</loc></url>
   <url><loc>https://browsync.ct106.com/guides/ko/sync-safari-chrome-bookmarks/</loc></url>
 
-  <url><loc>https://browsync.ct106.com/blog/en/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://browsync.ct106.com/blog/en/one-mac-two-browsers/</loc></url>
-  <url><loc>https://browsync.ct106.com/blog/zh/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://browsync.ct106.com/blog/zh/one-mac-two-browsers/</loc></url>
-  <url><loc>https://browsync.ct106.com/blog/en/bookmark-sync-with-a-safety-net/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://browsync.ct106.com/blog/zh/bookmark-sync-with-a-safety-net/</loc><lastmod>2026-12-28</lastmod></url>
   <url>
     <loc>https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
@@ -238,15 +232,51 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://browsync.ct106.com/guides/en/sync-safari-firefox-bookmarks/" />
   </url>
   <url>
+    <loc>https://browsync.ct106.com/blog/en/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/blog/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/blog/zh/" />
+  </url>
+  <url>
+    <loc>https://browsync.ct106.com/blog/en/bookmark-sync-with-a-safety-net/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/blog/en/bookmark-sync-with-a-safety-net/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/blog/zh/bookmark-sync-with-a-safety-net/" />
+  </url>
+  <url>
     <loc>https://browsync.ct106.com/blog/en/continue-reading-in-another-browser/</loc>
     <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/blog/en/continue-reading-in-another-browser/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/blog/zh/continue-reading-in-another-browser/" />
   </url>
   <url>
+    <loc>https://browsync.ct106.com/blog/en/one-mac-two-browsers/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/blog/en/one-mac-two-browsers/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/blog/zh/one-mac-two-browsers/" />
+  </url>
+  <url>
+    <loc>https://browsync.ct106.com/blog/zh/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/blog/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/blog/zh/" />
+  </url>
+  <url>
+    <loc>https://browsync.ct106.com/blog/zh/bookmark-sync-with-a-safety-net/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/blog/en/bookmark-sync-with-a-safety-net/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/blog/zh/bookmark-sync-with-a-safety-net/" />
+  </url>
+  <url>
     <loc>https://browsync.ct106.com/blog/zh/continue-reading-in-another-browser/</loc>
     <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/blog/en/continue-reading-in-another-browser/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/blog/zh/continue-reading-in-another-browser/" />
+  </url>
+  <url>
+    <loc>https://browsync.ct106.com/blog/zh/one-mac-two-browsers/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/blog/en/one-mac-two-browsers/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/blog/zh/one-mac-two-browsers/" />
   </url>
 </urlset>

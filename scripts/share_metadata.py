@@ -5,6 +5,7 @@ from html import escape, unescape
 from pathlib import Path
 import re
 
+ROOT = Path(__file__).resolve().parents[1]
 HOST = "https://browsync.ct106.com"
 IMAGE = HOST + "/assets/browsync-share-icon.jpg"
 LOCALES = {"zh": "zh_CN", "en": "en_US", "de": "de_DE", "es": "es_ES", "fr": "fr_FR", "it": "it_IT", "ja": "ja_JP", "ko": "ko_KR"}
@@ -30,10 +31,6 @@ GUIDES = {
     "ja": [("BrowSync – ブラウザ使用ガイド", "Macでのブックマーク同期、リンク振り分け、安全な使い方を紹介。"),("BrowSync – SafariとChromeのブックマーク同期", "同じMacでSafariとChromeを接続し、無料の手動同期を試せます。"),("BrowSync – SafariとFirefoxのブックマーク同期", "クラウドのブックマークアカウントを使わず、無料の手動同期から設定。"),("BrowSync – 仕事のリンクはChromeに", "ルールで仕事のリンクをChromeに、それ以外をSafariに振り分ける方法。"),("BrowSync – インポートと同期の違い", "一度だけの移行と日常的なブックマーク同期の違いを確認。")],
     "ko": [("BrowSync – 브라우저 사용 가이드", "Mac에서 북마크 동기화, 링크 분류 및 안전한 사용 방법을 알아보세요."),("BrowSync – Safari와 Chrome 북마크 동기화", "같은 Mac에서 두 브라우저를 연결하고 무료 수동 동기화를 시험하세요."),("BrowSync – Safari와 Firefox 북마크 동기화", "클라우드 북마크 계정 없이 기본 북마크를 동기화하고 무료 수동 방식을 시험하세요."),("BrowSync – 업무 링크는 Chrome으로", "규칙을 사용해 업무 링크는 Chrome에, 나머지는 Safari에 연결하세요."),("BrowSync – 북마크 가져오기와 동기화", "한 번만 옮기는 방법과 북마크를 계속 동기화하는 방법의 차이를 알아보세요.")],
 }
-BLOG = {
-    "zh": [("同览 – 浏览器实用博客", "从日常使用出发，分享 Mac 上的书签同步、安全备份和浏览器链接分流技巧。"),("同览 – 一台 Mac，两款浏览器", "按域名规则把工作链接送到 Chrome，其他链接使用 Safari，减少手动切换。"),("同览 – 书签同步的安全网", "同步前选定文件夹并做好备份，为误删或错误同步留出恢复途径。")],
-    "en": [("BrowSync – Browser Tips & Blog", "Practical ideas for bookmark sync, recovery and browser link routing on Mac."),("BrowSync – One Mac, Two Browsers", "Route work links to Chrome and other links to Safari, instead of moving them by hand."),("BrowSync – Bookmark Sync with a Safety Net", "Choose folders and back up bookmarks before syncing so you can recover from mistakes.")],
-}
 def normalize(page, path):
     lang = re.search(r'<html\s+lang="([^"]+)"', page)[1].split("-")[0]
     route = str(path).replace("\\", "/").strip("/")
@@ -47,13 +44,11 @@ def normalize(page, path):
         if not re.search(r'<link\s+rel="canonical"', page):
             page = page.replace("</title>", "</title>\n  <link rel=\"canonical\" href=\""+HOST+"/privacy.html\">", 1)
     elif route.startswith("blog/"):
-        idx = 1 if "one-mac-two-browsers" in route else 2 if "bookmark-sync-with-a-safety-net" in route else 0
-        title,desc = BLOG[lang][idx];kind="article" if idx else "website"
-        name = '同览' if lang == 'zh' else 'BrowSync'
-        if "continue-reading-in-another-browser" in route:
-            kind = "article"
-            title = unescape(re.search(r'<title>(.*?)</title>',page)[1])
-            desc = unescape(re.search(r'<meta name="description" content="([^"]+)"',page)[1])
+        # Blog metadata, schema, and short descriptions use the dedicated
+        # generator. Its input includes actual page titles and publication dates.
+        import runpy
+        seo = runpy.run_path(str(ROOT/'scripts/website-copy/blog-seo.py'))
+        return seo['normalize'](page, ROOT/route)
     elif route.startswith("guides/") or route == "en/sync-safari-chrome-bookmarks/index.html":
         idx = 1 if "sync-safari-chrome-bookmarks" in route else 2 if "sync-safari-firefox-bookmarks" in route else 3 if "open-work-links-in-chrome" in route else 4 if "bookmark-sync-vs-import" in route else 0
         title,desc = GUIDES[lang][idx];kind="article" if idx else "website"

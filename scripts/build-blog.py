@@ -12,6 +12,7 @@ import re, runpy, sys
 ROOT = Path(__file__).resolve().parents[1]
 BLOG = ROOT/'blog'
 SUMMARIES = runpy.run_path(str(ROOT/'scripts/website-copy/blog-summaries.py'))['SUMMARIES']
+SEO = runpy.run_path(str(ROOT/'scripts/website-copy/blog-seo.py'))
 NAV = runpy.run_path(str(ROOT/'scripts/website-copy/blog-navigation.py'))
 BADGES = runpy.run_path(str(ROOT/'scripts/website-copy/store-badges.py'))
 CTA = {
@@ -73,6 +74,7 @@ def style_page(s,lang,slug=None):
 
 def update(path, content, check):
     content = re.sub(r"/blog/site\.css\?v=[^\"\s]+", "/blog/site.css?v=20270101-blog-unified-v2", content)
+    content = SEO['normalize'](content,path)
     if check:
         assert path.read_text() == content, f'Blog needs regeneration: {path.relative_to(ROOT)}'
     elif path.read_text() != content:
@@ -110,3 +112,5 @@ if __name__ == '__main__':
             update(path,s,check)
             print(f'{lang}/{slug}: {n} '+('汉字' if lang=='zh' else 'words')+', 3 store badges')
         update(idx_path,style_page(idx,lang),check)
+
+    SEO['update_sitemap'](check)
