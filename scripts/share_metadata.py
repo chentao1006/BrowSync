@@ -31,8 +31,8 @@ GUIDES = {
     "ko": [("BrowSync – 브라우저 사용 가이드", "Mac에서 북마크 동기화, 링크 분류 및 안전한 사용 방법을 알아보세요."),("BrowSync – Safari와 Chrome 북마크 동기화", "같은 Mac에서 두 브라우저를 연결하고 무료 수동 동기화를 시험하세요."),("BrowSync – Safari와 Firefox 북마크 동기화", "클라우드 북마크 계정 없이 기본 북마크를 동기화하고 무료 수동 방식을 시험하세요."),("BrowSync – 업무 링크는 Chrome으로", "규칙을 사용해 업무 링크는 Chrome에, 나머지는 Safari에 연결하세요."),("BrowSync – 북마크 가져오기와 동기화", "한 번만 옮기는 방법과 북마크를 계속 동기화하는 방법의 차이를 알아보세요.")],
 }
 BLOG = {
-    "zh": [("同览 – 浏览器实用文章", "从日常使用出发，分享 Mac 上的书签同步、安全备份和浏览器链接分流技巧。"),("同览 – 一台 Mac，两款浏览器", "按域名规则把工作链接送到 Chrome，其他链接使用 Safari，减少手动切换。"),("同览 – 书签同步的安全网", "同步前选定文件夹并做好备份，为误删或错误同步留出恢复途径。")],
-    "en": [("BrowSync – Browser Tips & Stories", "Practical ideas for bookmark sync, recovery and browser link routing on Mac."),("BrowSync – One Mac, Two Browsers", "Route work links to Chrome and other links to Safari, instead of moving them by hand."),("BrowSync – Bookmark Sync with a Safety Net", "Choose folders and back up bookmarks before syncing so you can recover from mistakes.")],
+    "zh": [("同览 – 浏览器实用博客", "从日常使用出发，分享 Mac 上的书签同步、安全备份和浏览器链接分流技巧。"),("同览 – 一台 Mac，两款浏览器", "按域名规则把工作链接送到 Chrome，其他链接使用 Safari，减少手动切换。"),("同览 – 书签同步的安全网", "同步前选定文件夹并做好备份，为误删或错误同步留出恢复途径。")],
+    "en": [("BrowSync – Browser Tips & Blog", "Practical ideas for bookmark sync, recovery and browser link routing on Mac."),("BrowSync – One Mac, Two Browsers", "Route work links to Chrome and other links to Safari, instead of moving them by hand."),("BrowSync – Bookmark Sync with a Safety Net", "Choose folders and back up bookmarks before syncing so you can recover from mistakes.")],
 }
 def normalize(page, path):
     lang = re.search(r'<html\s+lang="([^"]+)"', page)[1].split("-")[0]
@@ -49,6 +49,11 @@ def normalize(page, path):
     elif route.startswith("blog/"):
         idx = 1 if "one-mac-two-browsers" in route else 2 if "bookmark-sync-with-a-safety-net" in route else 0
         title,desc = BLOG[lang][idx];kind="article" if idx else "website"
+        name = '同览' if lang == 'zh' else 'BrowSync'
+        if "continue-reading-in-another-browser" in route:
+            kind = "article"
+            title = unescape(re.search(r'<title>(.*?)</title>',page)[1])
+            desc = unescape(re.search(r'<meta name="description" content="([^"]+)"',page)[1])
     elif route.startswith("guides/") or route == "en/sync-safari-chrome-bookmarks/index.html":
         idx = 1 if "sync-safari-chrome-bookmarks" in route else 2 if "sync-safari-firefox-bookmarks" in route else 3 if "open-work-links-in-chrome" in route else 4 if "bookmark-sync-vs-import" in route else 0
         title,desc = GUIDES[lang][idx];kind="article" if idx else "website"
