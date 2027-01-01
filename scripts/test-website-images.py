@@ -79,10 +79,11 @@ for path in [ROOT/'index.html',*(ROOT/l/'index.html' for l in locales)]:
     hero=path.read_text().split('<section class="hero">',1)[1].split('</section>',1)[0]
     assert 'class="sync-illustration browser-scene"' in hero and 'id="carousel"' not in hero and '/screenshots/' not in hero,path
     assert all(hero.count(f'>{name}</span>')==3 for name in ('Apple','GitHub','MDN')),path
-    assert all(f'demo-{name}' in hero for name in ('safari','chrome','firefox','route','shared-label')),path
+    assert all(f'demo-{name}' in hero for name in ('safari','chrome','firefox','route')),path
+    assert 'demo-shared-label' not in hero,path
     assert hero.count('class="demo-sync-link ')==2 and hero.count('class="demo-sync-disc"')==2,path
     assert hero.count('<b>Alex</b>')==3 and hero.count('work.example.com')==4,path
-    safari=hero.split('class="demo-browser demo-safari"',1)[1].split('class="demo-shared-label"',1)[0]
+    safari=hero.split('class="demo-browser demo-safari"',1)[1].split('class="demo-browser demo-chrome"',1)[0]
     assert 'class="demo-titlebar"' not in safari,path
     assert safari.index('class="demo-safari-toolbar"')<safari.index('class="demo-bookmarks"')<safari.index('class="demo-safari-tabs"'),path
     for kind in ('firefox','chrome'):

@@ -99,7 +99,6 @@ def illustrate(locale):
             <span class="demo-sync-link demo-sync-upper" aria-hidden="true"><span class="demo-sync-disc">{SYNC_ICON}</span><span class="demo-sync-caption">{syncing}</span></span>
             {browser_window('Safari','safari.svg','safari')}
             <span class="demo-sync-link demo-sync-lower" aria-hidden="true"><span class="demo-sync-disc">{SYNC_ICON}</span></span>
-            <span class="demo-shared-label">{CHAIN}{shared}</span>
             {browser_window('Chrome','chrome.svg','chrome')}
           </div>
           <div class="demo-route"><img src="/assets/browsync-icon-96.png" width="32" height="32" alt=""><span class="demo-route-label">{route}</span><code>work.example.com</code><span class="demo-route-arrow" aria-hidden="true">→</span><span class="demo-route-browser"><img src="/assets/browser-icons/chrome.svg" width="20" height="20" alt="">Chrome</span></div>
