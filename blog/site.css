@@ -3,3 +3,12 @@
 /* Download CTAs use the same artwork without a second wrapper or border. */
 .story-links .store-badge,.story-more .store-badge{padding:0;border:0;border-radius:8px;align-self:center}
 .story-more{align-items:center}
+
+/* Editorial summaries are separate from short metadata; let all text wrap naturally. */
+.story-card .story-summary{font-size:1rem;line-height:1.75;color:var(--text,var(--ink));margin-top:.7rem}
+.story-download{margin:2.2rem 0 0;padding:clamp(1.05rem,3vw,1.6rem);border:1px solid var(--border,var(--line));border-radius:1.15rem;background:var(--card-bg,var(--surface,var(--bg)))}
+.story-download h2{font-size:clamp(1.35rem,4vw,1.75rem);margin:0 0 .5rem;line-height:1.25;letter-spacing:-.018em}
+.story-download p{line-height:1.65;margin:.35rem 0 1.1rem}
+.story-download-badges{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+.story-download-badges a{flex:none;max-width:100%}
+.story-download-badges a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}

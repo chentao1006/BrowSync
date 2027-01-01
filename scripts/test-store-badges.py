@@ -16,7 +16,7 @@ class Read(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag=='img': self.img.append(dict(attrs))
 files=[ROOT/f for f in subprocess.check_output(['git','ls-files','*.html'],cwd=ROOT,text=True).splitlines() if not f.startswith(('ChromiumExtension/','FirefoxExtension/','SafariExtension/'))]
-count=0; pages=0
+count=0; pages=0; blog_pages=0; blog_count=0
 for path in files:
     rel=path.relative_to(ROOT).as_posix();data=path.read_text()
     data=re.sub(r'<!--.*?-->', '', data, flags=re.S)
@@ -54,9 +54,13 @@ for path in files:
         n+=1
     if n:
         pages+=1;count+=n
+        if rel.startswith("blog/"):
+            blog_pages+=1;blog_count+=n
+            expected=4 if len(rel.split("/"))==4 else 1
+            assert n==expected,(rel,n,expected)
         assert 'website-layout.css?v=20270101-sync-direction' in data or 'website-layout.css?v=20261231-white-chrome' in data or '/guides/site.css?v=20261231-white-chrome' in data,rel
-assert pages==57,(pages,count)
-assert count==156,(pages,count)
+assert pages-blog_pages==49,(pages,blog_pages)
+assert count-blog_count==142,(count,blog_count)
 for css in ['assets/website-layout.css','guides/site.css']:
     assert (ROOT/css).read_text().startswith('@import url("/assets/store-badges.css?v=20261231-white-chrome");'),css
 css=(ROOT/'assets/store-badges.css').read_text()
