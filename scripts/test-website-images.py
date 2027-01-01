@@ -59,6 +59,8 @@ assert len({hashlib.sha256(p.read_bytes()).digest() for p in images})==len(image
 for path in [ROOT/'index.html',*(ROOT/l/'index.html' for l in locales)]:
     lang='zh' if path.name=='index.html' and path.parent==ROOT else path.parent.name
     p=Page(path.read_text())
+    assert all(any(a.get('src')==f'/assets/producthunt-{t}.svg' for tag,a in p.tags if tag=='img') and (ROOT/f'assets/producthunt-{t}.svg').is_file() for t in ('light','dark')),path
+    assert 'api.producthunt.com/widgets' not in path.read_text(),path
     shots=[a for tag,a in p.tags if tag=='img' and '/screenshots/' in a.get('src',a.get('data-src',''))]
     assert len(shots)==8,path
     assert sum('src' in a for a in shots)==0,path

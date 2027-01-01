@@ -55,8 +55,8 @@ for path in files:
     if n:
         pages+=1;count+=n
         assert 'website-layout.css?v=20270101-sync-direction' in data or 'website-layout.css?v=20261231-white-chrome' in data or '/guides/site.css?v=20261231-white-chrome' in data,rel
-assert pages==55,(pages,count)
-assert count==152,(pages,count)
+assert pages==57,(pages,count)
+assert count==156,(pages,count)
 for css in ['assets/website-layout.css','guides/site.css']:
     assert (ROOT/css).read_text().startswith('@import url("/assets/store-badges.css?v=20261231-white-chrome");'),css
 css=(ROOT/'assets/store-badges.css').read_text()
