@@ -64,6 +64,9 @@ struct RouterTabView: View {
                         }
                         .labelsHidden()
                         .frame(width: 140)
+                        .onChange(of: appState.fallbackBrowserId) { _ in
+                            AnalyticsManager.shared.trackEvent("Router Fallback Changed")
+                        }
                     }
                     .padding(.vertical, 4)
                     
@@ -146,12 +149,14 @@ struct RouterTabView: View {
             RuleEditorView(rule: rule, initialInstalledApps: installedApps) { updatedRule in
                 if let index = appState.routerRules.firstIndex(where: { $0.id == updatedRule.id }) {
                     appState.routerRules[index] = updatedRule
+                    AnalyticsManager.shared.trackEvent("Router Rule Edited")
                 } else {
                     guard canAddRule else {
                         showUpgradeAlert = true
                         return
                     }
                     appState.routerRules.append(updatedRule)
+                    AnalyticsManager.shared.trackEvent("Router Rule Added")
                 }
                 editingRule = nil
             } onCancel: {
@@ -166,6 +171,7 @@ struct RouterTabView: View {
         ), presenting: ruleToDelete) { rule in
             Button(String(localized: "Delete", bundle: langBundle.bundle), role: .destructive) {
                 appState.routerRules.removeAll { $0.id == rule.id }
+                AnalyticsManager.shared.trackEvent("Router Rule Deleted")
             }
             Button(String(localized: "Cancel", bundle: langBundle.bundle), role: .cancel) {}
         } message: { rule in
@@ -187,6 +193,7 @@ struct RouterTabView: View {
 
     private func addRuleOrShowUpgrade() {
         guard canAddRule else {
+            AnalyticsManager.shared.trackEvent("Professional Required Router Rules")
             showUpgradeAlert = true
             return
         }
@@ -218,6 +225,9 @@ struct RouterRuleRow: View {
     var body: some View {
         HStack {
             Toggle("", isOn: $rule.isEnabled)
+                .onChange(of: rule.isEnabled) { enabled in
+                    AnalyticsManager.shared.trackEvent(enabled ? "Router Rule Enabled" : "Router Rule Disabled")
+                }
                 .labelsHidden()
             
             Button(action: onEdit) {

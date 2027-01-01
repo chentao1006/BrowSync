@@ -16,6 +16,7 @@ struct BrowsersTabView: View {
                     .font(.title2.bold())
                 Spacer()
                 Button(action: {
+                    AnalyticsManager.shared.trackEvent("Browsers Refresh Requested")
                     Task { await appState.refreshBrowsers() }
                 }) {
                     Image(systemName: "arrow.clockwise")
@@ -33,6 +34,7 @@ struct BrowsersTabView: View {
                         .contextMenu {
                             if appState.settingsService.general.customBrowsers.contains(where: { $0.bundleIdentifier == info.browser.bundleIdentifier }) {
                                 Button(role: .destructive) {
+                                    AnalyticsManager.shared.trackEvent("Custom Browser Removed")
                                     appState.settingsService.general.customBrowsers.removeAll { $0.bundleIdentifier == info.browser.bundleIdentifier }
                                     appState.settingsService.save()
                                     Task { await appState.refreshBrowsers() }
@@ -99,6 +101,7 @@ struct BrowsersTabView: View {
                 )
                 
                 appState.settingsService.general.customBrowsers.append(newBrowser)
+                AnalyticsManager.shared.trackEvent("Custom Browser Added")
                 appState.settingsService.save()
                 Task {
                     await appState.refreshBrowsers()
@@ -118,6 +121,7 @@ struct BrowserRow: View {
     
     var body: some View {
         Button {
+            AnalyticsManager.shared.trackEvent("Browser Open Requested")
             if let url = info.appURL {
                 NSWorkspace.shared.open(url)
             }
@@ -186,6 +190,7 @@ struct BrowserRow: View {
                     }
                     .foregroundStyle(.orange)
                     Button(String(localized: "Reauthorize", bundle: langBundle.bundle)) {
+                        AnalyticsManager.shared.trackEvent("Extension Reauthorize Requested")
                         daemon.reviewDeniedBrowser(info.browser)
                     }
                     .buttonStyle(.bordered)
@@ -199,6 +204,7 @@ struct BrowserRow: View {
                     }
                     .foregroundStyle(.orange)
                     Button(String(localized: "Reauthorize", bundle: langBundle.bundle)) {
+                        AnalyticsManager.shared.trackEvent("Extension Reauthorize Requested")
                         daemon.reviewDeniedOrigin(deniedOrigin)
                     }
                     .buttonStyle(.bordered)
@@ -228,6 +234,7 @@ struct BrowserRow: View {
                         // Action Buttons inline
                         if info.browser == .safari {
                             Button(String(localized: "Enable in Safari", bundle: langBundle.bundle)) {
+                                AnalyticsManager.shared.trackEvent("Safari Extension Enable Requested")
                                 if let url = info.appURL {
                                     NSWorkspace.shared.open(url)
                                 }
@@ -237,6 +244,7 @@ struct BrowserRow: View {
                             .padding(.leading, 8)
                         } else {
                             Button(String(localized: "Install Extension", bundle: langBundle.bundle)) {
+                                AnalyticsManager.shared.trackEvent(info.browser.usesFirefoxExtension ? "Firefox Extension Install Requested" : "Chromium Extension Install Requested")
                                 let storeURLString = info.browser.usesFirefoxExtension
                                     ? AppConfig.firefoxExtensionAMOURL
                                     : AppConfig.chromiumExtensionWebStoreURL

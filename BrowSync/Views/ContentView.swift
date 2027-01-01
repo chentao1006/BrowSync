@@ -83,6 +83,19 @@ struct ContentView: View {
         .onAppear {
             handleBookmarkFolderManagerOpenRequest()
         }
+        .onChange(of: selectedTab) { tab in
+            switch tab {
+            case .browsers: AnalyticsManager.shared.trackEvent("View Browsers")
+            case .router: AnalyticsManager.shared.trackEvent("View Router")
+            case .bookmarkSync: AnalyticsManager.shared.trackEvent("View Bookmark Sync")
+            case .stateSync: AnalyticsManager.shared.trackEvent("View State Sync")
+            case .tabSharing: AnalyticsManager.shared.trackEvent("View Tab Sharing")
+            case .general: AnalyticsManager.shared.trackEvent("View General")
+            case .pro: AnalyticsManager.shared.trackEvent("View Professional")
+            case .about: AnalyticsManager.shared.trackEvent("View About")
+            case nil: break
+            }
+        }
         .onChange(of: appState.bookmarkFolderManagerOpenRequest) { _ in
             handleBookmarkFolderManagerOpenRequest()
         }
@@ -179,6 +192,7 @@ struct AboutTabView: View {
                     }
                     
                     Button(String(localized: "Check for Updates", bundle: langBundle.bundle)) {
+                        AnalyticsManager.shared.trackEvent("Check Updates Requested")
                         AppDelegate.shared.updaterController.checkForUpdates(nil)
                     }
                 }
@@ -186,6 +200,7 @@ struct AboutTabView: View {
                 
                 Section(String(localized: "Diagnostics", bundle: langBundle.bundle)) {
                     Button(String(localized: "View Logs", bundle: langBundle.bundle)) {
+                        AnalyticsManager.shared.trackEvent("View Logs Requested")
                         if let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
                             let logsUrl = appSupport.appendingPathComponent("BrowSync/logs")
                             NSWorkspace.shared.open(logsUrl)

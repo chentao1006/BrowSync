@@ -212,6 +212,16 @@ BrowSync stores its data locally in your Application Support folder:
 - Safari Extension: `com.ct106.browsync.extension`
 - App Group: `group.com.ct106.browsync`
 
+## Anonymous usage statistics
+
+BrowSync's desktop app offers optional anonymous usage statistics (About).
+With consent, it reports feature usage, configuration changes and operation outcomes
+such as sync, backup/restore, routing, extension setup and Professional purchase flows.
+It does not send bookmark content, URLs, site names, cookies, storage values, tab
+titles, custom application identifiers or error text as analytics. The statistics
+can be disabled at any time in About; this also stops the daily heartbeat.
+Browser extensions do not send these analytics independently.
+
 ## 🎯 Feature Status (MVP)
 
 | Feature | Status |

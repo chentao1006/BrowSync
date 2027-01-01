@@ -38,6 +38,7 @@ struct StateSyncTabView: View {
                 Toggle(String(localized: "Enable State Sync", bundle: langBundle.bundle), isOn: Binding(
                     get: { syncSettings.enabledCategories.wrappedValue.contains(.browserData) },
                     set: { enabled in
+                        AnalyticsManager.shared.trackEvent(enabled ? "State Sync Enabled" : "State Sync Disabled")
                         if enabled {
                             syncSettings.wrappedValue.enabledCategories.insert(.browserData)
                         } else {
@@ -115,12 +116,15 @@ struct StateSyncTabView: View {
                                         if isParticipating {
                                             guard appState.purchaseService.isProUnlocked ||
                                                     syncSettings.wrappedValue.stateParticipatingBrowsers.filter(\.isInstalledApp).count < ProLimits.freeSyncBrowserCount else {
+                                                AnalyticsManager.shared.trackEvent("Professional Required State Browsers")
                                                 showUpgradeAlert = true
                                                 return
                                             }
                                             syncSettings.wrappedValue.stateParticipatingBrowsers.insert(info.browser)
+                                            AnalyticsManager.shared.trackEvent("State Browser Added")
                                         } else {
                                             syncSettings.wrappedValue.stateParticipatingBrowsers.remove(info.browser)
+                                            AnalyticsManager.shared.trackEvent("State Browser Removed")
                                         }
                                         appState.settingsService.save()
                                         appState.broadcastSettings()
@@ -158,6 +162,9 @@ struct StateSyncTabView: View {
                         }
                     }
                     .pickerStyle(.menu)
+                    .onChange(of: syncSettings.browserDataSyncStrategy.wrappedValue) { _ in
+                        AnalyticsManager.shared.trackEvent("State Default Strategy Changed")
+                    }
                     
                     if syncSettings.browserDataSyncStrategy.wrappedValue == .primaryWins {
                         Picker(String(localized: "Data Source Browser", bundle: langBundle.bundle), selection: syncSettings.stateSourceBrowser) {
@@ -179,15 +186,20 @@ struct StateSyncTabView: View {
                         }
                     }
                     .pickerStyle(.menu)
+                    .onChange(of: syncSettings.websiteListPolicy.wrappedValue) { _ in
+                        AnalyticsManager.shared.trackEvent("State List Policy Changed")
+                    }
                     
                     Toggle(isOn: Binding(
                         get: { appState.purchaseService.isProUnlocked && syncSettings.automaticSync.wrappedValue },
                         set: { enabled in
                             guard appState.purchaseService.isProUnlocked else {
+                                AnalyticsManager.shared.trackEvent("Professional Required State Auto Sync")
                                 showAutoSyncUpgradeAlert = true
                                 syncSettings.automaticSync.wrappedValue = false
                                 return
                             }
+                            AnalyticsManager.shared.trackEvent(enabled ? "State Auto Sync Enabled" : "State Auto Sync Disabled")
                             syncSettings.automaticSync.wrappedValue = enabled
                         }
                     )) {
@@ -207,9 +219,11 @@ struct StateSyncTabView: View {
                         Button {
                             guard appState.purchaseService.isProUnlocked ||
                                     syncSettings.websiteSettings.wrappedValue.count < ProLimits.freeWebsiteRuleCount else {
+                                AnalyticsManager.shared.trackEvent("Professional Required Site Rules")
                                 showUpgradeAlert = true
                                 return
                             }
+                            AnalyticsManager.shared.trackEvent("Site Rule Added")
                             let newSite = WebsiteSyncSetting(domain: "", strategy: nil)
                             syncSettings.websiteSettings.wrappedValue.insert(newSite, at: 0)
                             
@@ -238,6 +252,7 @@ struct StateSyncTabView: View {
                                     let lower = newValue.lowercased()
                                     if WebsiteSyncSetting.syncDisabledDomains.contains(where: { lower == $0 || lower.hasSuffix(".\($0)") }) {
                                         disabledDomainAttempted = newValue
+                                        AnalyticsManager.shared.trackEvent("Site Rule Unsupported")
                                         showDisabledDomainAlert = true
                                         $site.domain.wrappedValue = ""
                                     }
@@ -253,6 +268,7 @@ struct StateSyncTabView: View {
                                 .labelsHidden()
                                 .pickerStyle(.menu)
                                 .onChange(of: $site.strategy.wrappedValue) { newValue in
+                                    AnalyticsManager.shared.trackEvent("Site Rule Strategy Changed")
                                     if newValue == .primaryWins && syncSettings.browserDataSyncStrategy.wrappedValue != .primaryWins {
                                         if $site.sourceBrowser.wrappedValue == nil {
                                             $site.sourceBrowser.wrappedValue = syncSettings.stateSourceBrowser.wrappedValue
@@ -299,6 +315,7 @@ struct StateSyncTabView: View {
             ), presenting: siteToDelete) { site in
                 Button(String(localized: "Delete", bundle: langBundle.bundle), role: .destructive) {
                     syncSettings.websiteSettings.wrappedValue.removeAll(where: { $0.id == site.id })
+                    AnalyticsManager.shared.trackEvent("Site Rule Deleted")
                 }
                 Button(String(localized: "Cancel", bundle: langBundle.bundle), role: .cancel) {}
             } message: { site in

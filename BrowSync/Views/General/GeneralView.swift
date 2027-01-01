@@ -32,7 +32,10 @@ struct GeneralView: View {
                 Section(String(localized: "App Behavior", bundle: langBundle.bundle)) {
                     Toggle(String(localized: "Launch at Login", bundle: langBundle.bundle), isOn: Binding(
                         get: { settings.launchAtLogin.wrappedValue },
-                        set: { appState.settingsService.applyLaunchAtLogin($0) }
+                        set: { enabled in
+                            AnalyticsManager.shared.trackEvent(enabled ? "Launch At Login Enabled" : "Launch At Login Disabled")
+                            appState.settingsService.applyLaunchAtLogin(enabled)
+                        }
                     ))
 
                     Toggle(String(localized: "Hide Window on Startup", bundle: langBundle.bundle), isOn: settings.hideWindowOnStartup)
@@ -41,6 +44,7 @@ struct GeneralView: View {
                         get: { appState.purchaseService.isProUnlocked && settings.iCloudSync.wrappedValue },
                         set: { enabled in
                             guard appState.purchaseService.isProUnlocked else {
+                                AnalyticsManager.shared.trackEvent("Professional Required iCloud")
                                 showUpgradeAlert = true
                                 settings.iCloudSync.wrappedValue = false
                                 return
@@ -48,8 +52,10 @@ struct GeneralView: View {
                             let wasEnabled = settings.iCloudSync.wrappedValue
                             settings.iCloudSync.wrappedValue = enabled
                             if enabled && !wasEnabled {
+                                AnalyticsManager.shared.trackEvent("iCloud Sync Enabled")
                                 appState.iCloudSyncManager.didEnableSync()
                             } else if !enabled && wasEnabled {
+                                AnalyticsManager.shared.trackEvent("iCloud Sync Disabled")
                                 appState.iCloudSyncManager.didDisableSync()
                             }
                         }
@@ -78,6 +84,7 @@ struct GeneralView: View {
                         }
                     }
                     .onChange(of: settings.theme.wrappedValue) { newTheme in
+                        AnalyticsManager.shared.trackEvent("Theme Changed")
                         applyTheme(newTheme)
                     }
                 }
@@ -92,6 +99,7 @@ struct GeneralView: View {
                         Text(verbatim: String(localized: "Language", bundle: LanguageBundle.systemBundle))
                     }
                     .onChange(of: settings.language.wrappedValue) { newLang in
+                        AnalyticsManager.shared.trackEvent("Language Changed")
                         UserDefaults.standard.set(
                             newLang == .system ? nil : [newLang.rawValue],
                             forKey: "AppleLanguages"
@@ -118,6 +126,7 @@ struct GeneralView: View {
                     }
                     .confirmationDialog(String(localized: "Reset Extension Access?", bundle: langBundle.bundle), isPresented: $showResetExtensionAccess) {
                         Button(String(localized: "Reset Extension Access", bundle: langBundle.bundle), role: .destructive) {
+                            AnalyticsManager.shared.trackEvent("Extension Access Reset")
                             appState.daemon.resetExtensionApprovals()
                         }
                     } message: {

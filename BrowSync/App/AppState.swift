@@ -65,6 +65,9 @@ final class AppState: ObservableObject {
             settingsService.routerSettings.isEnabled = isRouterEnabled
             settingsService.save()
             guard hasFinishedInitialSetup else { return }
+            if oldValue != isRouterEnabled {
+                AnalyticsManager.shared.trackEvent(isRouterEnabled ? "Router Enabled" : "Router Disabled")
+            }
             broadcastSettings()
             if oldValue && !isRouterEnabled {
                 requestSystemDefaultBrowserReplacementIfNeeded()
@@ -232,7 +235,11 @@ final class AppState: ObservableObject {
         let resolvedDefaultURL = defaultURL.resolvingSymlinksInPath().standardizedFileURL
         let resolvedAppURL = Bundle.main.bundleURL.resolvingSymlinksInPath().standardizedFileURL
         let isThisBundle = Bundle(url: defaultURL)?.bundleIdentifier == Bundle.main.bundleIdentifier
+        let wasDefaultBrowser = isDefaultBrowser
         isDefaultBrowser = isThisBundle || resolvedDefaultURL == resolvedAppURL
+        if isDefaultBrowser && !wasDefaultBrowser {
+            AnalyticsManager.shared.trackEvent("Default Browser Confirmed")
+        }
     }
 
     /// Default-handler changes are committed asynchronously after the system
@@ -280,6 +287,7 @@ final class AppState: ObservableObject {
     }
     
     func promptSetDefaultBrowser() {
+        AnalyticsManager.shared.trackEvent("Default Browser Requested")
         guard let appURL = Bundle.main.bundleURL as URL? else { return }
         
         if #available(macOS 12.0, *) {
@@ -319,6 +327,7 @@ final class AppState: ObservableObject {
         let sourceName = sourceAppBundleId ?? "unknown"
 
         guard isRouterEnabled else {
+            AnalyticsManager.shared.trackEvent("Route Router Disabled")
             openInDefaultFallback(url: url, sourceName: sourceName, reason: "Router disabled")
             return
         }
@@ -329,9 +338,11 @@ final class AppState: ObservableObject {
                 if let targetId = rule.targetBrowserId,
                    let targetAppURL = appURL(forBrowserId: targetId) {
                     syncService.log("🔀 Routed a link (from \(sourceName)) ➡️ \(targetId) (Rule Matched: \(rule.id.uuidString.prefix(8)))")
+                    AnalyticsManager.shared.trackEvent("Route Matched Browser")
                     NSWorkspace.shared.open([url], withApplicationAt: targetAppURL, configuration: NSWorkspace.OpenConfiguration())
                     return
                 } else if rule.targetBrowserId == nil {
+                    AnalyticsManager.shared.trackEvent("Route Matched Default")
                     openInDefaultFallback(url: url, sourceName: sourceName, reason: "Rule Matched: \(rule.id.uuidString.prefix(8)) (Action: Default Browser)")
                     return
                 }
@@ -339,6 +350,7 @@ final class AppState: ObservableObject {
         }
         
         // Fallback
+        AnalyticsManager.shared.trackEvent("Route No Rule Matched")
         openInDefaultFallback(url: url, sourceName: sourceName, reason: "No rule matched")
     }
     
@@ -360,15 +372,19 @@ final class AppState: ObservableObject {
         
         if let appURL = targetAppURL {
             NSWorkspace.shared.open([url], withApplicationAt: appURL, configuration: NSWorkspace.OpenConfiguration())
+        } else {
+            AnalyticsManager.shared.trackEvent("Route No Browser Available")
         }
     }
 
     func requestOpenBookmarkFolderManager() {
+        AnalyticsManager.shared.trackEvent("Bookmark Folder Manager Requested")
         openWindowAction?("SettingsWindow")
         bookmarkFolderManagerOpenRequest += 1
     }
 
     func requestOpenRecentBookmarkBackups() {
+        AnalyticsManager.shared.trackEvent("Bookmark Backups Requested")
         openWindowAction?("SettingsWindow")
         recentBookmarkBackupsOpenRequest += 1
     }
@@ -444,6 +460,9 @@ final class AppState: ObservableObject {
             if connected {
                 let previousStatus = browserInfos[idx].extensionStatus
                 browserInfos[idx].extensionStatus = .connected
+                if previousStatus != .connected {
+                    AnalyticsManager.shared.trackEvent("Extension Connected")
+                }
                 UserDefaults.standard.set(true, forKey: "extension_installed_\(browser.rawValue)")
                 UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: lastConnectedKey)
                 
@@ -452,6 +471,9 @@ final class AppState: ObservableObject {
                     notificationService.notifyBrowserConnected(browser)
                 }
             } else {
+                if browserInfos[idx].extensionStatus == .connected {
+                    AnalyticsManager.shared.trackEvent("Extension Disconnected")
+                }
                 browserInfos[idx].extensionStatus = .waitingConnection
                 
                 Task {
@@ -480,7 +502,24 @@ final class AppState: ObservableObject {
     }
 
     func sync(categories: Set<SyncCategory>?) async {
+        let wasAlreadySyncing = syncService.isSyncing
+        if let categories {
+            if categories.contains(.bookmarks) { AnalyticsManager.shared.trackEvent("Manual Bookmark Sync Requested") }
+            if !categories.subtracting([.bookmarks, .tabSharing]).isEmpty {
+                AnalyticsManager.shared.trackEvent("Manual State Sync Requested")
+            }
+        } else {
+            AnalyticsManager.shared.trackEvent("Manual All Sync Requested")
+        }
         let stats = await syncService.syncNow(categories: categories)
+        // syncNow returns after the collection window; a bookmark review and
+        // verified writes can still be pending. Do not call this a write success.
+        if wasAlreadySyncing {
+            AnalyticsManager.shared.trackEvent("Manual Sync Already Running")
+        } else {
+            AnalyticsManager.shared.trackEvent(syncService.lastManualSyncWasCancelled
+                ? "Manual Sync Cancelled" : "Manual Sync Collection Returned")
+        }
         if settingsService.general.notifySyncComplete {
             let enabled = Array(categories ?? settingsService.syncSettings.enabledCategories)
             notificationService.notifySyncComplete(stats: stats, categories: enabled)
@@ -556,6 +595,7 @@ extension AppState: DaemonServerDelegate {
     
     nonisolated func daemonServer(_ server: DaemonServer, didReceiveOpenSettingsFrom clientId: String) {
         Task { @MainActor in
+            AnalyticsManager.shared.trackEvent("Extension Open Settings")
             if (NSApp.delegate as? AppDelegate)?.showExistingSettingsWindowIfPossible() != true {
                 (NSApp.delegate as? AppDelegate)?.prepareToOpenSettingsWindow()
                 self.openWindowAction?("SettingsWindow")
@@ -576,6 +616,7 @@ extension AppState: DaemonServerDelegate {
                 return
             }
 
+            AnalyticsManager.shared.trackEvent("Shared Tab Open Requested")
             self.syncService.log("Opening a shared tab from [\(clientId)] in \(targetBrowser.displayName)")
             NSWorkspace.shared.open([url], withApplicationAt: appURL, configuration: NSWorkspace.OpenConfiguration())
         }
@@ -684,6 +725,7 @@ extension AppState: DaemonServerDelegate {
     func setBookmarkSafeMode(_ enabled: Bool) {
         guard settingsService.syncSettings.bookmarkSafeMode != enabled else { return }
         settingsService.syncSettings.bookmarkSafeMode = enabled
+        AnalyticsManager.shared.trackEvent(enabled ? "Bookmark Safe Mode Enabled" : "Bookmark Safe Mode Disabled")
         settingsService.save()
         syncService.discardStalePendingSafariWrites()
         broadcastSettings()

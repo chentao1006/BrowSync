@@ -172,9 +172,11 @@ final class PurchaseService: ObservableObject {
             }
             await refreshEntitlements()
             if product == nil && subscriptionProducts.isEmpty {
+                AnalyticsManager.shared.trackEvent("Professional Products Unavailable")
                 statusMessage = "Professional purchase is not configured yet."
             }
         } catch {
+            AnalyticsManager.shared.trackEvent("Professional Products Load Failed")
             statusMessage = "Could not load Professional purchase."
             await refreshEntitlements()
         }
@@ -206,6 +208,7 @@ final class PurchaseService: ObservableObject {
 
 #if APP_STORE
     func purchase(_ product: Product) async {
+        AnalyticsManager.shared.trackEvent("Professional Purchase Started")
         isPurchasing = true
         purchasingProductID = product.id
         defer {
@@ -220,15 +223,20 @@ final class PurchaseService: ObservableObject {
                 let transaction = try Self.verified(verification)
                 await refreshEntitlements()
                 await transaction.finish()
+                AnalyticsManager.shared.trackEvent(isProUnlocked ? "Professional Purchase Unlocked" : "Professional Purchase Not Active")
                 statusMessage = isProUnlocked ? "BrowSync Professional is unlocked." : "Purchase completed, but Professional is not active yet."
             case .userCancelled:
+                AnalyticsManager.shared.trackEvent("Professional Purchase Cancelled")
                 statusMessage = nil
             case .pending:
+                AnalyticsManager.shared.trackEvent("Professional Purchase Pending")
                 statusMessage = "Purchase is pending approval."
             @unknown default:
+                AnalyticsManager.shared.trackEvent("Professional Purchase Failed")
                 statusMessage = "Purchase could not be completed."
             }
         } catch {
+            AnalyticsManager.shared.trackEvent("Professional Purchase Failed")
             statusMessage = "Purchase could not be completed."
         }
     }
@@ -236,14 +244,17 @@ final class PurchaseService: ObservableObject {
 
     func restorePurchases() async {
 #if APP_STORE
+        AnalyticsManager.shared.trackEvent("Professional Restore Started")
         isLoading = true
         defer { isLoading = false }
 
         do {
             try await AppStore.sync()
             await refreshEntitlements()
+            AnalyticsManager.shared.trackEvent(isProUnlocked ? "Professional Restore Unlocked" : "Professional Restore Not Found")
             statusMessage = isProUnlocked ? "BrowSync Professional is unlocked." : "No Professional purchase was found."
         } catch {
+            AnalyticsManager.shared.trackEvent("Professional Restore Failed")
             statusMessage = "Could not restore purchases."
         }
 #else
@@ -252,11 +263,13 @@ final class PurchaseService: ObservableObject {
     }
 
     func openStoreVersion() {
+        AnalyticsManager.shared.trackEvent("Professional Store Link Opened")
         guard let url = URL(string: AppConfig.macAppStoreURL) else { return }
         NSWorkspace.shared.open(url)
     }
 
     func openManageSubscriptions() {
+        AnalyticsManager.shared.trackEvent("Professional Manage Subscription Opened")
         guard let url = URL(string: "https://apps.apple.com/account/subscriptions") else { return }
         NSWorkspace.shared.open(url)
     }

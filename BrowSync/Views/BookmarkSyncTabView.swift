@@ -79,6 +79,7 @@ struct BookmarkSyncTabView: View {
                 Toggle(String(localized: "Enable Bookmark Sync", bundle: langBundle.bundle), isOn: Binding(
                     get: { syncSettings.enabledCategories.wrappedValue.contains(.bookmarks) },
                     set: { enabled in
+                        AnalyticsManager.shared.trackEvent(enabled ? "Bookmark Sync Enabled" : "Bookmark Sync Disabled")
                         if enabled {
                             syncSettings.wrappedValue.enabledCategories.insert(.bookmarks)
                         } else {
@@ -217,6 +218,7 @@ struct BookmarkSyncTabView: View {
                     .buttonStyle(.borderedProminent)
                     .disabled(isBackingUp || syncSettings.bookmarkParticipatingBrowsers.wrappedValue.filter(\.isInstalledApp).isEmpty)
                     Button(String(localized: "View", bundle: langBundle.bundle)) {
+                        AnalyticsManager.shared.trackEvent("Bookmark Backups Opened")
                         showRecentBackupsWindow = true
                     }
                     .buttonStyle(.bordered)
@@ -305,7 +307,8 @@ struct BookmarkSyncTabView: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .onChange(of: syncSettings.bookmarkSafeMode.wrappedValue) { _ in
+        .onChange(of: syncSettings.bookmarkSafeMode.wrappedValue) { enabled in
+            AnalyticsManager.shared.trackEvent(enabled ? "Bookmark Safe Mode Enabled" : "Bookmark Safe Mode Disabled")
             appState.settingsService.save()
             appState.syncService.discardStalePendingSafariWrites()
             appState.broadcastSettings()
@@ -344,6 +347,7 @@ struct BookmarkSyncTabView: View {
             Text(String(localized: "Sync Folder", bundle: langBundle.bundle))
             Spacer()
             Button {
+                AnalyticsManager.shared.trackEvent("Bookmark Folder Manager Opened")
                 showFolderManager = true
             } label: {
                 HStack(spacing: 6) {
@@ -360,10 +364,12 @@ struct BookmarkSyncTabView: View {
             BookmarkFolderManagementWindow(langBundle: langBundle.bundle)
                 .environmentObject(appState)
         }
-        .onChange(of: syncSettings.bookmarkSyncStrategy.wrappedValue) { _ in
+        .onChange(of: syncSettings.bookmarkSyncStrategy.wrappedValue) { strategy in
+            AnalyticsManager.shared.trackEvent(strategy == .oneWay ? "Bookmark Strategy One Way" : "Bookmark Strategy Two Way")
             appState.settingsService.save()
         }
         .onChange(of: syncSettings.bookmarkSourceBrowser.wrappedValue) { _ in
+            AnalyticsManager.shared.trackEvent("Bookmark Source Changed")
             appState.settingsService.save()
         }
     }
@@ -373,10 +379,12 @@ struct BookmarkSyncTabView: View {
             get: { appState.purchaseService.isProUnlocked && syncSettings.bookmarkAutoSync.wrappedValue },
             set: { enabled in
                 guard appState.purchaseService.isProUnlocked else {
+                    AnalyticsManager.shared.trackEvent("Professional Required Bookmark Auto Sync")
                     showAutoSyncUpgradeAlert = true
                     syncSettings.bookmarkAutoSync.wrappedValue = false
                     return
                 }
+                AnalyticsManager.shared.trackEvent(enabled ? "Bookmark Auto Sync Enabled" : "Bookmark Auto Sync Disabled")
                 syncSettings.bookmarkAutoSync.wrappedValue = enabled
             }
         )) {
@@ -397,6 +405,7 @@ struct BookmarkSyncTabView: View {
                     .foregroundStyle(.secondary)
                 Spacer()
                 Button(String(localized: "View", bundle: langBundle.bundle)) {
+                    AnalyticsManager.shared.trackEvent("Recently Deleted Bookmarks Opened")
                     showRecentlyDeletedWindow = true
                 }
                 .buttonStyle(.bordered)
@@ -427,12 +436,15 @@ struct BookmarkSyncTabView: View {
                 if isParticipating {
                     guard appState.purchaseService.isProUnlocked ||
                             syncSettings.wrappedValue.bookmarkParticipatingBrowsers.filter(\.isInstalledApp).count < ProLimits.freeSyncBrowserCount else {
+                        AnalyticsManager.shared.trackEvent("Professional Required Bookmark Browsers")
                         showUpgradeAlert = true
                         return
                     }
                     syncSettings.wrappedValue.bookmarkParticipatingBrowsers.insert(browser)
+                    AnalyticsManager.shared.trackEvent("Bookmark Browser Added")
                 } else {
                     syncSettings.wrappedValue.bookmarkParticipatingBrowsers.remove(browser)
+                    AnalyticsManager.shared.trackEvent("Bookmark Browser Removed")
                 }
                 appState.settingsService.save()
                 appState.broadcastSettings()
@@ -994,13 +1006,16 @@ struct RecentBookmarkBackupsWindow: View {
     }
 
     private func restore(_ backup: BookmarkBackup, replacing: Bool) {
+        AnalyticsManager.shared.trackEvent(replacing ? "Bookmark Replace Restore Requested" : "Bookmark Incremental Restore Requested")
         isRestoring = true
         appState.syncService.restoreBackup(archive: backup.bookmarks, archiveFolder: backup.folderPath,
                                            source: backup.sourceBrowser, replacing: replacing) { outcome in
             isRestoring = false
             if let outcome {
+                AnalyticsManager.shared.trackEvent("Bookmark Restore Verified")
                 restoreResult = outcome
             } else {
+                AnalyticsManager.shared.trackEvent("Bookmark Restore Not Verified")
                 restoreFailed = true
             }
         }
@@ -1213,6 +1228,7 @@ struct RecentlyDeletedBookmarksWindow: View {
             }
             return
         }
+        AnalyticsManager.shared.trackEvent("Deleted Bookmarks Restore All Requested")
         for browser in targets {
             let items = backupService.deletedBookmarks.filter { $0.browsers.contains(browser) }
             let bookmarks = items.flatMap(flattenDeletedBookmark)
@@ -1230,6 +1246,7 @@ struct RecentlyDeletedBookmarksWindow: View {
             }
             return
         }
+        AnalyticsManager.shared.trackEvent("Deleted Bookmark Restore Requested")
         let newBookmarks = flattenDeletedBookmark(item)
         _ = appState.syncService.restoreDeletedBookmarks(newBookmarks, to: [browser])
     }
@@ -1347,6 +1364,7 @@ struct BookmarkFolderManagementWindow: View {
                 Spacer()
 
                 Button(String(localized: "Confirm", bundle: langBundle)) {
+                    AnalyticsManager.shared.trackEvent("Bookmark Sync Folders Confirmed")
                     appState.settingsService.syncSettings.bookmarkSyncFolders = draftFolders.compactMapValues { BookmarkFolderPath.canonicalized($0) }
                     appState.settingsService.syncSettings.bookmarkSyncFolder = nil
                     appState.settingsService.save()

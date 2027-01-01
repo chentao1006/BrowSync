@@ -2037,9 +2037,15 @@ final class SyncService: ObservableObject {
         let applied = Set(indices)
         var stats = SyncStats()
         switch pending.category {
-        case "cookies": stats.cookies = applied.count
-        case "localStorage": stats.localStorage = applied.count
-        case "sessionStorage": stats.sessionStorage = applied.count
+        case "cookies":
+            stats.cookies = applied.count
+            AnalyticsManager.shared.trackEvent("Cookie Write Acknowledged")
+        case "localStorage":
+            stats.localStorage = applied.count
+            AnalyticsManager.shared.trackEvent("Local Storage Write Acknowledged")
+        case "sessionStorage":
+            stats.sessionStorage = applied.count
+            AnalyticsManager.shared.trackEvent("Session Storage Write Acknowledged")
         default: return
         }
         stats.syncedSites = Set(applied.compactMap { normalizedSite(pending.sites[$0]) })
@@ -3793,6 +3799,7 @@ extension SyncService {
             daemon?.sendBookmarkControlMessage(request, to: client)
         }
         bookmarkSyncSession = session
+        AnalyticsManager.shared.trackEvent(manual ? "Manual Bookmark Session Started" : "Automatic Bookmark Session Started")
         log("Bookmark sync detected \(session.deltas.count) changed source→target pair(s) and \(stable.count) existing conflict(s); collecting \(session.awaitingContexts.count) browser tree(s).")
         if session.awaitingContexts.isEmpty {
             planBookmarkSyncSession()
@@ -3969,6 +3976,8 @@ extension SyncService {
         }
         session.phase = .reviewing
         bookmarkSyncSession = session
+        AnalyticsManager.shared.trackEvent("Bookmark Review Required")
+        if !activeConflicts.isEmpty { AnalyticsManager.shared.trackEvent("Bookmark Conflict Detected") }
         publishPendingReviews()
         presentBookmarkSyncSessionReview(activate: true)
         if !session.manual {
@@ -4058,18 +4067,21 @@ extension SyncService {
         }
         guard !keys.isEmpty else { return }
         ignoredBookmarkChanges.formUnion(keys)
+        AnalyticsManager.shared.trackEvent("Bookmark Change Ignored")
         log("Ignored a bookmark change into \(target.displayName); it will not be offered again unless it changes.")
     }
 
     func ignoreBookmarkConflict(id: String) {
         guard bookmarkSyncSession?.conflicts.contains(where: { $0.id == id }) == true else { return }
         ignoredBookmarkChanges.insert(BookmarkIgnore.conflictKey(id))
+        AnalyticsManager.shared.trackEvent("Bookmark Conflict Ignored")
         log("Ignored a bookmark conflict; it will not be offered again unless one of its versions changes.")
     }
 
     func clearIgnoredBookmarkChanges() {
         guard !ignoredBookmarkChanges.isEmpty else { return }
         ignoredBookmarkChanges.removeAll()
+        AnalyticsManager.shared.trackEvent("Bookmark Ignored Changes Cleared")
         log("Cleared all ignored bookmark changes; the next sync offers them again.")
     }
 
@@ -4085,6 +4097,7 @@ extension SyncService {
             reviewRoutes: routes,
             activate: activate,
             onApplySelected: { [weak self] selection, _, versionChoices in
+                AnalyticsManager.shared.trackEvent("Bookmark Review Apply Requested")
                 self?.applyBookmarkSyncSession(selection: selection, choices: versionChoices)
             },
             onCancel: { [weak self] in self?.cancelBookmarkSyncSession() },
@@ -4096,6 +4109,7 @@ extension SyncService {
 
     func cancelBookmarkSyncSession() {
         guard bookmarkSyncSession != nil else { return }
+        AnalyticsManager.shared.trackEvent("Bookmark Review Cancelled")
         discardBookmarkSyncSession(reason: "the user cancelled this sync")
         cancelActiveManualSyncIfNeededForSession()
     }
@@ -4386,6 +4400,13 @@ extension SyncService {
         }
         bookmarkSyncSession = nil
         publishPendingReviews()
+        if session.dispatched.isEmpty {
+            AnalyticsManager.shared.trackEvent("Bookmark Session No Writes")
+        } else if Set(session.dispatched.keys).isSubset(of: session.verified) {
+            AnalyticsManager.shared.trackEvent("Bookmark Writes Verified")
+        } else {
+            AnalyticsManager.shared.trackEvent("Bookmark Writes Not Fully Verified")
+        }
         log("Bookmark sync finished.")
         if bookmarkSessionNeedsRerun {
             bookmarkSessionNeedsRerun = false
@@ -4749,6 +4770,7 @@ extension SyncService {
             manualBackupRun?.completions.append(completion)
             return
         }
+        AnalyticsManager.shared.trackEvent("Bookmark Manual Backup Started")
         var run = ManualBackupRun(completions: [completion])
         let browsers = settings.bookmarkParticipatingBrowsers.sorted {
             $0.displayName.localizedStandardCompare($1.displayName) == .orderedAscending
@@ -4800,6 +4822,13 @@ extension SyncService {
         let order: (Browser, Browser) -> Bool = { $0.displayName.localizedStandardCompare($1.displayName) == .orderedAscending }
         let succeeded = run.succeeded.sorted(by: order), failed = run.failed.sorted(by: order)
         log("Manual bookmark backup finished: saved \(succeeded.map(\.displayName)), not saved \(failed.map(\.displayName)).")
+        if succeeded.isEmpty {
+            AnalyticsManager.shared.trackEvent("Bookmark Manual Backup Failed")
+        } else if failed.isEmpty {
+            AnalyticsManager.shared.trackEvent("Bookmark Manual Backup Complete")
+        } else {
+            AnalyticsManager.shared.trackEvent("Bookmark Manual Backup Partial")
+        }
         run.completions.forEach { $0(succeeded, failed) }
     }
 }

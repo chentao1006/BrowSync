@@ -32,7 +32,8 @@ struct TabSharingTabView: View {
                 
                 Toggle(String(localized: "Enable Tab Sharing", bundle: langBundle.bundle), isOn: syncSettings.tabSharingEnabled)
                     .toggleStyle(.switch)
-                    .onChange(of: syncSettings.tabSharingEnabled.wrappedValue) { _ in
+                    .onChange(of: syncSettings.tabSharingEnabled.wrappedValue) { enabled in
+                        AnalyticsManager.shared.trackEvent(enabled ? "Tab Sharing Enabled" : "Tab Sharing Disabled")
                         appState.broadcastSettings()
                         if syncSettings.tabSharingEnabled.wrappedValue {
                             appState.requestTabSharingPull()
@@ -66,8 +67,10 @@ struct TabSharingTabView: View {
                                     set: { isParticipating in
                                         if isParticipating {
                                             syncSettings.wrappedValue.tabSharingParticipatingBrowsers.insert(info.browser)
+                                            AnalyticsManager.shared.trackEvent("Tab Sharing Browser Added")
                                         } else {
                                             syncSettings.wrappedValue.tabSharingParticipatingBrowsers.remove(info.browser)
+                                            AnalyticsManager.shared.trackEvent("Tab Sharing Browser Removed")
                                         }
                                         appState.settingsService.save()
                                         appState.broadcastSettings()
