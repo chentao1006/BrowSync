@@ -108,9 +108,25 @@ html[data-theme="dark"] .browser-scene {--demo-chrome:#272c37;--demo-page:#1d222
 .demo-browser-emblem {position:absolute;z-index:5;top:-12px;right:-9px;width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 3px 5px #10244838);}
 .demo-safari .demo-browser-emblem {right:auto;left:-13px;}
 html[data-theme="dark"] .demo-browser-frame {box-shadow:0 15px 35px #0008,0 1px 6px #0004;}
-.demo-firefox {z-index:1;right:0;top:0;width:88%;}
-.demo-safari {z-index:2;left:0;top:var(--safari-top);width:88%;}
-.demo-chrome {z-index:4;right:0;top:var(--chrome-top);width:91%;}
+.demo-firefox {z-index:1;right:0;top:0;width:73%;}
+.demo-safari {z-index:2;left:0;top:var(--safari-top);width:84%;}
+.demo-chrome {z-index:4;right:0;top:var(--chrome-top);width:93%;}
+/* Two subtle, bidirectional sync indicators sit in the exposed gaps between
+   the differently sized browser windows, rather than covering their controls. */
+.demo-sync-link {position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;color:var(--demo-accent);pointer-events:none;transform:translateX(-50%);}
+.demo-sync-upper {left:13.5%;top:38px;}
+.demo-sync-lower {left:92%;top:calc(var(--safari-top) + 106px);}
+.demo-sync-disc {width:39px;height:39px;display:grid;place-items:center;border:1px solid #75a4ef65;border-radius:50%;background:var(--demo-page);box-shadow:0 4px 14px #3879dc26;}
+.demo-sync-disc svg {width:23px;height:23px;animation:demo-synchronizing 5s linear infinite;}
+.demo-sync-lower .demo-sync-disc svg {animation-direction:reverse;}
+.demo-sync-caption {margin-top:6px;max-width:94px;font-size:10px;line-height:1.15;font-weight:700;text-align:center;white-space:nowrap;}
+.demo-sync-link::before,.demo-sync-link::after {content:"";position:absolute;z-index:-1;border-color:var(--demo-accent);opacity:.5;}
+.demo-sync-upper::before {left:calc(50% + 19px);top:19px;width:clamp(12px,3vw,38px);border-top:2px dotted;}
+.demo-sync-upper::after {left:50%;height:16px;top:calc(100% + 5px);border-left:2px dotted;}
+.demo-sync-lower::before {right:calc(50% + 19px);top:19px;width:clamp(7px,2vw,20px);border-top:2px dotted;}
+.demo-sync-lower::after {left:50%;top:39px;height:25px;border-left:2px dotted;}
+@keyframes demo-synchronizing {to {transform:rotate(360deg);}}
+@media(prefers-reduced-motion:reduce) {.demo-sync-disc svg {animation:none;}}
 /* Different native browser chrome. Safari uses the separate tab bar layout;
    Chrome and Firefox use top-positioned tabs and their respective toolbars. */
 .demo-titlebar {display:flex;align-items:flex-end;gap:5px;padding:7px 11px 0;background:var(--demo-chrome);height:37px;min-width:0;}
@@ -179,9 +195,19 @@ html[data-theme="dark"] .demo-profile small {color:#78d0b1;}
 @media(max-width:600px) {
   .browser-scene {padding:6px 2px 8px;gap:12px;}
   .browser-scene-stack {--safari-top:103px;--chrome-top:calc(var(--safari-top) + 152px);height:calc(var(--chrome-top) + 201px);}
-  .demo-safari {top:var(--safari-top);width:94%;}
-  .demo-chrome {width:94%;}
-  .demo-firefox {width:94%;}
+  .demo-safari {top:var(--safari-top);width:86%;}
+  .demo-chrome {width:96%;}
+  .demo-firefox {width:77%;}
+  .demo-sync-upper {left:11.5%;top:28px;}
+  .demo-sync-lower {left:93%;top:calc(var(--safari-top) + 88px);}
+  .demo-sync-disc {width:28px;height:28px;}
+  .demo-sync-disc svg {width:17px;height:17px;}
+  .demo-sync-caption {font-size:8px;max-width:70px;margin-top:4px;}
+  .demo-sync-upper::before {left:calc(50% + 14px);top:13px;width:12px;}
+  .demo-sync-upper::after {height:12px;}
+  .demo-sync-lower::before {right:calc(50% + 14px);top:13px;width:8px;}
+  .demo-sync-lower::after {top:28px;height:15px;}
+  .demo-firefox .demo-secondary-tab {max-width:29%;padding-inline:4px;}
   .demo-browser-emblem {width:23px;height:23px;top:-9px;right:-6px;}
   .demo-safari .demo-browser-emblem {left:-8px;}
   .demo-titlebar {gap:4px;padding:5px 6px 0;height:31px;}

@@ -26,6 +26,9 @@ COPY={
 'ko':('프로젝트 노트','작업 공간','로그인됨','링크 규칙','공유 탭','북마크','로그인 상태','계획','디자인 검토','출시 목록'),
 }
 
+SYNC_LABEL={'en':'Syncing','zh':'同步中','de':'Synchronisieren','es':'Sincronizando','fr':'Synchronisation','it':'Sincronizzazione','ja':'同期中','ko':'동기화 중'}
+SYNC_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 10a7.5 7.5 0 0 1 12.7-4.7L20 8M20 3.5V8h-4.5M19.4 14a7.5 7.5 0 0 1-12.7 4.7L4 16M4 20.5V16h4.5"/></svg>'
+
 BOOKMARK='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M2 1h8v11L6 9l-4 3V1Z" fill="currentColor"/></svg>'
 CHAIN='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m7 5 1.8-1.8a3 3 0 0 1 4.2 4.2L11 9.4M9 11l-1.8 1.8A3 3 0 0 1 3 8.6L5 6.6M6 10l4-4"/></svg>'
 LOCK='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="6" width="8" height="6" rx="1.5"/><path d="M5 6V4a2 2 0 0 1 4 0v2"/></svg>'
@@ -51,6 +54,7 @@ EXT=toolbar_icon('<path d="M3 3h4a2 2 0 0 1 4 0h2v4a2 2 0 0 0 0 4v2H3V9a2 2 0 0 
 
 def illustrate(locale):
     notes,workspace,signed,route,shared,bookmarks,state,planning,review,release=map(escape,COPY[locale])
+    syncing=escape(SYNC_LABEL[locale])
     aria=f'{LABELS[locale][0]} {shared}; {bookmarks}; {state}; {route}.'
     def browser_window(name,icon,kind):
         bookmarks_bar=''.join(f'<span>{BOOKMARK}{title}</span>' for title in ('Apple','GitHub','MDN'))
@@ -92,7 +96,9 @@ def illustrate(locale):
     return f'''<figure class="sync-illustration browser-scene" role="img" aria-label="{escape(aria,quote=True)}">
           <div class="browser-scene-stack">
             {browser_window('Firefox','firefox.png','firefox')}
+            <span class="demo-sync-link demo-sync-upper" aria-hidden="true"><span class="demo-sync-disc">{SYNC_ICON}</span><span class="demo-sync-caption">{syncing}</span></span>
             {browser_window('Safari','safari.svg','safari')}
+            <span class="demo-sync-link demo-sync-lower" aria-hidden="true"><span class="demo-sync-disc">{SYNC_ICON}</span></span>
             <span class="demo-shared-label">{CHAIN}{shared}</span>
             {browser_window('Chrome','chrome.svg','chrome')}
           </div>
