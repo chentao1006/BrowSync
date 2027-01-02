@@ -233,7 +233,7 @@
   </url>
   <url>
     <loc>https://browsync.ct106.com/blog/en/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/blog/en/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/blog/zh/" />
   </url>
@@ -256,8 +256,14 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/blog/zh/one-mac-two-browsers/" />
   </url>
   <url>
+    <loc>https://browsync.ct106.com/blog/en/sync-selected-websites/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/blog/en/sync-selected-websites/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/blog/zh/sync-selected-websites/" />
+  </url>
+  <url>
     <loc>https://browsync.ct106.com/blog/zh/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/blog/en/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/blog/zh/" />
   </url>
@@ -278,5 +284,11 @@
     <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/blog/en/one-mac-two-browsers/" />
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/blog/zh/one-mac-two-browsers/" />
+  </url>
+  <url>
+    <loc>https://browsync.ct106.com/blog/zh/sync-selected-websites/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsync.ct106.com/blog/en/sync-selected-websites/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://browsync.ct106.com/blog/zh/sync-selected-websites/" />
   </url>
 </urlset>

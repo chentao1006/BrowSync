@@ -33,7 +33,7 @@ def download_html(lang):
     buttons = ''.join(BADGES['badge'](links[k], label, lang) for k, label in zip(('mac','chrome','firefox'),labels))
     return f'<section class="story-download"><h2>{title}</h2><p>{text}</p><div class="story-download-badges">{buttons}</div></section>'
 
-DATES = {'one-mac-two-browsers':'2026-12-21','bookmark-sync-with-a-safety-net':'2026-12-28','continue-reading-in-another-browser':'2027-01-01'}
+DATES = {'one-mac-two-browsers':'2026-12-21','bookmark-sync-with-a-safety-net':'2026-12-28','continue-reading-in-another-browser':'2027-01-01','sync-selected-websites':'2027-01-02'}
 
 def date_html(slug, lang):
     from datetime import date
